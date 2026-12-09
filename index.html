@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -18,12 +19,76 @@ body{overflow:hidden;user-select:none}
 button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 
+/* الثيمات الأصلية */
 :root[data-theme="neon"]{--bg:#090b1b;--sur:#191c38;--tx:#f2f2ff;--acc:#b44cff;--red:#ff477e;--grn:#00dba5;--font:"Trebuchet MS",system-ui,sans-serif;--radius:24px;--muted:#25294d}
 :root[data-theme="pastel"]{--bg:#fff0f6;--sur:#f8dce9;--tx:#633d59;--acc:#c06baf;--red:#e77b99;--grn:#69b99a;--font:"Segoe UI",system-ui,sans-serif;--radius:28px;--muted:#f3d1e2}
 :root[data-theme="luxury"]{--bg:#11100e;--sur:#29251e;--tx:#f5e8c9;--acc:#c9a44c;--red:#c45c54;--grn:#80a878;--font:Georgia,serif;--radius:8px;--muted:#383125}
 :root[data-theme="retro"]{--bg:#17102b;--sur:#30204b;--tx:#fff1a8;--acc:#ffb000;--red:#ff5577;--grn:#65e572;--font:monospace;--radius:4px;--muted:#49315f}
 :root[data-theme="clean"]{--bg:#f5f8fc;--sur:#e5edf5;--tx:#24364b;--acc:#2477c9;--red:#d94b60;--grn:#269b70;--font:Arial,system-ui,sans-serif;--radius:14px;--muted:#dce7f2}
 
+/* 1 - Midnight Gold */
+:root[data-theme="midnight"]{--bg:#090a0d;--sur:#1d1b18;--tx:#f4e8cb;--acc:#d5ae58;--red:#b94d45;--grn:#829b70;--font:Georgia,serif;--radius:5px;--muted:#373024}
+:root[data-theme="midnight"] .big,:root[data-theme="midnight"] .settings-group,:root[data-theme="midnight"] .sound-card{border:1px solid #8e713b;box-shadow:inset 0 0 18px #c9a44c12,0 8px 25px #0008}
+:root[data-theme="midnight"] .big{letter-spacing:1px}
+:root[data-theme="midnight"] .sm,:root[data-theme="midnight"] .b{border:1px solid #806638}
+
+/* 2 - Cyberpunk City */
+:root[data-theme="cyber"]{--bg:#080d19;--sur:#111e31;--tx:#d8fbff;--acc:#00f0e4;--red:#ff3d91;--grn:#b4ff39;--font:"Trebuchet MS",sans-serif;--radius:3px;--muted:#183044}
+:root[data-theme="cyber"] .big,:root[data-theme="cyber"] .settings-group,:root[data-theme="cyber"] .sound-card{border:1px solid var(--acc);box-shadow:0 0 12px #00f0e455,inset 0 0 15px #00f0e414}
+:root[data-theme="cyber"] .b,:root[data-theme="cyber"] .sm{border:1px solid var(--red);text-transform:uppercase;letter-spacing:1px}
+:root[data-theme="cyber"] #num{text-shadow:0 0 18px var(--acc),0 0 35px var(--acc)}
+
+/* 3 - Japanese Zen */
+:root[data-theme="zen"]{--bg:#e9e2d2;--sur:#f7f2e8;--tx:#343d32;--acc:#9b493d;--red:#b65349;--grn:#71875d;--font:Georgia,serif;--radius:18px;--muted:#d8d0bf}
+:root[data-theme="zen"] body{background-image:radial-gradient(#a58c6b22 1px,transparent 1px);background-size:12px 12px}
+:root[data-theme="zen"] .big,:root[data-theme="zen"] .settings-group,:root[data-theme="zen"] .sound-card{border:1px solid #b9a98e;box-shadow:0 5px 15px #51452a16}
+:root[data-theme="zen"] .big{border-radius:45% 45% 18px 18px}
+:root[data-theme="zen"] .b{border-radius:30px 5px 30px 5px}
+
+/* 4 - Space Station */
+:root[data-theme="space"]{--bg:#080e20;--sur:#17243b;--tx:#e5f0ff;--acc:#69a9ff;--red:#ff6c68;--grn:#53dfbd;--font:system-ui,sans-serif;--radius:12px;--muted:#253957}
+:root[data-theme="space"] .big,:root[data-theme="space"] .settings-group,:root[data-theme="space"] .sound-card{border:2px solid #42648c;box-shadow:inset 0 0 0 4px #0b1629,0 5px 18px #0006}
+:root[data-theme="space"] .big{background:linear-gradient(145deg,#1d304d,#111b30)}
+:root[data-theme="space"] #num{font-family:monospace;text-shadow:0 0 16px #69a9ff}
+:root[data-theme="space"] .sm,:root[data-theme="space"] .b{border-radius:7px}
+
+/* 5 - Arcade Retro */
+:root[data-theme="arcade"]{--bg:#160d29;--sur:#30204c;--tx:#fff1b8;--acc:#ffcf35;--red:#ff4f75;--grn:#5ff0a2;--font:monospace;--radius:0px;--muted:#49305f}
+:root[data-theme="arcade"] .big,:root[data-theme="arcade"] .settings-group,:root[data-theme="arcade"] .sound-card{border:4px solid var(--acc);box-shadow:5px 5px 0 #090512}
+:root[data-theme="arcade"] .b,:root[data-theme="arcade"] .sm{border:2px solid var(--tx);box-shadow:3px 3px 0 #080510}
+:root[data-theme="arcade"] #num{text-shadow:4px 4px 0 #8e3cbd}
+
+/* 6 - Nature Organic */
+:root[data-theme="nature"]{--bg:#e5eddf;--sur:#f3f6ed;--tx:#294333;--acc:#568b55;--red:#c46c55;--grn:#548c62;--font:"Trebuchet MS",sans-serif;--radius:28px;--muted:#cbdcc7}
+:root[data-theme="nature"] .big,:root[data-theme="nature"] .settings-group,:root[data-theme="nature"] .sound-card{border:1px solid #a9c1a1;box-shadow:0 8px 20px #304b2a16}
+:root[data-theme="nature"] .big{border-radius:45px 12px 45px 12px}
+:root[data-theme="nature"] .b{border-radius:30px 8px 30px 8px}
+
+/* 7 - Glassmorphism */
+:root[data-theme="glass"]{--bg:#dce9f5;--sur:#ffffff85;--tx:#263b56;--acc:#477fbd;--red:#d66c80;--grn:#399b83;--font:system-ui,sans-serif;--radius:24px;--muted:#b7c9db}
+:root[data-theme="glass"] .big,:root[data-theme="glass"] .settings-group,:root[data-theme="glass"] .sound-card,:root[data-theme="glass"] #play_settings{background:linear-gradient(135deg,#ffffffbb,#ffffff55);border:1px solid #ffffffd9;box-shadow:0 10px 30px #496b8c25,inset 0 1px #fff;backdrop-filter:blur(12px)}
+:root[data-theme="glass"] .sm,:root[data-theme="glass"] .b{box-shadow:0 5px 15px #496b8c20;border:1px solid #ffffff}
+
+/* 8 - Industrial Dashboard */
+:root[data-theme="industrial"]{--bg:#202426;--sur:#30383a;--tx:#e4e7df;--acc:#e0a83c;--red:#d45c4d;--grn:#82a66b;--font:Arial,sans-serif;--radius:6px;--muted:#454e50}
+:root[data-theme="industrial"] .big,:root[data-theme="industrial"] .settings-group,:root[data-theme="industrial"] .sound-card{border:2px solid #687174;box-shadow:inset 0 0 0 3px #252b2d,0 5px 10px #0005}
+:root[data-theme="industrial"] .big{background:repeating-linear-gradient(135deg,#30383a,#30383a 9px,#343d3f 9px,#343d3f 18px)}
+:root[data-theme="industrial"] .b,:root[data-theme="industrial"] .sm{border:1px solid #7d8989;border-radius:4px;font-weight:900}
+
+/* 9 - Royal Medieval */
+:root[data-theme="royal"]{--bg:#171020;--sur:#30213d;--tx:#f4e7cf;--acc:#d5a94f;--red:#a84c55;--grn:#718f68;--font:Georgia,serif;--radius:15px;--muted:#49334e}
+:root[data-theme="royal"] .big,:root[data-theme="royal"] .settings-group,:root[data-theme="royal"] .sound-card{border:3px double #b18a48;box-shadow:inset 0 0 18px #d5a94f12,0 6px 16px #0005}
+:root[data-theme="royal"] .big{border-radius:18px 18px 5px 5px}
+:root[data-theme="royal"] .b,:root[data-theme="royal"] .sm{border:1px solid #b18a48;border-radius:12px}
+
+/* 10 - Comic Pop Art */
+:root[data-theme="comic"]{--bg:#fff2c9;--sur:#fffdf0;--tx:#222039;--acc:#3158d5;--red:#ef4565;--grn:#159b72;--font:"Trebuchet MS",sans-serif;--radius:12px;--muted:#eadb9e}
+:root[data-theme="comic"] .big,:root[data-theme="comic"] .settings-group,:root[data-theme="comic"] .sound-card{border:3px solid #222039;box-shadow:5px 5px 0 #222039}
+:root[data-theme="comic"] .big{transform:rotate(-.5deg)}
+:root[data-theme="comic"] .b,:root[data-theme="comic"] .sm{border:2px solid #222039;box-shadow:3px 3px 0 #222039;font-weight:900}
+:root[data-theme="comic"] #num{text-shadow:3px 3px 0 #f2c84b}
+
+/* الواجهة */
 .scr{display:none;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:16px;position:relative;overflow:auto}
 .scr.on{display:flex}
 .top{position:absolute;top:12px;inset-inline:12px;display:flex;justify-content:space-between;align-items:center;z-index:2}
@@ -164,6 +229,18 @@ select{font:inherit;padding:7px;border-radius:8px;background:var(--bg);color:var
 <button class="theme-choice" data-theme-choice="luxury"><div class="theme-preview" style="background:#11100e"><i style="background:#c9a44c"></i><b style="background:#29251e"></b><i style="background:#c45c54"></i></div><span data-t="luxury"></span></button>
 <button class="theme-choice" data-theme-choice="retro"><div class="theme-preview" style="background:#17102b"><i style="background:#ffb000"></i><b style="background:#30204b"></b><i style="background:#ff5577"></i></div><span data-t="retro"></span></button>
 <button class="theme-choice" data-theme-choice="clean"><div class="theme-preview" style="background:#f5f8fc"><i style="background:#2477c9"></i><b style="background:#e5edf5"></b><i style="background:#269b70"></i></div><span data-t="clean"></span></button>
+
+<!-- الثيمات العشرة الجديدة -->
+<button class="theme-choice" data-theme-choice="midnight"><div class="theme-preview" style="background:#090a0d"><i style="background:#d5ae58"></i><b style="background:#1d1b18"></b><i style="background:#b94d45"></i></div><span data-t="midnight"></span></button>
+<button class="theme-choice" data-theme-choice="cyber"><div class="theme-preview" style="background:#080d19"><i style="background:#00f0e4"></i><b style="background:#111e31"></b><i style="background:#ff3d91"></i></div><span data-t="cyber"></span></button>
+<button class="theme-choice" data-theme-choice="zen"><div class="theme-preview" style="background:#e9e2d2"><i style="background:#9b493d"></i><b style="background:#f7f2e8"></b><i style="background:#71875d"></i></div><span data-t="zen"></span></button>
+<button class="theme-choice" data-theme-choice="space"><div class="theme-preview" style="background:#080e20"><i style="background:#69a9ff"></i><b style="background:#17243b"></b><i style="background:#53dfbd"></i></div><span data-t="space"></span></button>
+<button class="theme-choice" data-theme-choice="arcade"><div class="theme-preview" style="background:#160d29"><i style="background:#ffcf35"></i><b style="background:#30204c"></b><i style="background:#ff4f75"></i></div><span data-t="arcade"></span></button>
+<button class="theme-choice" data-theme-choice="nature"><div class="theme-preview" style="background:#e5eddf"><i style="background:#568b55"></i><b style="background:#f3f6ed"></b><i style="background:#c46c55"></i></div><span data-t="nature"></span></button>
+<button class="theme-choice" data-theme-choice="glass"><div class="theme-preview" style="background:#dce9f5"><i style="background:#477fbd"></i><b style="background:#ffffff85"></b><i style="background:#399b83"></i></div><span data-t="glass"></span></button>
+<button class="theme-choice" data-theme-choice="industrial"><div class="theme-preview" style="background:#202426"><i style="background:#e0a83c"></i><b style="background:#30383a"></b><i style="background:#82a66b"></i></div><span data-t="industrial"></span></button>
+<button class="theme-choice" data-theme-choice="royal"><div class="theme-preview" style="background:#171020"><i style="background:#d5a94f"></i><b style="background:#30213d"></b><i style="background:#a84c55"></i></div><span data-t="royal"></span></button>
+<button class="theme-choice" data-theme-choice="comic"><div class="theme-preview" style="background:#fff2c9"><i style="background:#3158d5"></i><b style="background:#fffdf0"></b><i style="background:#ef4565"></i></div><span data-t="comic"></span></button>
 </div>
 </div>
 </details>
@@ -223,6 +300,7 @@ select{font:inherit;padding:7px;border-radius:8px;background:var(--bg);color:var
 
 <script>
 const $=s=>document.querySelector(s),N=1024,NB=24;
+const THEMES=['neon','pastel','luxury','retro','clean','midnight','cyber','zen','space','arcade','nature','glass','industrial','royal','comic'];
 const D={
 en:{
 rec:'Record',play:'Play',set:'Settings',save:'Save',del:'Delete',back:'Back',listen:'Listen',
@@ -238,6 +316,10 @@ fixed:'Fixed time',infinite:'Infinite',timer_seconds:'Time in seconds',
 win:'🎉 You reached the goal!',time_up:'⏰ Time is up!',final_count:'Final count:',
 elapsed:'Elapsed time:',home:'Main menu',themes:'Themes',neon:'Neon Gaming',
 pastel:'Pastel',luxury:'Luxury',retro:'Retro Arcade',clean:'Clean',
+midnight:'Midnight Gold',cyber:'Cyberpunk City',zen:'Japanese Zen',
+space:'Space Station',arcade:'Arcade Retro',nature:'Nature Organic',
+glass:'Glassmorphism',industrial:'Industrial Dashboard',royal:'Royal Medieval',
+comic:'Comic Pop Art',
 sound_section:'Sound settings',game_section:'Game settings',timer_section:'Timer settings',
 general_section:'General settings',data_section:'Data and storage',
 mute_pause_note:'The timer pauses automatically while muted and resumes when unmuted.',
@@ -268,6 +350,10 @@ fixed:'وقت محدد',infinite:'لا نهائي',timer_seconds:'الوقت ب�
 win:'🎉 وصلت إلى الهدف!',time_up:'⏰ انتهى الوقت!',final_count:'العدد النهائي:',
 elapsed:'الوقت المستغرق:',home:'القائمة الرئيسية',themes:'الثيمات',
 neon:'نيون للألعاب',pastel:'باستيل',luxury:'فاخر',retro:'ألعاب قديمة',clean:'بسيط ونظيف',
+midnight:'منتصف الليل الذهبي',cyber:'مدينة السايبربانك',zen:'اليابان الهادئة',
+space:'محطة الفضاء',arcade:'أركيد كلاسيكي',nature:'الطبيعة العضوية',
+glass:'الزجاج الشفاف',industrial:'لوحة صناعية',royal:'ملكي تاريخي',
+comic:'قصص مصورة',
 sound_section:'إعدادات الصوت',game_section:'إعدادات اللعب',timer_section:'إعدادات المؤقت',
 general_section:'إعدادات عامة',data_section:'البيانات والحفظ',
 mute_pause_note:'يتوقف المؤقت تلقائيًا عند تفعيل الميوت ويستكمل عند إلغائه.',
@@ -295,7 +381,7 @@ let S={...DEFAULTS};
 const ld=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 Object.assign(S,ld('sc_set')||{});
-if(!['neon','pastel','luxury','retro','clean'].includes(S.theme))S.theme='clean';
+if(!THEMES.includes(S.theme))S.theme='clean';
 
 let sounds=ld('sc_sounds');
 if(!Array.isArray(sounds))sounds=[];
