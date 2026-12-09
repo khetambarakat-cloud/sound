@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -26,62 +25,42 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 :root[data-theme="retro"]{--bg:#17102b;--sur:#30204b;--tx:#fff1a8;--acc:#ffb000;--red:#ff5577;--grn:#65e572;--font:monospace;--radius:4px;--muted:#49315f}
 :root[data-theme="clean"]{--bg:#f5f8fc;--sur:#e5edf5;--tx:#24364b;--acc:#2477c9;--red:#d94b60;--grn:#269b70;--font:Arial,system-ui,sans-serif;--radius:14px;--muted:#dce7f2}
 
-/* 1 - Midnight Gold */
+/* الثيمات الإضافية */
 :root[data-theme="midnight"]{--bg:#090a0d;--sur:#1d1b18;--tx:#f4e8cb;--acc:#d5ae58;--red:#b94d45;--grn:#829b70;--font:Georgia,serif;--radius:5px;--muted:#373024}
 :root[data-theme="midnight"] .big,:root[data-theme="midnight"] .settings-group,:root[data-theme="midnight"] .sound-card{border:1px solid #8e713b;box-shadow:inset 0 0 18px #c9a44c12,0 8px 25px #0008}
-:root[data-theme="midnight"] .big{letter-spacing:1px}
 :root[data-theme="midnight"] .sm,:root[data-theme="midnight"] .b{border:1px solid #806638}
-
-/* 2 - Cyberpunk City */
 :root[data-theme="cyber"]{--bg:#080d19;--sur:#111e31;--tx:#d8fbff;--acc:#00f0e4;--red:#ff3d91;--grn:#b4ff39;--font:"Trebuchet MS",sans-serif;--radius:3px;--muted:#183044}
 :root[data-theme="cyber"] .big,:root[data-theme="cyber"] .settings-group,:root[data-theme="cyber"] .sound-card{border:1px solid var(--acc);box-shadow:0 0 12px #00f0e455,inset 0 0 15px #00f0e414}
 :root[data-theme="cyber"] .b,:root[data-theme="cyber"] .sm{border:1px solid var(--red);text-transform:uppercase;letter-spacing:1px}
 :root[data-theme="cyber"] #num{text-shadow:0 0 18px var(--acc),0 0 35px var(--acc)}
-
-/* 3 - Japanese Zen */
 :root[data-theme="zen"]{--bg:#e9e2d2;--sur:#f7f2e8;--tx:#343d32;--acc:#9b493d;--red:#b65349;--grn:#71875d;--font:Georgia,serif;--radius:18px;--muted:#d8d0bf}
 :root[data-theme="zen"] body{background-image:radial-gradient(#a58c6b22 1px,transparent 1px);background-size:12px 12px}
 :root[data-theme="zen"] .big,:root[data-theme="zen"] .settings-group,:root[data-theme="zen"] .sound-card{border:1px solid #b9a98e;box-shadow:0 5px 15px #51452a16}
 :root[data-theme="zen"] .big{border-radius:45% 45% 18px 18px}
 :root[data-theme="zen"] .b{border-radius:30px 5px 30px 5px}
-
-/* 4 - Space Station */
 :root[data-theme="space"]{--bg:#080e20;--sur:#17243b;--tx:#e5f0ff;--acc:#69a9ff;--red:#ff6c68;--grn:#53dfbd;--font:system-ui,sans-serif;--radius:12px;--muted:#253957}
 :root[data-theme="space"] .big,:root[data-theme="space"] .settings-group,:root[data-theme="space"] .sound-card{border:2px solid #42648c;box-shadow:inset 0 0 0 4px #0b1629,0 5px 18px #0006}
 :root[data-theme="space"] .big{background:linear-gradient(145deg,#1d304d,#111b30)}
-:root[data-theme="space"] #num{font-family:monospace;text-shadow:0 0 16px #69a9ff}
-:root[data-theme="space"] .sm,:root[data-theme="space"] .b{border-radius:7px}
-
-/* 5 - Arcade Retro */
+:root[data-theme="space"] #num{text-shadow:0 0 16px #69a9ff}
 :root[data-theme="arcade"]{--bg:#160d29;--sur:#30204c;--tx:#fff1b8;--acc:#ffcf35;--red:#ff4f75;--grn:#5ff0a2;--font:monospace;--radius:0px;--muted:#49305f}
 :root[data-theme="arcade"] .big,:root[data-theme="arcade"] .settings-group,:root[data-theme="arcade"] .sound-card{border:4px solid var(--acc);box-shadow:5px 5px 0 #090512}
 :root[data-theme="arcade"] .b,:root[data-theme="arcade"] .sm{border:2px solid var(--tx);box-shadow:3px 3px 0 #080510}
 :root[data-theme="arcade"] #num{text-shadow:4px 4px 0 #8e3cbd}
-
-/* 6 - Nature Organic */
 :root[data-theme="nature"]{--bg:#e5eddf;--sur:#f3f6ed;--tx:#294333;--acc:#568b55;--red:#c46c55;--grn:#548c62;--font:"Trebuchet MS",sans-serif;--radius:28px;--muted:#cbdcc7}
 :root[data-theme="nature"] .big,:root[data-theme="nature"] .settings-group,:root[data-theme="nature"] .sound-card{border:1px solid #a9c1a1;box-shadow:0 8px 20px #304b2a16}
 :root[data-theme="nature"] .big{border-radius:45px 12px 45px 12px}
 :root[data-theme="nature"] .b{border-radius:30px 8px 30px 8px}
-
-/* 7 - Glassmorphism */
 :root[data-theme="glass"]{--bg:#dce9f5;--sur:#ffffff85;--tx:#263b56;--acc:#477fbd;--red:#d66c80;--grn:#399b83;--font:system-ui,sans-serif;--radius:24px;--muted:#b7c9db}
 :root[data-theme="glass"] .big,:root[data-theme="glass"] .settings-group,:root[data-theme="glass"] .sound-card,:root[data-theme="glass"] #play_settings{background:linear-gradient(135deg,#ffffffbb,#ffffff55);border:1px solid #ffffffd9;box-shadow:0 10px 30px #496b8c25,inset 0 1px #fff;backdrop-filter:blur(12px)}
 :root[data-theme="glass"] .sm,:root[data-theme="glass"] .b{box-shadow:0 5px 15px #496b8c20;border:1px solid #ffffff}
-
-/* 8 - Industrial Dashboard */
 :root[data-theme="industrial"]{--bg:#202426;--sur:#30383a;--tx:#e4e7df;--acc:#e0a83c;--red:#d45c4d;--grn:#82a66b;--font:Arial,sans-serif;--radius:6px;--muted:#454e50}
 :root[data-theme="industrial"] .big,:root[data-theme="industrial"] .settings-group,:root[data-theme="industrial"] .sound-card{border:2px solid #687174;box-shadow:inset 0 0 0 3px #252b2d,0 5px 10px #0005}
 :root[data-theme="industrial"] .big{background:repeating-linear-gradient(135deg,#30383a,#30383a 9px,#343d3f 9px,#343d3f 18px)}
 :root[data-theme="industrial"] .b,:root[data-theme="industrial"] .sm{border:1px solid #7d8989;border-radius:4px;font-weight:900}
-
-/* 9 - Royal Medieval */
 :root[data-theme="royal"]{--bg:#171020;--sur:#30213d;--tx:#f4e7cf;--acc:#d5a94f;--red:#a84c55;--grn:#718f68;--font:Georgia,serif;--radius:15px;--muted:#49334e}
 :root[data-theme="royal"] .big,:root[data-theme="royal"] .settings-group,:root[data-theme="royal"] .sound-card{border:3px double #b18a48;box-shadow:inset 0 0 18px #d5a94f12,0 6px 16px #0005}
 :root[data-theme="royal"] .big{border-radius:18px 18px 5px 5px}
 :root[data-theme="royal"] .b,:root[data-theme="royal"] .sm{border:1px solid #b18a48;border-radius:12px}
-
-/* 10 - Comic Pop Art */
 :root[data-theme="comic"]{--bg:#fff2c9;--sur:#fffdf0;--tx:#222039;--acc:#3158d5;--red:#ef4565;--grn:#159b72;--font:"Trebuchet MS",sans-serif;--radius:12px;--muted:#eadb9e}
 :root[data-theme="comic"] .big,:root[data-theme="comic"] .settings-group,:root[data-theme="comic"] .sound-card{border:3px solid #222039;box-shadow:5px 5px 0 #222039}
 :root[data-theme="comic"] .big{transform:rotate(-.5deg)}
@@ -119,7 +98,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #play_settings{width:min(92vw,450px);background:var(--sur);padding:14px;border-radius:var(--radius);margin-bottom:12px}
 #play_settings label{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px}
 #play_settings input[type=range]{width:48%}
-#set,#sounds{justify-content:flex-start;padding-top:72px}
+#set,#sounds,#multi_setup{justify-content:flex-start;padding-top:72px}
 .rows{width:min(94vw,600px);display:flex;flex-direction:column;gap:12px;padding-bottom:35px}
 .settings-group{background:var(--sur);border-radius:var(--radius);overflow:hidden;width:100%}
 .settings-group summary{padding:17px;cursor:pointer;font-weight:800;font-size:20px;list-style:none;display:flex;justify-content:space-between;align-items:center}
@@ -158,7 +137,32 @@ select{font:inherit;padding:7px;border-radius:8px;background:var(--bg);color:var
 .sound-actions .enabled{background:var(--grn);color:white}
 .empty-sounds{background:var(--sur);padding:22px;border-radius:var(--radius);text-align:center;opacity:.8}
 #all_sounds_row{width:min(94vw,600px);background:var(--sur);border-radius:var(--radius);padding:14px;display:flex;justify-content:space-between;align-items:center}
-@media(max-width:400px){.settings-group summary{font-size:18px}.group-content label{font-size:16px}.theme-grid{grid-template-columns:1fr 1fr}.sound-actions button{font-size:14px;padding:8px 10px}}
+
+/* Multiplayer */
+.multi-names{display:flex;flex-direction:column;gap:12px}
+.multi-name-row{display:flex;align-items:center;gap:10px;background:var(--bg);padding:10px;border-radius:12px}
+.multi-name-row span{font-weight:800;min-width:26px}
+.multi-name-row input{width:100%;max-width:none}
+#multi_grid{width:100%;height:100%;min-height:0;display:grid;gap:8px;padding:58px 10px 12px}
+.multi-player{min-width:0;min-height:0;background:var(--sur);border:2px solid var(--muted);border-radius:var(--radius);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:10px;overflow:hidden}
+.multi-player-name{font-size:clamp(15px,3.5vw,24px);font-weight:800;text-align:center;max-width:100%;overflow-wrap:anywhere}
+.multi-player-count{font-size:clamp(42px,12vw,100px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums;color:var(--acc)}
+.multi-player-actions{display:flex;gap:8px;width:100%;justify-content:center}
+.multi-player-actions button{background:var(--bg);border-radius:10px;min-width:42px;padding:8px 12px;font-size:20px;font-weight:800}
+.multi-player-actions button:last-child{background:var(--acc);color:white}
+#multi_play_screen{padding:0;gap:0;overflow:hidden}
+#multi_play_screen .top{top:8px;inset-inline:10px}
+#multi_play_screen .top .sm{padding:7px 12px}
+#multi_timer{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:3;font-weight:800;background:var(--bg);padding:5px 10px;border-radius:10px;font-size:15px}
+#multi_pst{position:absolute;bottom:3px;left:50%;transform:translateX(-50%);font-size:12px;opacity:.6;z-index:2;white-space:nowrap}
+.group-select{display:none;width:100%;padding:8px;border-radius:10px;background:var(--bg);color:var(--tx);border:1px solid var(--muted)}
+.group-select.open{display:block}
+@media(max-width:400px){
+.settings-group summary{font-size:18px}
+.group-content label{font-size:16px}
+.theme-grid{grid-template-columns:1fr 1fr}
+.sound-actions button{font-size:14px;padding:8px 10px}
+}
 </style>
 </head>
 <body>
@@ -167,6 +171,7 @@ select{font:inherit;padding:7px;border-radius:8px;background:var(--bg);color:var
 <div class="top"><span></span><button class="sm" data-go="set">⚙️ <span data-t="set"></span></button></div>
 <button class="big" id="m_rec"><i></i><span data-t="rec"></span></button>
 <button class="big" id="m_play"><b>▶</b><span data-t="play"></span></button>
+<button class="big" id="m_multi"><b>👥</b><span data-t="multiplayer"></span></button>
 <button class="sm" data-go="sounds">🔊 <span data-t="saved_sounds"></span></button>
 <button class="sm" id="m_mic" data-t="allow"></button>
 <p id="mst"></p>
@@ -199,6 +204,32 @@ select{font:inherit;padding:7px;border-radius:8px;background:var(--bg);color:var
 </div>
 </section>
 
+<section id="multi_setup" class="scr">
+<div class="top"><button class="sm" data-go="menu" data-t="back"></button></div>
+<h2 data-t="multiplayer"></h2>
+<div class="rows">
+<div class="settings-group">
+<div class="group-content">
+<label><span data-t="player_count"></span>
+<select id="multi_player_count">
+<option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option>
+</select>
+</label>
+<div id="multi_names" class="multi-names"></div>
+</div>
+</div>
+<button class="b g" id="multi_start" data-t="multi_play"></button>
+<p style="text-align:center;opacity:.7;font-size:14px" data-t="multi_hint"></p>
+</div>
+</section>
+
+<section id="multi_play_screen" class="scr">
+<div class="top"><button class="sm" id="multi_back" data-t="back"></button><button class="sm" id="multi_mute">🔊</button></div>
+<div id="multi_timer"></div>
+<div id="multi_grid"></div>
+<p id="multi_pst"></p>
+</section>
+
 <section id="sounds" class="scr">
 <div class="top"><button class="sm" data-go="menu" data-t="back"></button></div>
 <h2 data-t="saved_sounds"></h2>
@@ -229,8 +260,6 @@ select{font:inherit;padding:7px;border-radius:8px;background:var(--bg);color:var
 <button class="theme-choice" data-theme-choice="luxury"><div class="theme-preview" style="background:#11100e"><i style="background:#c9a44c"></i><b style="background:#29251e"></b><i style="background:#c45c54"></i></div><span data-t="luxury"></span></button>
 <button class="theme-choice" data-theme-choice="retro"><div class="theme-preview" style="background:#17102b"><i style="background:#ffb000"></i><b style="background:#30204b"></b><i style="background:#ff5577"></i></div><span data-t="retro"></span></button>
 <button class="theme-choice" data-theme-choice="clean"><div class="theme-preview" style="background:#f5f8fc"><i style="background:#2477c9"></i><b style="background:#e5edf5"></b><i style="background:#269b70"></i></div><span data-t="clean"></span></button>
-
-<!-- الثيمات العشرة الجديدة -->
 <button class="theme-choice" data-theme-choice="midnight"><div class="theme-preview" style="background:#090a0d"><i style="background:#d5ae58"></i><b style="background:#1d1b18"></b><i style="background:#b94d45"></i></div><span data-t="midnight"></span></button>
 <button class="theme-choice" data-theme-choice="cyber"><div class="theme-preview" style="background:#080d19"><i style="background:#00f0e4"></i><b style="background:#111e31"></b><i style="background:#ff3d91"></i></div><span data-t="cyber"></span></button>
 <button class="theme-choice" data-theme-choice="zen"><div class="theme-preview" style="background:#e9e2d2"><i style="background:#9b493d"></i><b style="background:#f7f2e8"></b><i style="background:#71875d"></i></div><span data-t="zen"></span></button>
@@ -334,7 +363,13 @@ edit_name:'New sound name',edit_sens:'Sensitivity (0–100)',edit_cool:'Wait tim
 saved:'Sound saved',deleted:'Sound deleted',reset_done:'Sound count reset',
 no_profiles:'No saved sounds yet. Record your first sound.',
 confirm_delete:'Delete this sound?',record_first:'Record a sound first',
-all_off:'All sounds are disabled'
+all_off:'All sounds are disabled',
+multiplayer:'Multiplayer',player_count:'Number of players',multi_play:'Play',
+multi_hint:'Choose up to 4 players and give each player a name.',
+player:'Player',group:'Group',no_group:'Not assigned',assigned_to:'Assigned to',
+multi_need_sound:'Save at least one sound first.',
+multi_need_name:'Enter a name for every player.',
+multi_muted:'Microphone muted'
 },
 ar:{
 rec:'تسجيل',play:'تشغيل',set:'الإعدادات',save:'حفظ',del:'حذف',back:'رجوع',
@@ -368,7 +403,13 @@ name_prompt:'اسم الصوت',edit_name:'اسم الصوت الجديد',edit_
 edit_cool:'مدة الانتظار (0.3–3 ثوانٍ)',saved:'تم حفظ الصوت',deleted:'تم حذف الصوت',
 reset_done:'تم تصفير عدّاد الصوت',no_profiles:'لا توجد أصوات محفوظة. سجّل أول صوت.',
 confirm_delete:'هل تريد حذف هذا الصوت؟',record_first:'سجّل صوتًا أولًا',
-all_off:'جميع الأصوات متوقفة'
+all_off:'جميع الأصوات متوقفة',
+multiplayer:'متعددة اللاعبين',player_count:'عدد اللاعبين',multi_play:'ابدأ اللعب',
+multi_hint:'اختر حتى 4 لاعبين واكتب اسمًا لكل لاعب.',
+player:'اللاعب',group:'مجموعة',no_group:'غير مرتبط',assigned_to:'مرتبط باللاعب',
+multi_need_sound:'احفظ صوتًا واحدًا على الأقل أولًا.',
+multi_need_name:'اكتب اسمًا لكل لاعب.',
+multi_muted:'الميكروفون مكتوم'
 }
 };
 
@@ -395,6 +436,10 @@ let allEnabled=ld('sc_all_enabled');
 if(allEnabled===null)allEnabled=true;
 else allEnabled=!!allEnabled;
 
+let multiConfig=ld('sc_multi')||{count:2,names:['Player 1','Player 2','Player 3','Player 4']};
+if(!Array.isArray(multiConfig.names))multiConfig.names=['Player 1','Player 2','Player 3','Player 4'];
+let multiPlayers=[],multiCounts={},multiActive=false,multiMuted=false;
+
 let ctx=null,mic=null,tok=0,st='idle',rc=[],rn=0,rs=null;
 let H=[],EH=[],nf=0,ed=[];
 let Tn=null,muted=false,gameActive=false,gameTimerInterval=null;
@@ -412,6 +457,7 @@ document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';
 document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
 if(st==='idle')$('#rst').textContent=t('hint');
 renderSounds();
+renderMultiNames();
 }
 function toast(m){
 const e=$('#toast');e.textContent=m;e.classList.add('on');
@@ -466,8 +512,8 @@ try{mic.s.disconnect();mic.p.disconnect()}catch(e){}
 mic.stm.getTracks().forEach(x=>x.stop());mic=null;
 }
 function go(id){
-gameActive=false;stopClock();closeMic();
-clockPaused=false;muted=false;
+gameActive=false;multiActive=false;stopClock();closeMic();
+clockPaused=false;muted=false;multiMuted=false;
 show(id);
 if(id==='rec')ui('idle');
 }
@@ -574,7 +620,7 @@ const name=prompt(t('name_prompt'),`Sound ${sounds.length+1}`);
 if(name===null)return;
 const cleanName=name.trim()||`Sound ${sounds.length+1}`;
 const tpl=mk(rs,ctx.sampleRate);
-sounds.push({id:'s_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),name:cleanName,date:Date.now(),tpl,count:0,sens:Number(S.sens),cool:Number(S.cool),enabled:true});
+sounds.push({id:'s_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),name:cleanName,date:Date.now(),tpl,count:0,sens:Number(S.sens),cool:Number(S.cool),enabled:true,group:''});
 persistSounds();rs=null;ui('idle');show('menu');toast(t('saved'));
 };
 $('#bd').onclick=()=>{rs=null;ui('idle')};
@@ -589,25 +635,37 @@ return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
 function finishGame(reason){
 if(!gameActive)return;
 const elapsed=getElapsedMs();gameActive=false;stopClock();closeMic();
-muted=false;clockPaused=false;
+muted=false;multiMuted=false;clockPaused=false;
 $('#p_mute').textContent='🔊';$('#p_mute').classList.remove('muted');
+$('#multi_mute').textContent='🔊';
 $('#result_title').textContent=reason==='goal'?t('win'):t('time_up');
-let msg=t('final_count')+' '+count;
+let msg='';
+if(multiActive){
+msg=multiPlayers.map(p=>p.name+': '+(multiCounts[p.id]||0)).join('\n');
+}else{
+msg=t('final_count')+' '+count;
+}
 if(S.timerUp)msg+='\n'+t('elapsed')+' '+formatTime(elapsed/1000);
-$('#result_text').textContent=msg;$('#game_timer').textContent='';show('result');
+$('#result_text').textContent=msg;$('#game_timer').textContent='';$('#multi_timer').textContent='';
+multiActive=false;show('result');
 }
 function checkGoal(){
-if(!gameActive||!S.goalOn)return;
+if(!gameActive||!S.goalOn||multiActive)return;
 if(goalProgress>=Math.max(1,Number(S.goal)||1))finishGame('goal');
 }
 function updateClock(){
 if(!gameActive||clockPaused)return;
 if(S.timerOn&&S.timerMode==='fixed'){
 const left=Math.max(0,Math.ceil(getRemainingMs()/1000));
-$('#game_timer').textContent='⏳ '+formatTime(left);
+const display='⏳ '+formatTime(left);
+$('#game_timer').textContent=display;
+$('#multi_timer').textContent=display;
 if(left<=0){finishGame('time');return}
-}else if(S.timerUp)$('#game_timer').textContent='⏱ '+formatTime(getElapsedMs()/1000);
-else $('#game_timer').textContent='';
+}else if(S.timerUp){
+const display='⏱ '+formatTime(getElapsedMs()/1000);
+$('#game_timer').textContent=display;
+$('#multi_timer').textContent=display;
+}else{$('#game_timer').textContent='';$('#multi_timer').textContent=''}
 }
 function startClock(){
 stopClock();clockPaused=false;elapsedBeforePause=0;
@@ -652,8 +710,19 @@ if(d>best)best=d;
 }
 return best;
 }
+function refreshMultiCounts(){
+document.querySelectorAll('[data-multi-count]').forEach(e=>{
+const id=e.dataset.multiCount;e.textContent=multiCounts[id]||0;
+});
+}
+function addMultiCount(playerId,amount){
+if(!playerId||!Object.prototype.hasOwnProperty.call(multiCounts,playerId))return;
+multiCounts[playerId]=Math.max(0,(multiCounts[playerId]||0)+amount);
+refreshMultiCounts();
+if(S.ding)ding();
+}
 function onFrame(b,e){
-if(!gameActive||muted){meter(0);return}
+if(!gameActive||muted||multiMuted){meter(0);return}
 H.push(b);EH.push(e);if(H.length>420){H.shift();EH.shift()}
 nf=H.length<3?e:Math.min(e,nf+.02);
 let pk=-1e9;
@@ -679,7 +748,13 @@ meter(best);
 if(hits.length){
 for(const s of hits)s.count=(Number(s.count)||0)+1;
 persistSounds();
+if(multiActive){
+for(const s of hits){
+if(s.group)addMultiCount(s.group,1);
+}
+}else{
 inc(1,true);
+}
 }
 }
 async function goPlay(){
@@ -687,7 +762,7 @@ const active=sounds.filter(s=>s.enabled);
 if(!sounds.length){toast(t('nosound'));return}
 if(!allEnabled||!active.length){toast(t('all_off'));return}
 ac();prepareProfiles();H=[];EH=[];nf=0;
-muted=false;goalProgress=0;clockPaused=false;
+multiActive=false;muted=false;goalProgress=0;clockPaused=false;
 $('#p_mute').textContent='🔊';$('#p_mute').classList.remove('muted');
 $('#play_settings').style.display='none';
 count=S.rem?(ld('sc_cnt')||0):0;$('#num').textContent=count;
@@ -696,7 +771,7 @@ $('#mt u').style.left=thr(S.sens)*100+'%';meter(0);syncPlaySettings();
 gameActive=true;show('play');$('#pst').textContent=t('lis');$('#game_timer').textContent='';
 try{
 await openMic(x=>{
-if(!gameActive)return;
+if(!gameActive||multiActive)return;
 for(let o=0;o+N<=x.length;o+=N){const[b,e]=fr(x,o);onFrame(b,e)}
 });
 if(!gameActive)return;
@@ -705,6 +780,96 @@ startClock();if(muted)pauseClock();
 gameActive=false;stopClock();closeMic();$('#pst').textContent=micErr(e);
 }
 }
+
+/* Multiplayer setup */
+function saveMultiConfig(){
+multiConfig.count=Math.max(1,Math.min(4,Number($('#multi_player_count').value)||2));
+multiConfig.names=Array.from({length:4},(_,i)=>{
+const input=$('#multi_name_'+i);
+return input?input.value.trim():(multiConfig.names[i]||'');
+});
+sv('sc_multi',multiConfig);
+}
+function renderMultiNames(){
+const box=$('#multi_names');if(!box)return;
+const count=Math.max(1,Math.min(4,Number($('#multi_player_count').value)||multiConfig.count||2));
+box.replaceChildren();
+for(let i=0;i<count;i++){
+const row=document.createElement('div');row.className='multi-name-row';
+const num=document.createElement('span');num.textContent=String(i+1);
+const input=document.createElement('input');input.type='text';input.id='multi_name_'+i;
+input.maxLength=24;input.placeholder=t('player')+' '+(i+1);
+input.value=multiConfig.names[i]||'';
+input.autocomplete='off';
+input.addEventListener('input',saveMultiConfig);
+row.append(num,input);box.append(row);
+}
+}
+function openMultiSetup(){
+$('#multi_player_count').value=multiConfig.count||2;
+renderMultiNames();show('multi_setup');
+}
+$('#multi_player_count').onchange=()=>{
+multiConfig.count=Number($('#multi_player_count').value);
+renderMultiNames();saveMultiConfig();
+};
+function buildMultiGrid(){
+const grid=$('#multi_grid');grid.replaceChildren();
+const n=multiPlayers.length;
+grid.style.gridTemplateColumns=n===1?'1fr':n===2?'1fr 1fr':'1fr 1fr';
+grid.style.gridTemplateRows=n<=2?'1fr':'1fr 1fr';
+for(const p of multiPlayers){
+const card=document.createElement('div');card.className='multi-player';
+const name=document.createElement('div');name.className='multi-player-name';name.textContent=p.name;
+const number=document.createElement('div');number.className='multi-player-count';
+number.dataset.multiCount=p.id;number.textContent=multiCounts[p.id]||0;
+const actions=document.createElement('div');actions.className='multi-player-actions';
+const minus=document.createElement('button');minus.type='button';minus.textContent='−';
+minus.setAttribute('aria-label','-1');
+minus.onclick=()=>{multiCounts[p.id]=Math.max(0,(multiCounts[p.id]||0)-1);refreshMultiCounts()};
+const plus=document.createElement('button');plus.type='button';plus.textContent='+';
+plus.setAttribute('aria-label','+1');
+plus.onclick=()=>addMultiCount(p.id,1);
+actions.append(minus,plus);card.append(name,number,actions);grid.append(card);
+}
+}
+async function startMultiplayer(){
+saveMultiConfig();
+const count=multiConfig.count;
+const names=Array.from({length:count},(_,i)=>multiConfig.names[i]||'');
+if(names.some(n=>!n.trim())){toast(t('multi_need_name'));return}
+if(!sounds.length){toast(t('multi_need_sound'));return}
+if(!allEnabled||!sounds.some(s=>s.enabled)){toast(t('all_off'));return}
+multiPlayers=names.map((name,i)=>({id:'player_'+i,name:name.trim()}));
+multiCounts={};multiPlayers.forEach(p=>multiCounts[p.id]=0);
+multiActive=true;muted=false;multiMuted=false;goalProgress=0;clockPaused=false;
+$('#multi_mute').textContent='🔊';
+ac();prepareProfiles();H=[];EH=[];nf=0;
+buildMultiGrid();$('#multi_pst').textContent=t('lis');
+gameActive=true;show('multi_play_screen');
+try{
+await openMic(x=>{
+if(!gameActive||!multiActive)return;
+for(let o=0;o+N<=x.length;o+=N){const[b,e]=fr(x,o);onFrame(b,e)}
+});
+if(!gameActive||!multiActive)return;
+startClock();
+}catch(e){
+gameActive=false;multiActive=false;stopClock();closeMic();
+$('#multi_pst').textContent=micErr(e);
+}
+}
+$('#multi_start').onclick=startMultiplayer;
+$('#m_multi').onclick=openMultiSetup;
+$('#multi_back').onclick=()=>go('menu');
+$('#multi_mute').onclick=()=>{
+if(!gameActive||!multiActive)return;
+multiMuted=!multiMuted;
+$('#multi_mute').textContent=multiMuted?'🔇':'🔊';
+H=[];EH=[];meter(0);
+if(multiMuted)pauseClock();else resumeClock();
+};
+
 $('#m_rec').onclick=()=>go('rec');
 $('#m_play').onclick=goPlay;
 $('#m_mic').onclick=async()=>{
@@ -716,7 +881,7 @@ s.getTracks().forEach(x=>x.stop());m.textContent=t('micok');
 };
 $('#pl').onclick=()=>inc(1,false);
 $('#mn').onclick=()=>inc(-1,false);
-$('#result_home').onclick=()=>{gameActive=false;stopClock();closeMic();show('menu')};
+$('#result_home').onclick=()=>{gameActive=false;multiActive=false;stopClock();closeMic();show('menu')};
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 
 function renderSounds(){
@@ -762,8 +927,29 @@ if(!confirm(t('confirm_delete')))return;
 sounds=sounds.filter(x=>x.id!==s.id);
 delete profileStates[s.id];persistSounds();renderSounds();toast(t('deleted'));
 };
-actions.append(toggle,edit,reset,del);card.append(actions);list.append(card);
+const groupBtn=document.createElement('button');groupBtn.textContent='👥 '+t('group');
+const groupSelect=document.createElement('select');groupSelect.className='group-select';
+const noGroup=document.createElement('option');noGroup.value='';noGroup.textContent=t('no_group');groupSelect.append(noGroup);
+for(const p of multiPlayersForAssignment()){
+const option=document.createElement('option');option.value=p.id;option.textContent=p.name;groupSelect.append(option);
 }
+groupSelect.value=s.group||'';
+groupBtn.onclick=()=>{
+groupSelect.classList.toggle('open');
+if(groupSelect.classList.contains('open'))groupSelect.focus();
+};
+groupSelect.onchange=()=>{
+s.group=groupSelect.value;persistSounds();
+};
+actions.append(toggle,edit,reset,del,groupBtn);card.append(actions,groupSelect);list.append(card);
+}
+}
+function multiPlayersForAssignment(){
+const n=Math.max(1,Math.min(4,Number(multiConfig.count)||2));
+return Array.from({length:n},(_,i)=>({
+id:'player_'+i,
+name:(multiConfig.names[i]||'').trim()||((S.lang==='ar'?'اللاعب ':'Player ')+(i+1))
+}));
 }
 $('#all_sounds_toggle').onchange=()=>{
 allEnabled=$('#all_sounds_toggle').checked;persistSounds();renderSounds();
