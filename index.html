@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -6,17 +7,50 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sound Counter</title>
 <style>
-:root{--bg:#f3f5fb;--sur:#e1e7f5;--tx:#0b1d4a;--acc:#2a5bd7;--red:#d92d4a;--grn:#17935c;box-sizing:border-box}
+:root{
+ --bg:#f3f5fb;--sur:#e1e7f5;--tx:#0b1d4a;--acc:#2a5bd7;
+ --red:#d92d4a;--grn:#17935c;--muted:rgba(0,0,0,.08);
+ --font:system-ui,-apple-system,"Segoe UI",sans-serif;
+ --radius:20px;box-sizing:border-box
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font:500 18px -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font:500 18px var(--font);transition:background .25s,color .25s}
 body{overflow:hidden;user-select:none}
 button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+/* THEMES */
+:root[data-theme="neon"]{
+ --bg:#090b1b;--sur:#191c38;--tx:#f2f2ff;--acc:#b44cff;
+ --red:#ff477e;--grn:#00dba5;--font:"Trebuchet MS",system-ui,sans-serif;
+ --radius:24px;--muted:#25294d
+}
+:root[data-theme="pastel"]{
+ --bg:#fff0f6;--sur:#f8dce9;--tx:#633d59;--acc:#c06baf;
+ --red:#e77b99;--grn:#69b99a;--font:"Segoe UI",system-ui,sans-serif;
+ --radius:28px;--muted:#f3d1e2
+}
+:root[data-theme="luxury"]{
+ --bg:#11100e;--sur:#29251e;--tx:#f5e8c9;--acc:#c9a44c;
+ --red:#c45c54;--grn:#80a878;--font:Georgia,serif;
+ --radius:8px;--muted:#383125
+}
+:root[data-theme="retro"]{
+ --bg:#17102b;--sur:#30204b;--tx:#fff1a8;--acc:#ffb000;
+ --red:#ff5577;--grn:#65e572;--font:monospace;
+ --radius:4px;--muted:#49315f
+}
+:root[data-theme="clean"]{
+ --bg:#f5f8fc;--sur:#e5edf5;--tx:#24364b;--acc:#2477c9;
+ --red:#d94b60;--grn:#269b70;--font:Arial,system-ui,sans-serif;
+ --radius:14px;--muted:#dce7f2
+}
+
 .scr{display:none;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:16px;position:relative;overflow:auto}
 .scr.on{display:flex}
 .top{position:absolute;top:12px;inset-inline:12px;display:flex;justify-content:space-between;align-items:center;z-index:2}
-.sm{background:var(--sur);padding:10px 18px;border-radius:14px;font-size:17px}
-.big{width:min(82vw,440px);height:min(24vh,170px);border-radius:30px;font-size:32px;font-weight:700;background:var(--sur);display:flex;align-items:center;justify-content:center;gap:16px}
+.sm{background:var(--sur);padding:10px 18px;border-radius:var(--radius);font-size:17px}
+.big{width:min(82vw,440px);height:min(24vh,170px);border-radius:var(--radius);font-size:32px;font-weight:700;background:var(--sur);display:flex;align-items:center;justify-content:center;gap:16px}
 .big i{width:32px;height:32px;border-radius:50%;background:var(--red)}
 .big b{color:var(--acc);font-size:38px}
 #ring{--p:0;width:min(62vmin,300px);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--red) calc(var(--p)*1%),var(--sur) 0);display:grid;place-items:center}
@@ -25,7 +59,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #rec[data-st=review] #ring{display:none}
 #rec:not([data-st=review]) .rv{display:none}
 .rv{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.b{padding:16px 28px;border-radius:18px;font-size:22px;font-weight:700;background:var(--sur)}
+.b{padding:14px 24px;border-radius:var(--radius);font-size:20px;font-weight:700;background:var(--sur)}
 .g{background:var(--grn);color:#fff}
 .d{background:var(--red);color:#fff}
 #play #pst{margin-top:38px}
@@ -33,35 +67,47 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #num{font-size:calc(var(--ns,55)*1vmin);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
 @keyframes pop{50%{transform:scale(1.18)}}
 #num.pop{animation:pop .25s}
-#mt{width:min(70vw,360px);height:10px;border-radius:5px;background:rgba(255,255,255,.16);position:relative;overflow:hidden}
-#mt i{position:absolute;inset:0 auto 0 0;width:0;background:#6fe3a5}
-#mt u{position:absolute;top:0;bottom:0;width:3px;background:#fff}
+#mt{width:min(70vw,360px);height:10px;border-radius:5px;background:var(--muted);position:relative;overflow:hidden}
+#mt i{position:absolute;inset:0 auto 0 0;width:0;background:var(--grn)}
+#mt u{position:absolute;top:0;bottom:0;width:3px;background:var(--tx)}
 .pb{display:flex;gap:16px;padding-bottom:6px}
-.pb button{width:min(38vw,210px);height:72px;border-radius:24px;font-size:30px;font-weight:700;background:rgba(255,255,255,.15);color:var(--tx)}
+.pb button{width:min(38vw,210px);height:66px;border-radius:var(--radius);font-size:28px;font-weight:700;background:var(--sur);color:var(--tx)}
 #p_mute.muted{background:var(--red);color:white}
-#play_settings{width:min(92vw,450px);background:var(--sur);padding:14px;border-radius:18px;margin-bottom:12px}
+#play_settings{width:min(92vw,450px);background:var(--sur);padding:14px;border-radius:var(--radius);margin-bottom:12px}
 #play_settings label{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px}
 #play_settings input[type=range]{width:48%}
-#set{justify-content:flex-start;padding-top:70px}
-.rows{width:min(92vw,560px);display:flex;flex-direction:column;gap:12px;padding-bottom:30px}
-.rows label{display:flex;justify-content:space-between;align-items:center;gap:14px;background:var(--sur);padding:12px 16px;border-radius:14px}
-input[type=range]{width:46%}
-input[type=checkbox]{width:28px;height:28px}
+#set{justify-content:flex-start;padding-top:72px}
+.rows{width:min(94vw,600px);display:flex;flex-direction:column;gap:12px;padding-bottom:35px}
+.settings-group{background:var(--sur);border-radius:var(--radius);overflow:hidden;width:100%}
+.settings-group summary{padding:17px;cursor:pointer;font-weight:800;font-size:20px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.settings-group summary::-webkit-details-marker{display:none}
+.settings-group summary:after{content:"＋";color:var(--acc)}
+.settings-group[open] summary:after{content:"−"}
+.group-content{padding:0 12px 14px;display:flex;flex-direction:column;gap:10px}
+.group-content label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px;background:var(--bg);border-radius:12px}
+input[type=range]{width:46%;accent-color:var(--acc)}
+input[type=checkbox]{width:25px;height:25px;accent-color:var(--acc)}
 input[type=number]{font:inherit;width:100px;padding:7px;border:0;border-radius:9px;background:var(--bg);color:var(--tx)}
-select{font:inherit;padding:6px;border-radius:8px;background:var(--bg);color:var(--tx)}
-.sw{width:34px;height:34px;border-radius:50%;margin-inline-start:6px;border:3px solid transparent}
-.sw.sel{border-color:var(--acc)}
-#s_color{width:64px;height:44px;border:0;padding:2px;background:transparent;cursor:pointer}
+select{font:inherit;padding:7px;border-radius:8px;background:var(--bg);color:var(--tx);border:1px solid var(--muted)}
+#s_color{width:55px;height:38px;border:0;padding:2px;background:transparent}
+.theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.theme-choice{border:3px solid transparent;border-radius:14px;overflow:hidden;background:var(--bg);padding:8px;text-align:center;font-weight:700}
+.theme-choice.selected{border-color:var(--acc)}
+.theme-preview{height:65px;border-radius:9px;margin-bottom:7px;display:flex;align-items:center;justify-content:center;gap:5px}
+.theme-preview i{width:16px;height:16px;border-radius:50%}
+.theme-preview b{width:34px;height:25px;border-radius:5px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#000b;color:#fff;padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .25s;pointer-events:none;font-size:16px;z-index:9;max-width:90vw;text-align:center}
 #toast.on{opacity:1}
 #game_timer{font-size:20px;font-weight:700;margin:0;min-height:1.4em}
 #result{text-align:center}
 #result_title{font-size:36px;margin:0}
 #result_text{font-size:24px;line-height:1.8;white-space:pre-line}
-@media(prefers-color-scheme:dark){
-:root:not([data-theme=light]){--bg:#0d1220;--sur:#1b2540;--tx:#e8eefc;--acc:#7aa2ff;--red:#ff5c75;--grn:#3dce8c}
+#result_home{margin-top:15px}
+@media(max-width:400px){
+ .settings-group summary{font-size:18px}
+ .group-content label{font-size:16px}
+ .theme-grid{grid-template-columns:1fr 1fr}
 }
-:root[data-theme=dark]{--bg:#0d1220;--sur:#1b2540;--tx:#e8eefc;--acc:#7aa2ff;--red:#ff5c75;--grn:#3dce8c}
 </style>
 </head>
 <body>
@@ -110,17 +156,44 @@ select{font:inherit;padding:6px;border-radius:8px;background:var(--bg);color:var
 <section id="set" class="scr">
 <div class="top"><button class="sm" data-go="menu" data-t="back"></button></div>
 <div class="rows">
+
+<details class="settings-group" open>
+<summary>🎨 <span data-t="themes"></span></summary>
+<div class="group-content">
+<div class="theme-grid" id="theme_grid">
+<button class="theme-choice" data-theme-choice="neon"><div class="theme-preview" style="background:#090b1b"><i style="background:#b44cff"></i><b style="background:#191c38"></b><i style="background:#ff477e"></i></div><span data-t="neon"></span></button>
+<button class="theme-choice" data-theme-choice="pastel"><div class="theme-preview" style="background:#fff0f6"><i style="background:#c06baf"></i><b style="background:#f8dce9"></b><i style="background:#e77b99"></i></div><span data-t="pastel"></span></button>
+<button class="theme-choice" data-theme-choice="luxury"><div class="theme-preview" style="background:#11100e"><i style="background:#c9a44c"></i><b style="background:#29251e"></b><i style="background:#c45c54"></i></div><span data-t="luxury"></span></button>
+<button class="theme-choice" data-theme-choice="retro"><div class="theme-preview" style="background:#17102b"><i style="background:#ffb000"></i><b style="background:#30204b"></b><i style="background:#ff5577"></i></div><span data-t="retro"></span></button>
+<button class="theme-choice" data-theme-choice="clean"><div class="theme-preview" style="background:#f5f8fc"><i style="background:#2477c9"></i><b style="background:#e5edf5"></b><i style="background:#269b70"></i></div><span data-t="clean"></span></button>
+</div>
+</div>
+</details>
+
+<details class="settings-group">
+<summary>🔊 <span data-t="sound_section"></span></summary>
+<div class="group-content">
 <label><span data-t="sens"></span><input id="s_sens" type="range" min="0" max="100"></label>
 <label><span data-t="cool"></span><input id="s_cool" type="range" min="0.3" max="3" step="0.1"></label>
-<label><span data-t="size"></span><input id="s_size" type="range" min="30" max="90"></label>
-<label><span data-t="meter"></span><input id="s_meter" type="checkbox"></label>
 <label><span data-t="ding"></span><input id="s_ding" type="checkbox"></label>
-<label><span data-t="neg"></span><input id="s_neg" type="checkbox"></label>
-<label><span data-t="rem"></span><input id="s_rem" type="checkbox"></label>
+<label><span data-t="meter"></span><input id="s_meter" type="checkbox"></label>
+</div>
+</details>
 
+<details class="settings-group">
+<summary>🎮 <span data-t="game_section"></span></summary>
+<div class="group-content">
 <label><span data-t="goal_on"></span><input id="s_goal_on" type="checkbox"></label>
 <label><span data-t="goal_number"></span><input id="s_goal" type="number" min="1" step="1" inputmode="numeric"></label>
+<label><span data-t="neg"></span><input id="s_neg" type="checkbox"></label>
+<label><span data-t="rem"></span><input id="s_rem" type="checkbox"></label>
+<label><span data-t="size"></span><input id="s_size" type="range" min="30" max="90"></label>
+</div>
+</details>
 
+<details class="settings-group">
+<summary>⏱️ <span data-t="timer_section"></span></summary>
+<div class="group-content">
 <label><span data-t="timer_down"></span><input id="s_timer_on" type="checkbox"></label>
 <label><span data-t="timer_mode"></span>
 <select id="s_timer_mode">
@@ -128,17 +201,29 @@ select{font:inherit;padding:6px;border-radius:8px;background:var(--bg);color:var
 <option value="infinite" data-t="infinite"></option>
 </select></label>
 <label><span data-t="timer_seconds"></span><input id="s_timer_seconds" type="number" min="1" step="1" inputmode="numeric"></label>
-
 <label><span data-t="timer_up"></span><input id="s_timer_up" type="checkbox"></label>
+<p style="font-size:14px;opacity:.7" data-t="mute_pause_note"></p>
+</div>
+</details>
 
-<label><span data-t="bg"></span><span id="sw"></span></label>
-<label><span data-t="color"></span><input id="s_color" type="color"></label>
+<details class="settings-group">
+<summary>🌐 <span data-t="general_section"></span></summary>
+<div class="group-content">
 <label><span data-t="lang"></span>
-<select id="s_lang"><option value="en">English</option><option value="ar">العربية</option></select>
-</label>
+<select id="s_lang"><option value="en">English</option><option value="ar">العربية</option></select></label>
+<label><span data-t="color"></span><input id="s_color" type="color"></label>
+</div>
+</details>
+
+<details class="settings-group">
+<summary>💾 <span data-t="data_section"></span></summary>
+<div class="group-content">
 <button class="b" id="b_reset" data-t="reset"></button>
 <button class="b" id="b_defaults" data-t="defaults"></button>
-<button class="b" id="b_del" data-t="delsaved"></button>
+<button class="b d" id="b_del" data-t="delsaved"></button>
+</div>
+</details>
+
 </div>
 </section>
 
@@ -154,10 +239,10 @@ back:'Back',listen:'Listen',hint:'Tap to record (up to 5 seconds)',
 silent:'Didn’t hear anything, try again',nomic:'Microphone error',
 nosound:'Record a sound first',lis:'Listening…',
 sens:'Sensitivity',cool:'Wait between counts',meter:'Match meter',
-ding:'Ding on count',bg:'Background',size:'Number size',
-neg:'Allow negative numbers',rem:'Remember count',lang:'Language',
-reset:'Reset count',delsaved:'Delete saved sound',again:'Tap again to confirm',
-allow:'Allow microphone',micok:'Microphone works ✓',color:'App color',
+ding:'Ding on count',size:'Number size',neg:'Allow negative numbers',
+rem:'Remember count',lang:'Language',reset:'Reset count',
+delsaved:'Delete saved sound',again:'Tap again to confirm',
+allow:'Allow microphone',micok:'Microphone works ✓',color:'Accent color',
 defaults:'Restore default settings',
 goal_on:'Enable goal',goal_number:'Goal count',
 timer_down:'Countdown timer',timer_up:'Count-up timer',
@@ -165,6 +250,12 @@ timer_mode:'Countdown mode',fixed:'Fixed time',infinite:'Infinite',
 timer_seconds:'Time in seconds',win:'🎉 You reached the goal!',
 time_up:'⏰ Time is up!',final_count:'Final count:',
 elapsed:'Elapsed time:',home:'Main menu',
+themes:'Themes',neon:'Neon Gaming',pastel:'Pastel',
+luxury:'Luxury',retro:'Retro Arcade',clean:'Clean',
+sound_section:'Sound settings',game_section:'Game settings',
+timer_section:'Timer settings',general_section:'General settings',
+data_section:'Data and storage',
+mute_pause_note:'The timer pauses automatically while muted and resumes when unmuted.',
 e_ins:'This page needs HTTPS. Open it from an https:// link',
 e_frm:'This page is inside a frame that blocks the microphone. Open it directly in Safari',
 e_den:'Microphone denied. Allow it in your browser settings, then reload',
@@ -176,9 +267,9 @@ back:'رجوع',listen:'استماع',hint:'اضغط للتسجيل (حتى 5 ث
 silent:'ما سمعت شي، جرّب مرة ثانية',nomic:'خطأ في الميكروفون',
 nosound:'سجّل صوتًا أولًا',lis:'أسمعك…',
 sens:'الحساسية',cool:'الانتظار بين العدّات',meter:'مؤشر التشابه',
-ding:'صوت عند كل عدّة',bg:'الخلفية',size:'حجم الرقم',
-neg:'السماح بالأرقام السالبة',rem:'تذكّر الرقم',lang:'اللغة',
-reset:'تصفير العدّاد',delsaved:'حذف الصوت المحفوظ',again:'اضغط مرة ثانية للتأكيد',
+ding:'صوت عند كل عدّة',size:'حجم الرقم',neg:'السماح بالأرقام السالبة',
+rem:'تذكّر الرقم',lang:'اللغة',reset:'تصفير العدّاد',
+delsaved:'حذف الصوت المحفوظ',again:'اضغط مرة ثانية للتأكيد',
 allow:'السماح بالميكروفون',micok:'المايك شغّال ✓',color:'لون التطبيق',
 defaults:'استعادة الإعدادات الأصلية',
 goal_on:'تفعيل الهدف',goal_number:'عدد الهدف',
@@ -187,6 +278,12 @@ timer_mode:'نوع المؤقت التنازلي',fixed:'وقت محدد',infini
 timer_seconds:'الوقت بالثواني',win:'🎉 وصلت إلى الهدف!',
 time_up:'⏰ انتهى الوقت!',final_count:'العدد النهائي:',
 elapsed:'الوقت المستغرق:',home:'القائمة الرئيسية',
+themes:'الثيمات',neon:'نيون للألعاب',pastel:'باستيل',
+luxury:'فاخر',retro:'ألعاب قديمة',clean:'بسيط ونظيف',
+sound_section:'إعدادات الصوت',game_section:'إعدادات اللعب',
+timer_section:'إعدادات المؤقت',general_section:'إعدادات عامة',
+data_section:'البيانات والحفظ',
+mute_pause_note:'يتوقف المؤقت تلقائيًا عند تفعيل الميوت ويستكمل عند إلغائه.',
 e_ins:'الصفحة تحتاج HTTPS. افتحها من رابط يبدأ بـ https://',
 e_frm:'الصفحة داخل إطار يمنع المايك. افتحها مباشرة في المتصفح',
 e_den:'المايك مرفوض. اسمح باستخدام الميكروفون من إعدادات المتصفح ثم أعد تحميل الصفحة',
@@ -197,7 +294,7 @@ e_nf:'ما لقيت ميكروفون',e_bsy:'المايك مشغول في تطب
 const DEFAULTS={
 sens:50,cool:1,meter:1,ding:1,bg:'#0b1d4a',
 accent:'#2a5bd7',size:55,neg:0,rem:0,lang:'ar',
-goalOn:0,goal:5,timerOn:0,timerMode:'fixed',
+theme:'clean',goalOn:0,goal:5,timerOn:0,timerMode:'fixed',
 timerSeconds:60,timerUp:0
 };
 
@@ -205,6 +302,7 @@ let S={...DEFAULTS};
 const ld=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 Object.assign(S,ld('sc_set')||{});
+if(!['neon','pastel','luxury','retro','clean'].includes(S.theme))S.theme='clean';
 
 let TPL=ld('sc_tpl');
 if(!(TPL&&TPL.T&&TPL.T.length))TPL=null;
@@ -212,8 +310,15 @@ if(!(TPL&&TPL.T&&TPL.T.length))TPL=null;
 let ctx=null,mic=null,tok=0,st='idle',rc=[],rn=0,rs=null;
 let H=[],EH=[],nf=0,armed=true,lastC=0,count=0,ed=[];
 let Tn=null,muted=false;
-let gameActive=false,gameTimerInterval=null,gameDeadline=0;
+let gameActive=false,gameTimerInterval=null;
 let gameStartTime=0,goalProgress=0;
+
+/* Clock state: elapsed and remaining time are preserved during mute */
+let clockPaused=false;
+let elapsedBeforePause=0;
+let clockRunStarted=0;
+let countdownRemaining=0;
+let countdownRunStarted=0;
 
 const t=k=>(D[S.lang]||D.en)[k];
 const thr=()=>.9-.35*S.sens/100;
@@ -221,7 +326,9 @@ const thr=()=>.9-.35*S.sens/100;
 function tr(){
 document.documentElement.lang=S.lang;
 document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';
-document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+document.querySelectorAll('[data-t]').forEach(e=>{
+e.textContent=t(e.dataset.t);
+});
 if(st==='idle')$('#rst').textContent=t('hint');
 }
 
@@ -233,26 +340,66 @@ clearTimeout(toast.h);
 toast.h=setTimeout(()=>e.classList.remove('on'),2400);
 }
 
+function applyTheme(){
+document.documentElement.dataset.theme=S.theme||'clean';
+document.querySelectorAll('[data-theme-choice]').forEach(b=>{
+b.classList.toggle('selected',b.dataset.themeChoice===S.theme);
+});
+}
+
 function applyAccent(){
 document.documentElement.style.setProperty('--acc',S.accent||DEFAULTS.accent);
 }
 
 function show(id){
 document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id===id));
-const r=document.documentElement.style;
 if(id==='play'){
-r.setProperty('--bg',S.bg);
-r.setProperty('--tx','#fff');
-r.setProperty('--ns',S.size);
+document.documentElement.style.setProperty('--ns',S.size);
 }else{
-r.removeProperty('--bg');
-r.removeProperty('--tx');
+document.documentElement.style.removeProperty('--ns');
 }
 }
 
 function stopClock(){
 clearInterval(gameTimerInterval);
 gameTimerInterval=null;
+}
+
+function getElapsedMs(){
+if(clockPaused)return elapsedBeforePause;
+if(!clockRunStarted)return elapsedBeforePause;
+return elapsedBeforePause+(Date.now()-clockRunStarted);
+}
+
+function getRemainingMs(){
+if(clockPaused)return countdownRemaining;
+if(!countdownRunStarted)return countdownRemaining;
+return Math.max(0,countdownRemaining-(Date.now()-countdownRunStarted));
+}
+
+function pauseClock(){
+if(!gameActive||clockPaused)return;
+elapsedBeforePause=getElapsedMs();
+if(S.timerOn&&S.timerMode==='fixed'){
+countdownRemaining=getRemainingMs();
+}
+clockPaused=true;
+clockRunStarted=0;
+countdownRunStarted=0;
+stopClock();
+updateClock();
+}
+
+function resumeClock(){
+if(!gameActive||!clockPaused)return;
+clockPaused=false;
+clockRunStarted=Date.now();
+if(S.timerOn&&S.timerMode==='fixed'){
+countdownRunStarted=Date.now();
+}
+stopClock();
+updateClock();
+gameTimerInterval=setInterval(updateClock,250);
 }
 
 function closeMic(){
@@ -268,6 +415,7 @@ function go(id){
 gameActive=false;
 stopClock();
 closeMic();
+clockPaused=false;
 if(id==='rec')ui('idle');
 show(id);
 }
@@ -303,8 +451,8 @@ let cr=1,ci=0;
 for(let k=0;k<h;k++){
 const u=i+k,v=u+h;
 const tr_=r[v]*cr-m[v]*ci,ti=r[v]*ci+m[v]*cr;
-r[v]=r[u]-tr_;m[v]=m[u]-ti;
-r[u]+=tr_;m[u]+=ti;
+r[v]=r[u]-tr_;m[v]=m[u]-ti_;
+r[u]+=tr_;m[u]+=ti_;
 const q=cr*wr-ci*wi;
 ci=cr*wi+ci*wr;cr=q;
 }
@@ -451,17 +599,19 @@ return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
 
 function finishGame(reason){
 if(!gameActive)return;
+const elapsed=getElapsedMs();
 gameActive=false;
 stopClock();
 closeMic();
 muted=false;
+clockPaused=false;
 $('#p_mute').textContent='🔊';
 $('#p_mute').classList.remove('muted');
 
 $('#result_title').textContent=reason==='goal'?t('win'):t('time_up');
 
 let msg=t('final_count')+' '+count;
-if(S.timerUp)msg+='\n'+t('elapsed')+' '+formatTime((Date.now()-gameStartTime)/1000);
+if(S.timerUp)msg+='\n'+t('elapsed')+' '+formatTime(elapsed/1000);
 $('#result_text').textContent=msg;
 $('#game_timer').textContent='';
 show('result');
@@ -474,13 +624,14 @@ if(goalProgress>=Math.max(1,Number(S.goal)||1))finishGame('goal');
 
 function updateClock(){
 if(!gameActive)return;
+if(clockPaused)return;
 
 if(S.timerOn&&S.timerMode==='fixed'){
-const left=Math.max(0,Math.ceil((gameDeadline-Date.now())/1000));
+const left=Math.max(0,Math.ceil(getRemainingMs()/1000));
 $('#game_timer').textContent='⏳ '+formatTime(left);
 if(left<=0){finishGame('time');return}
 }else if(S.timerUp){
-$('#game_timer').textContent='⏱ '+formatTime((Date.now()-gameStartTime)/1000);
+$('#game_timer').textContent='⏱ '+formatTime(getElapsedMs()/1000);
 }else{
 $('#game_timer').textContent='';
 }
@@ -488,10 +639,12 @@ $('#game_timer').textContent='';
 
 function startClock(){
 stopClock();
-gameStartTime=Date.now();
-if(S.timerOn&&S.timerMode==='fixed'){
-gameDeadline=Date.now()+Math.max(1,Number(S.timerSeconds)||60)*1000;
-}
+clockPaused=false;
+elapsedBeforePause=0;
+clockRunStarted=Date.now();
+countdownRemaining=(S.timerOn&&S.timerMode==='fixed')
+?Math.max(1,Number(S.timerSeconds)||60)*1000:0;
+countdownRunStarted=Date.now();
 updateClock();
 if(gameActive)gameTimerInterval=setInterval(updateClock,250);
 }
@@ -515,7 +668,7 @@ const n=$('#num');
 n.classList.remove('pop');void n.offsetWidth;n.classList.add('pop');
 if(auto&&S.ding)ding();
 
-/* الهدف يحسب مرات اكتشاف الصوت فقط */
+/* Goal counts detected sounds only */
 if(auto&&d>0&&gameActive){
 goalProgress++;
 checkGoal();
@@ -561,6 +714,7 @@ ac();
 Tn=nz(Float32Array.from(TPL.T.flat()));
 H=[];EH=[];armed=true;lastC=0;
 muted=false;goalProgress=0;
+clockPaused=false;
 
 $('#p_mute').textContent='🔊';
 $('#p_mute').classList.remove('muted');
@@ -617,7 +771,7 @@ gameActive=false;stopClock();closeMic();show('menu');
 
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 
-/* Settings */
+/* Settings bindings */
 function bind(id,key,type){
 const e=$('#s_'+id);
 if(type==='c')e.checked=!!S[key];
@@ -683,18 +837,14 @@ S.timerMode=$('#s_timer_mode').value;
 sv('sc_set',S);
 };
 
-/* Background choices */
-const mark=()=>{
-document.querySelectorAll('.sw').forEach(b=>b.classList.toggle('sel',b.dataset.c===S.bg));
+/* Theme selection */
+document.querySelectorAll('[data-theme-choice]').forEach(b=>{
+b.onclick=()=>{
+S.theme=b.dataset.themeChoice;
+sv('sc_set',S);
+applyTheme();
 };
-
-['#0b1d4a','#0a4d9a','#0b4f5c','#3a1f6e','#0a0a12'].forEach(c=>{
-const b=document.createElement('button');
-b.className='sw';b.dataset.c=c;b.style.background=c;b.setAttribute('aria-label',c);
-b.onclick=()=>{S.bg=c;sv('sc_set',S);mark()};
-$('#sw').append(b);
 });
-mark();
 
 /* Quick settings during play */
 function syncPlaySettings(){
@@ -726,13 +876,21 @@ updatePlaySetting('p_cool','cool','range');
 updatePlaySetting('p_size','size','range');
 updatePlaySetting('p_meter','meter','check');
 
-/* Mute */
+/* Mute: pause/resume both timer modes */
 $('#p_mute').onclick=()=>{
 muted=!muted;
 $('#p_mute').textContent=muted?'🔇':'🔊';
 $('#p_mute').classList.toggle('muted',muted);
 H=[];EH=[];meter(0);
-if(muted){armed=false}else{armed=true;lastC=performance.now()}
+
+if(muted){
+armed=false;
+pauseClock();
+}else{
+armed=true;
+lastC=performance.now();
+resumeClock();
+}
 };
 
 /* Confirmation actions */
@@ -762,6 +920,7 @@ $('#num').textContent='0';
 twice('#b_defaults',()=>{
 S={...DEFAULTS};
 sv('sc_set',S);
+
 $('#s_sens').value=S.sens;
 $('#s_cool').value=S.cool;
 $('#s_size').value=S.size;
@@ -777,7 +936,12 @@ $('#s_timer_on').checked=!!S.timerOn;
 $('#s_timer_up').checked=!!S.timerUp;
 $('#s_timer_mode').value=S.timerMode;
 $('#s_timer_seconds').value=S.timerSeconds;
-applyAccent();mark();syncPlaySettings();tr();
+
+applyAccent();
+applyTheme();
+syncPlaySettings();
+tr();
+
 if($('#play').classList.contains('on')){
 document.documentElement.style.setProperty('--ns',S.size);
 $('#mt').style.display=S.meter?'':'none';
@@ -790,6 +954,7 @@ TPL=null;
 try{localStorage.removeItem('sc_tpl')}catch(e){}
 });
 
+applyTheme();
 tr();
 ui('idle');
 </script>
