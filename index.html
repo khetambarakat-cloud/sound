@@ -5,357 +5,78 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sound Counter</title>
-
 <style>
-:root{
-box-sizing:border-box;
-padding-top:env(safe-area-inset-top,0px);
-padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#f3f5fb;
---sur:#e1e7f5;
---tx:#0b1d4a;
---acc:#2a5bd7;
---red:#d92d4a;
---grn:#17935c;
-}
-@media(prefers-color-scheme:dark){
-:root:not([data-theme=light]){
---bg:#0d1220;
---sur:#1b2540;
---tx:#e8eefc;
---acc:#7aa2ff;
---red:#ff5c75;
---grn:#3dce8c;
-}
-}
-:root[data-theme=dark]{
---bg:#0d1220;
---sur:#1b2540;
---tx:#e8eefc;
---acc:#7aa2ff;
---red:#ff5c75;
---grn:#3dce8c;
-}
-html{
-height:100%;
-background:var(--bg);
-scroll-padding-top:env(safe-area-inset-top,0px);
-}
-*{
-box-sizing:border-box;
--webkit-tap-highlight-color:transparent;
-}
-body{
-margin:0;
-height:100%;
-background:var(--bg);
-color:var(--tx);
-font:500 18px -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;
-overflow:hidden;
--webkit-user-select:none;
-user-select:none;
-}
-button{
-font:inherit;
-color:inherit;
-border:0;
-cursor:pointer;
-touch-action:manipulation;
-}
-button:focus-visible{
-outline:3px solid var(--acc);
-outline-offset:2px;
-}
-.scr{
-display:none;
-height:100%;
-flex-direction:column;
-align-items:center;
-justify-content:center;
-gap:18px;
-padding:16px;
-position:relative;
-overflow:auto;
-}
+:root{--bg:#f3f5fb;--sur:#e1e7f5;--tx:#0b1d4a;--acc:#2a5bd7;--red:#d92d4a;--grn:#17935c;box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font:500 18px -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+body{overflow:hidden;user-select:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scr{display:none;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:16px;position:relative;overflow:auto}
 .scr.on{display:flex}
-.top{
-position:absolute;
-top:12px;
-inset-inline:12px;
-display:flex;
-justify-content:space-between;
-align-items:center;
-z-index:2;
-}
-.sm{
-background:var(--sur);
-padding:10px 18px;
-border-radius:14px;
-font-size:17px;
-}
-.big{
-width:min(82vw,440px);
-height:min(24vh,170px);
-border-radius:30px;
-font-size:32px;
-font-weight:700;
-background:var(--sur);
-display:flex;
-align-items:center;
-justify-content:center;
-gap:16px;
-}
-.big i{
-width:32px;
-height:32px;
-border-radius:50%;
-background:var(--red);
-}
-.big b{
-color:var(--acc);
-font-size:38px;
-}
-#ring{
---p:0;
-width:min(62vmin,300px);
-aspect-ratio:1;
-border-radius:50%;
-background:conic-gradient(var(--red) calc(var(--p)*1%),var(--sur) 0);
-display:grid;
-place-items:center;
-}
-#rb{
-width:86%;
-height:86%;
-border-radius:50%;
-background:var(--red);
-color:#fff;
-font-size:30px;
-font-weight:700;
-}
-#rst,#pst,#mst{
-margin:0;
-min-height:1.4em;
-text-align:center;
-opacity:.75;
-padding-inline:20px;
-}
+.top{position:absolute;top:12px;inset-inline:12px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.sm{background:var(--sur);padding:10px 18px;border-radius:14px;font-size:17px}
+.big{width:min(82vw,440px);height:min(24vh,170px);border-radius:30px;font-size:32px;font-weight:700;background:var(--sur);display:flex;align-items:center;justify-content:center;gap:16px}
+.big i{width:32px;height:32px;border-radius:50%;background:var(--red)}
+.big b{color:var(--acc);font-size:38px}
+#ring{--p:0;width:min(62vmin,300px);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--red) calc(var(--p)*1%),var(--sur) 0);display:grid;place-items:center}
+#rb{width:86%;height:86%;border-radius:50%;background:var(--red);color:#fff;font-size:30px;font-weight:700}
+#rst,#pst,#mst{margin:0;min-height:1.4em;text-align:center;opacity:.75;padding-inline:20px}
 #rec[data-st=review] #ring{display:none}
 #rec:not([data-st=review]) .rv{display:none}
-.rv{
-display:flex;
-gap:12px;
-flex-wrap:wrap;
-justify-content:center;
-}
-.b{
-padding:16px 28px;
-border-radius:18px;
-font-size:22px;
-font-weight:700;
-background:var(--sur);
-}
+.rv{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.b{padding:16px 28px;border-radius:18px;font-size:22px;font-weight:700;background:var(--sur)}
 .g{background:var(--grn);color:#fff}
 .d{background:var(--red);color:#fff}
-#play #pst{margin-top:45px}
-.cen{
-flex:1;
-display:grid;
-place-items:center;
-width:100%;
-min-height:90px;
-}
-#num{
-font-size:calc(var(--ns,55)*1vmin);
-font-weight:800;
-line-height:1;
-font-variant-numeric:tabular-nums;
-}
-@keyframes pop{
-50%{transform:scale(1.18)}
-}
+#play #pst{margin-top:38px}
+.cen{flex:1;display:grid;place-items:center;width:100%;min-height:90px}
+#num{font-size:calc(var(--ns,55)*1vmin);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+@keyframes pop{50%{transform:scale(1.18)}}
 #num.pop{animation:pop .25s}
-@media(prefers-reduced-motion:reduce){
-#num.pop{animation:none}
-}
-#mt{
-width:min(70vw,360px);
-height:10px;
-border-radius:5px;
-background:rgba(255,255,255,.16);
-position:relative;
-overflow:hidden;
-}
-#mt i{
-position:absolute;
-inset:0 auto 0 0;
-width:0;
-background:#6fe3a5;
-}
-#mt u{
-position:absolute;
-top:0;
-bottom:0;
-width:3px;
-background:#fff;
-}
-.pb{
-display:flex;
-gap:16px;
-padding-bottom:6px;
-}
-.pb button{
-width:min(38vw,210px);
-height:72px;
-border-radius:24px;
-font-size:30px;
-font-weight:700;
-background:rgba(255,255,255,.15);
-color:var(--tx);
-}
-#p_mute.muted{
-background:var(--red);
-color:white;
-}
-#play_settings{
-width:min(92vw,450px);
-background:var(--sur);
-padding:14px;
-border-radius:18px;
-margin-bottom:12px;
-}
-#play_settings label{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:10px;
-padding:10px;
-}
+#mt{width:min(70vw,360px);height:10px;border-radius:5px;background:rgba(255,255,255,.16);position:relative;overflow:hidden}
+#mt i{position:absolute;inset:0 auto 0 0;width:0;background:#6fe3a5}
+#mt u{position:absolute;top:0;bottom:0;width:3px;background:#fff}
+.pb{display:flex;gap:16px;padding-bottom:6px}
+.pb button{width:min(38vw,210px);height:72px;border-radius:24px;font-size:30px;font-weight:700;background:rgba(255,255,255,.15);color:var(--tx)}
+#p_mute.muted{background:var(--red);color:white}
+#play_settings{width:min(92vw,450px);background:var(--sur);padding:14px;border-radius:18px;margin-bottom:12px}
+#play_settings label{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px}
 #play_settings input[type=range]{width:48%}
-#set{
-justify-content:flex-start;
-padding-top:70px;
-}
-.rows{
-width:min(92vw,560px);
-display:flex;
-flex-direction:column;
-gap:12px;
-padding-bottom:30px;
-}
-.rows label{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:14px;
-background:var(--sur);
-padding:12px 16px;
-border-radius:14px;
-}
+#set{justify-content:flex-start;padding-top:70px}
+.rows{width:min(92vw,560px);display:flex;flex-direction:column;gap:12px;padding-bottom:30px}
+.rows label{display:flex;justify-content:space-between;align-items:center;gap:14px;background:var(--sur);padding:12px 16px;border-radius:14px}
 input[type=range]{width:46%}
 input[type=checkbox]{width:28px;height:28px}
-input[type=number]{
-font:inherit;
-width:100px;
-padding:7px;
-border:0;
-border-radius:9px;
-background:var(--bg);
-color:var(--tx);
-}
-select{
-font:inherit;
-padding:6px;
-border-radius:8px;
-background:var(--bg);
-color:var(--tx);
-}
-.sw{
-width:34px;
-height:34px;
-border-radius:50%;
-margin-inline-start:6px;
-border:3px solid transparent;
-}
+input[type=number]{font:inherit;width:100px;padding:7px;border:0;border-radius:9px;background:var(--bg);color:var(--tx)}
+select{font:inherit;padding:6px;border-radius:8px;background:var(--bg);color:var(--tx)}
+.sw{width:34px;height:34px;border-radius:50%;margin-inline-start:6px;border:3px solid transparent}
 .sw.sel{border-color:var(--acc)}
-#s_color{
-width:64px;
-height:44px;
-border:0;
-padding:2px;
-background:transparent;
-cursor:pointer;
-}
-#toast{
-position:fixed;
-left:50%;
-bottom:48px;
-transform:translateX(-50%);
-background:#000b;
-color:#fff;
-padding:10px 16px;
-border-radius:12px;
-opacity:0;
-transition:opacity .25s;
-pointer-events:none;
-font-size:16px;
-z-index:9;
-max-width:90vw;
-text-align:center;
-}
+#s_color{width:64px;height:44px;border:0;padding:2px;background:transparent;cursor:pointer}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#000b;color:#fff;padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .25s;pointer-events:none;font-size:16px;z-index:9;max-width:90vw;text-align:center}
 #toast.on{opacity:1}
-.credit{
-font-size:14px;
-opacity:.55;
-letter-spacing:2px;
-margin-top:8px;
-font-weight:600;
+#game_timer{font-size:20px;font-weight:700;margin:0;min-height:1.4em}
+#result{text-align:center}
+#result_title{font-size:36px;margin:0}
+#result_text{font-size:24px;line-height:1.8;white-space:pre-line}
+@media(prefers-color-scheme:dark){
+:root:not([data-theme=light]){--bg:#0d1220;--sur:#1b2540;--tx:#e8eefc;--acc:#7aa2ff;--red:#ff5c75;--grn:#3dce8c}
 }
-#game_timer{
-font-size:20px;
-font-weight:700;
-margin:0;
-min-height:1.4em;
-}
-#result{
-text-align:center;
-}
-#result_title{
-font-size:36px;
-margin:0;
-}
-#result_text{
-font-size:24px;
-line-height:1.8;
-}
+:root[data-theme=dark]{--bg:#0d1220;--sur:#1b2540;--tx:#e8eefc;--acc:#7aa2ff;--red:#ff5c75;--grn:#3dce8c}
 </style>
 </head>
-
 <body>
 
 <section id="menu" class="scr on">
-<div class="top">
-<span></span>
-<button class="sm" data-go="set">⚙️ <span data-t="set"></span></button>
-</div>
-<button class="big" id="m_rec">
-<i></i><span data-t="rec"></span>
-</button>
-<button class="big" id="m_play">
-<b>▶</b><span data-t="play"></span>
-</button>
+<div class="top"><span></span><button class="sm" data-go="set">⚙️ <span data-t="set"></span></button></div>
+<button class="big" id="m_rec"><i></i><span data-t="rec"></span></button>
+<button class="big" id="m_play"><b>▶</b><span data-t="play"></span></button>
 <button class="sm" id="m_mic" data-t="allow"></button>
 <p id="mst"></p>
-<p class="credit">By Adel</p>
 </section>
 
 <section id="rec" class="scr" data-st="idle">
-<div class="top">
-<button class="sm" data-go="menu" data-t="back"></button>
-</div>
-<div id="ring">
-<button id="rb" data-t="rec"></button>
-</div>
+<div class="top"><button class="sm" data-go="menu" data-t="back"></button></div>
+<div id="ring"><button id="rb" data-t="rec"></button></div>
 <p id="rst"></p>
 <div class="rv">
 <button class="b" id="bl" data-t="listen"></button>
@@ -365,130 +86,55 @@ line-height:1.8;
 </section>
 
 <section id="play" class="scr">
-<div class="top">
-<button class="sm" data-go="menu" data-t="back"></button>
-</div>
+<div class="top"><button class="sm" data-go="menu" data-t="back"></button></div>
 <p id="pst"></p>
 <p id="game_timer"></p>
-<div class="cen">
-<div id="num">0</div>
-</div>
-<div id="mt">
-<i></i><u></u>
-</div>
-<div class="pb">
-<button id="mn">−1</button>
-<button id="pl">+1</button>
-</div>
-<div class="pb">
-<button id="p_mute">🔊</button>
-<button id="p_settings">⚙️</button>
-</div>
+<div class="cen"><div id="num">0</div></div>
+<div id="mt"><i></i><u></u></div>
+<div class="pb"><button id="mn">−1</button><button id="pl">+1</button></div>
+<div class="pb"><button id="p_mute">🔊</button><button id="p_settings">⚙️</button></div>
 <div id="play_settings" style="display:none">
-<label>
-<span data-t="sens"></span>
-<input id="p_sens" type="range" min="0" max="100">
-</label>
-<label>
-<span data-t="cool"></span>
-<input id="p_cool" type="range" min="0.3" max="3" step="0.1">
-</label>
-<label>
-<span data-t="size"></span>
-<input id="p_size" type="range" min="30" max="90">
-</label>
-<label>
-<span data-t="meter"></span>
-<input id="p_meter" type="checkbox">
-</label>
+<label><span data-t="sens"></span><input id="p_sens" type="range" min="0" max="100"></label>
+<label><span data-t="cool"></span><input id="p_cool" type="range" min="0.3" max="3" step="0.1"></label>
+<label><span data-t="size"></span><input id="p_size" type="range" min="30" max="90"></label>
+<label><span data-t="meter"></span><input id="p_meter" type="checkbox"></label>
 </div>
 </section>
 
 <section id="result" class="scr">
-<h1 id="result_title">🏆</h1>
+<h1 id="result_title"></h1>
 <p id="result_text"></p>
 <button class="b g" id="result_home" data-t="home"></button>
 </section>
 
 <section id="set" class="scr">
-<div class="top">
-<button class="sm" data-go="menu" data-t="back"></button>
-</div>
-
+<div class="top"><button class="sm" data-go="menu" data-t="back"></button></div>
 <div class="rows">
-<label>
-<span data-t="sens"></span>
-<input id="s_sens" type="range" min="0" max="100">
-</label>
-<label>
-<span data-t="cool"></span>
-<input id="s_cool" type="range" min="0.3" max="3" step="0.1">
-</label>
-<label>
-<span data-t="size"></span>
-<input id="s_size" type="range" min="30" max="90">
-</label>
-<label>
-<span data-t="meter"></span>
-<input id="s_meter" type="checkbox">
-</label>
-<label>
-<span data-t="ding"></span>
-<input id="s_ding" type="checkbox">
-</label>
-<label>
-<span data-t="neg"></span>
-<input id="s_neg" type="checkbox">
-</label>
-<label>
-<span data-t="rem"></span>
-<input id="s_rem" type="checkbox">
-</label>
+<label><span data-t="sens"></span><input id="s_sens" type="range" min="0" max="100"></label>
+<label><span data-t="cool"></span><input id="s_cool" type="range" min="0.3" max="3" step="0.1"></label>
+<label><span data-t="size"></span><input id="s_size" type="range" min="30" max="90"></label>
+<label><span data-t="meter"></span><input id="s_meter" type="checkbox"></label>
+<label><span data-t="ding"></span><input id="s_ding" type="checkbox"></label>
+<label><span data-t="neg"></span><input id="s_neg" type="checkbox"></label>
+<label><span data-t="rem"></span><input id="s_rem" type="checkbox"></label>
 
-<label>
-<span data-t="goal_on"></span>
-<input id="s_goal_on" type="checkbox">
-</label>
-<label>
-<span data-t="goal_number"></span>
-<input id="s_goal" type="number" min="1" step="1" inputmode="numeric">
-</label>
+<label><span data-t="goal_on"></span><input id="s_goal_on" type="checkbox"></label>
+<label><span data-t="goal_number"></span><input id="s_goal" type="number" min="1" step="1" inputmode="numeric"></label>
 
-<label>
-<span data-t="timer_down"></span>
-<input id="s_timer_on" type="checkbox">
-</label>
-<label>
-<span data-t="timer_mode"></span>
+<label><span data-t="timer_down"></span><input id="s_timer_on" type="checkbox"></label>
+<label><span data-t="timer_mode"></span>
 <select id="s_timer_mode">
 <option value="fixed" data-t="fixed"></option>
 <option value="infinite" data-t="infinite"></option>
-</select>
-</label>
-<label>
-<span data-t="timer_seconds"></span>
-<input id="s_timer_seconds" type="number" min="1" step="1" inputmode="numeric">
-</label>
+</select></label>
+<label><span data-t="timer_seconds"></span><input id="s_timer_seconds" type="number" min="1" step="1" inputmode="numeric"></label>
 
-<label>
-<span data-t="timer_up"></span>
-<input id="s_timer_up" type="checkbox">
-</label>
+<label><span data-t="timer_up"></span><input id="s_timer_up" type="checkbox"></label>
 
-<label>
-<span data-t="bg"></span>
-<span id="sw"></span>
-</label>
-<label>
-<span data-t="color"></span>
-<input id="s_color" type="color">
-</label>
-<label>
-<span data-t="lang"></span>
-<select id="s_lang">
-<option value="en">English</option>
-<option value="ar">العربية</option>
-</select>
+<label><span data-t="bg"></span><span id="sw"></span></label>
+<label><span data-t="color"></span><input id="s_color" type="color"></label>
+<label><span data-t="lang"></span>
+<select id="s_lang"><option value="en">English</option><option value="ar">العربية</option></select>
 </label>
 <button class="b" id="b_reset" data-t="reset"></button>
 <button class="b" id="b_defaults" data-t="defaults"></button>
@@ -510,27 +156,18 @@ nosound:'Record a sound first',lis:'Listening…',
 sens:'Sensitivity',cool:'Wait between counts',meter:'Match meter',
 ding:'Ding on count',bg:'Background',size:'Number size',
 neg:'Allow negative numbers',rem:'Remember count',lang:'Language',
-reset:'Reset count',delsaved:'Delete saved sound',
-again:'Tap again to confirm',allow:'Allow microphone',
-micok:'Microphone works ✓',
-color:'App color',
+reset:'Reset count',delsaved:'Delete saved sound',again:'Tap again to confirm',
+allow:'Allow microphone',micok:'Microphone works ✓',color:'App color',
 defaults:'Restore default settings',
-goal_on:'Enable goal',
-goal_number:'Goal count',
-timer_down:'Countdown timer',
-timer_up:'Count-up timer',
-timer_mode:'Countdown mode',
-fixed:'Fixed time',
-infinite:'Infinite',
-timer_seconds:'Time in seconds',
-win:'🎉 You reached the goal!',
-time_up:'⏰ Time is up!',
-final_count:'Final count:',
-elapsed:'Elapsed time:',
-home:'Main menu',
+goal_on:'Enable goal',goal_number:'Goal count',
+timer_down:'Countdown timer',timer_up:'Count-up timer',
+timer_mode:'Countdown mode',fixed:'Fixed time',infinite:'Infinite',
+timer_seconds:'Time in seconds',win:'🎉 You reached the goal!',
+time_up:'⏰ Time is up!',final_count:'Final count:',
+elapsed:'Elapsed time:',home:'Main menu',
 e_ins:'This page needs HTTPS. Open it from an https:// link',
 e_frm:'This page is inside a frame that blocks the microphone. Open it directly in Safari',
-e_den:'Microphone denied. In Safari tap aA › Website Settings › Microphone › Allow, then reload',
+e_den:'Microphone denied. Allow it in your browser settings, then reload',
 e_nf:'No microphone found',e_bsy:'Microphone is busy in another app'
 },
 ar:{
@@ -541,85 +178,50 @@ nosound:'سجّل صوتًا أولًا',lis:'أسمعك…',
 sens:'الحساسية',cool:'الانتظار بين العدّات',meter:'مؤشر التشابه',
 ding:'صوت عند كل عدّة',bg:'الخلفية',size:'حجم الرقم',
 neg:'السماح بالأرقام السالبة',rem:'تذكّر الرقم',lang:'اللغة',
-reset:'تصفير العدّاد',delsaved:'حذف الصوت المحفوظ',
-again:'اضغط مرة ثانية للتأكيد',allow:'السماح بالميكروفون',
-micok:'المايك شغّال ✓',
-color:'لون التطبيق',
+reset:'تصفير العدّاد',delsaved:'حذف الصوت المحفوظ',again:'اضغط مرة ثانية للتأكيد',
+allow:'السماح بالميكروفون',micok:'المايك شغّال ✓',color:'لون التطبيق',
 defaults:'استعادة الإعدادات الأصلية',
-goal_on:'تفعيل الهدف',
-goal_number:'عدد الهدف',
-timer_down:'المؤقت التنازلي',
-timer_up:'المؤقت التصاعدي',
-timer_mode:'نوع المؤقت التنازلي',
-fixed:'وقت محدد',
-infinite:'لا نهائي',
-timer_seconds:'الوقت بالثواني',
-win:'🎉 وصلت إلى الهدف!',
-time_up:'⏰ انتهى الوقت!',
-final_count:'العدد النهائي:',
-elapsed:'الوقت المستغرق:',
-home:'القائمة الرئيسية',
+goal_on:'تفعيل الهدف',goal_number:'عدد الهدف',
+timer_down:'المؤقت التنازلي',timer_up:'المؤقت التصاعدي',
+timer_mode:'نوع المؤقت التنازلي',fixed:'وقت محدد',infinite:'لا نهائي',
+timer_seconds:'الوقت بالثواني',win:'🎉 وصلت إلى الهدف!',
+time_up:'⏰ انتهى الوقت!',final_count:'العدد النهائي:',
+elapsed:'الوقت المستغرق:',home:'القائمة الرئيسية',
 e_ins:'الصفحة تحتاج HTTPS. افتحها من رابط يبدأ بـ https://',
-e_frm:'الصفحة داخل إطار يمنع المايك. افتحها مباشرة في Safari',
-e_den:'المايك مرفوض. في Safari اضغط aA ثم إعدادات الموقع ثم الميكروفون ثم اسمح، وأعد تحميل الصفحة',
+e_frm:'الصفحة داخل إطار يمنع المايك. افتحها مباشرة في المتصفح',
+e_den:'المايك مرفوض. اسمح باستخدام الميكروفون من إعدادات المتصفح ثم أعد تحميل الصفحة',
 e_nf:'ما لقيت ميكروفون',e_bsy:'المايك مشغول في تطبيق ثاني'
 }
 };
 
 const DEFAULTS={
-sens:50,
-cool:1,
-meter:1,
-ding:1,
-bg:'#0b1d4a',
-accent:'#2a5bd7',
-size:55,
-neg:0,
-rem:0,
-lang:'ar',
-goalOn:0,
-goal:5,
-timerOn:0,
-timerMode:'fixed',
-timerSeconds:60,
-timerUp:0
+sens:50,cool:1,meter:1,ding:1,bg:'#0b1d4a',
+accent:'#2a5bd7',size:55,neg:0,rem:0,lang:'ar',
+goalOn:0,goal:5,timerOn:0,timerMode:'fixed',
+timerSeconds:60,timerUp:0
 };
 
 let S={...DEFAULTS};
-let TPL=null,ctx,mic,tok=0,st='idle',rc=[],rn=0,rs=null;
-let H=[],EH=[],nf=0,armed=true,lastC=0,count=0,ed=[];
-let Tn=null;
-let muted=false;
-
-let gameActive=false;
-let gameTimerInterval=null;
-let gameDeadline=0;
-let gameStartCount=0;
-let gameStartTime=0;
-
-const ld=k=>{
-try{return JSON.parse(localStorage.getItem(k))}
-catch(e){return null}
-};
-const sv=(k,v)=>{
-try{localStorage.setItem(k,JSON.stringify(v))}
-catch(e){}
-};
-
+const ld=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 Object.assign(S,ld('sc_set')||{});
-TPL=ld('sc_tpl');
+
+let TPL=ld('sc_tpl');
 if(!(TPL&&TPL.T&&TPL.T.length))TPL=null;
+
+let ctx=null,mic=null,tok=0,st='idle',rc=[],rn=0,rs=null;
+let H=[],EH=[],nf=0,armed=true,lastC=0,count=0,ed=[];
+let Tn=null,muted=false;
+let gameActive=false,gameTimerInterval=null,gameDeadline=0;
+let gameStartTime=0,goalProgress=0;
 
 const t=k=>(D[S.lang]||D.en)[k];
 const thr=()=>.9-.35*S.sens/100;
 
 function tr(){
-const h=document.documentElement;
-h.lang=S.lang;
-h.dir=S.lang==='ar'?'rtl':'ltr';
-document.querySelectorAll('[data-t]').forEach(e=>{
-e.textContent=t(e.dataset.t);
-});
+document.documentElement.lang=S.lang;
+document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
 if(st==='idle')$('#rst').textContent=t('hint');
 }
 
@@ -632,15 +234,11 @@ toast.h=setTimeout(()=>e.classList.remove('on'),2400);
 }
 
 function applyAccent(){
-document.documentElement.style.setProperty(
-'--acc',S.accent||DEFAULTS.accent
-);
+document.documentElement.style.setProperty('--acc',S.accent||DEFAULTS.accent);
 }
 
 function show(id){
-document.querySelectorAll('.scr').forEach(e=>{
-e.classList.toggle('on',e.id===id);
-});
+document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id===id));
 const r=document.documentElement.style;
 if(id==='play'){
 r.setProperty('--bg',S.bg);
@@ -652,14 +250,23 @@ r.removeProperty('--tx');
 }
 }
 
-function stopGameClock(){
+function stopClock(){
 clearInterval(gameTimerInterval);
 gameTimerInterval=null;
 }
 
+function closeMic(){
+tok++;
+if(!mic)return;
+mic.p.onaudioprocess=null;
+try{mic.s.disconnect();mic.p.disconnect()}catch(e){}
+mic.stm.getTracks().forEach(x=>x.stop());
+mic=null;
+}
+
 function go(id){
 gameActive=false;
-stopGameClock();
+stopClock();
 closeMic();
 if(id==='rec')ui('idle');
 show(id);
@@ -667,23 +274,15 @@ show(id);
 
 function micErr(e){
 const n=e&&e.name;
-if(!window.isSecureContext||!navigator.mediaDevices)
-return t('e_ins');
-if(n==='NotAllowedError'||n==='SecurityError'||n==='PermissionDeniedError'){
-let f=0;
-try{f=window.top!==window.self}catch(x){f=1}
-return t(f?'e_frm':'e_den');
-}
+if(!window.isSecureContext||!navigator.mediaDevices)return t('e_ins');
+if(n==='NotAllowedError'||n==='SecurityError'||n==='PermissionDeniedError')return t('e_den');
 if(n==='NotFoundError'||n==='OverconstrainedError')return t('e_nf');
 if(n==='NotReadableError'||n==='AbortError')return t('e_bsy');
 return t('nomic')+' ('+(n||'?')+')';
 }
 
-/* Audio */
-const win=Float32Array.from(
-{length:N},
-(_,i)=>.5-.5*Math.cos(2*Math.PI*i/(N-1))
-);
+/* Audio processing */
+const win=Float32Array.from({length:N},(_,i)=>.5-.5*Math.cos(2*Math.PI*i/(N-1)));
 const re=new Float32Array(N),im=new Float32Array(N);
 
 function fft(r,m){
@@ -698,37 +297,25 @@ x=m[i];m[i]=m[j];m[j]=x;
 }
 }
 for(let l=2;l<=n;l<<=1){
-const a=-2*Math.PI/l;
-const wr=Math.cos(a),wi=Math.sin(a),h=l>>1;
+const a=-2*Math.PI/l,wr=Math.cos(a),wi=Math.sin(a),h=l>>1;
 for(let i=0;i<n;i+=l){
 let cr=1,ci=0;
 for(let k=0;k<h;k++){
 const u=i+k,v=u+h;
-const tr_=r[v]*cr-m[v]*ci;
-const ti=r[v]*ci+m[v]*cr;
-r[v]=r[u]-tr_;
-m[v]=m[u]-ti;
-r[u]+=tr_;
-m[u]+=ti;
+const tr_=r[v]*cr-m[v]*ci,ti=r[v]*ci+m[v]*cr;
+r[v]=r[u]-tr_;m[v]=m[u]-ti;
+r[u]+=tr_;m[u]+=ti;
 const q=cr*wr-ci*wi;
-ci=cr*wi+ci*wr;
-cr=q;
+ci=cr*wi+ci*wr;cr=q;
 }
 }
 }
 }
 
 function bands(sr){
-const bh=sr/N;
-const lo=Math.max(2,Math.ceil(100/bh));
-const hi=Math.min(N/2-1,Math.floor(8000/bh));
+const bh=sr/N,lo=Math.max(2,Math.ceil(100/bh)),hi=Math.min(N/2-1,Math.floor(8000/bh));
 ed=[lo];
-for(let i=1;i<=NB;i++){
-ed.push(Math.max(
-ed[i-1]+1,
-Math.round(lo*Math.pow(hi/lo,i/NB))
-));
-}
+for(let i=1;i<=NB;i++)ed.push(Math.max(ed[i-1]+1,Math.round(lo*Math.pow(hi/lo,i/NB))));
 }
 
 function ac(){
@@ -740,17 +327,13 @@ return ctx;
 }
 
 function fr(x,o){
-for(let i=0;i<N;i++){
-re[i]=x[o+i]*win[i];
-im[i]=0;
-}
+for(let i=0;i<N;i++){re[i]=x[o+i]*win[i];im[i]=0}
 fft(re,im);
 const b=new Float32Array(NB);
 let tot=0;
 for(let k=0;k<NB;k++){
 let s=0;
-for(let j=ed[k];j<ed[k+1];j++)
-s+=re[j]*re[j]+im[j]*im[j];
+for(let j=ed[k];j<ed[k+1];j++)s+=re[j]*re[j]+im[j]*im[j];
 s/=(ed[k+1]-ed[k])*N*N;
 tot+=s;
 b[k]=10*Math.log10(s+1e-9);
@@ -760,19 +343,12 @@ return[b,10*Math.log10(tot+1e-9)];
 
 function nz(v){
 let m=-1e9;
-for(let i=0;i<v.length;i++)
-if(v[i]>m)m=v[i];
+for(let i=0;i<v.length;i++)if(v[i]>m)m=v[i];
 let s=0;
-for(let i=0;i<v.length;i++){
-if(v[i]<m-45)v[i]=m-45;
-s+=v[i];
-}
+for(let i=0;i<v.length;i++){if(v[i]<m-45)v[i]=m-45;s+=v[i]}
 s/=v.length;
 let n=0;
-for(let i=0;i<v.length;i++){
-v[i]-=s;
-n+=v[i]*v[i];
-}
+for(let i=0;i<v.length;i++){v[i]-=s;n+=v[i]*v[i]}
 n=Math.sqrt(n)||1;
 for(let i=0;i<v.length;i++)v[i]/=n;
 return v;
@@ -780,42 +356,22 @@ return v;
 
 function mk(x,sr){
 const F=[],E=[];
-for(let o=0;o+N<=x.length;o+=N){
-const[b,e]=fr(x,o);
-F.push(b);
-E.push(e);
-}
+for(let o=0;o+N<=x.length;o+=N){const[b,e]=fr(x,o);F.push(b);E.push(e)}
 const m=Math.max(...E);
 let a=E.findIndex(e=>e>m-25),z=E.length-1;
-while(E[z]<=m-25)z--;
-if(z-a<5){
-a=Math.max(0,a-3);
-z=Math.min(E.length-1,z+3);
-}
-return{
-sr,
-L:z-a+1,
-T:F.slice(a,z+1).map(v=>
-Array.from(v,q=>Math.round(q*10)/10)
-)
-};
+while(z>0&&E[z]<=m-25)z--;
+if(z-a<5){a=Math.max(0,a-3);z=Math.min(E.length-1,z+3)}
+return{sr,L:z-a+1,T:F.slice(a,z+1).map(v=>Array.from(v,q=>Math.round(q*10)/10))};
 }
 
 async function openMic(cb){
 const c=ac();
-c.resume();
+await c.resume();
 const k=++tok;
 const stm=await navigator.mediaDevices.getUserMedia({
-audio:{
-echoCancellation:false,
-noiseSuppression:false,
-autoGainControl:false
-}
+audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}
 });
-if(k!==tok){
-stm.getTracks().forEach(x=>x.stop());
-return;
-}
+if(k!==tok){stm.getTracks().forEach(x=>x.stop());return}
 const s=c.createMediaStreamSource(stm);
 const p=c.createScriptProcessor(2048,1,1);
 p.onaudioprocess=e=>cb(e.inputBuffer.getChannelData(0));
@@ -824,32 +380,7 @@ p.connect(c.destination);
 mic={stm,s,p};
 }
 
-function closeMic(){
-tok++;
-if(!mic)return;
-mic.p.onaudioprocess=null;
-try{
-mic.s.disconnect();
-mic.p.disconnect();
-}catch(e){}
-mic.stm.getTracks().forEach(x=>x.stop());
-mic=null;
-}
-
-function ding(){
-const o=ctx.createOscillator();
-const g=ctx.createGain();
-const n=ctx.currentTime;
-o.frequency.value=880;
-g.gain.setValueAtTime(.12,n);
-g.gain.exponentialRampToValueAtTime(.001,n+.25);
-o.connect(g);
-g.connect(ctx.destination);
-o.start();
-o.stop(n+.25);
-}
-
-/* Record */
+/* Recording */
 function ui(s){
 st=s;
 $('#rec').dataset.st=s;
@@ -859,256 +390,177 @@ $('#rst').textContent=s==='idle'?t('hint'):'';
 }
 
 async function startRec(){
-rc=[];
-rn=0;
-ui('rec');
+rc=[];rn=0;ui('rec');
 try{
 await openMic(x=>{
 if(st!=='rec')return;
 rc.push(new Float32Array(x));
 rn+=x.length;
-const m=5*ctx.sampleRate;
-const p=Math.min(1,rn/m);
+const m=5*ctx.sampleRate,p=Math.min(1,rn/m);
 $('#ring').style.setProperty('--p',p*100);
 $('#rb').textContent=(5-5*p).toFixed(1);
 if(rn>=m)stopRec();
 });
-}catch(e){
-ui('idle');
-$('#rst').textContent=micErr(e);
-}
+}catch(e){ui('idle');$('#rst').textContent=micErr(e)}
 }
 
 function stopRec(){
 if(st!=='rec')return;
 closeMic();
-const n=Math.min(rn,5*ctx.sampleRate)|0;
-const x=new Float32Array(n);
+const n=Math.min(rn,5*ctx.sampleRate)|0,x=new Float32Array(n);
 let o=0;
 for(const c of rc){
 const k=Math.min(c.length,n-o);
 if(k<=0)break;
-x.set(c.subarray(0,k),o);
-o+=k;
+x.set(c.subarray(0,k),o);o+=k;
 }
 let pk=0;
-for(let i=0;i<n;i++)
-pk=Math.max(pk,Math.abs(x[i]));
-if(n<N*6||pk<.01){
-ui('idle');
-$('#rst').textContent=t('silent');
-return;
-}
-rs=x;
-ui('review');
+for(let i=0;i<n;i++)pk=Math.max(pk,Math.abs(x[i]));
+if(n<N*6||pk<.01){ui('idle');$('#rst').textContent=t('silent');return}
+rs=x;ui('review');
 }
 
 $('#rb').onclick=()=>st==='idle'?startRec():st==='rec'&&stopRec();
 
 $('#bl').onclick=()=>{
 if(!rs)return;
-const c=ac();
-c.resume();
+const c=ac();c.resume();
 const b=c.createBuffer(1,rs.length,c.sampleRate);
 b.getChannelData(0).set(rs);
-const s=c.createBufferSource();
-s.buffer=b;
-s.connect(c.destination);
-s.start();
+const s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start();
 };
 
 $('#bs').onclick=()=>{
+if(!rs)return;
 TPL=mk(rs,ctx.sampleRate);
 sv('sc_tpl',TPL);
-rs=null;
-ui('idle');
-show('menu');
+rs=null;ui('idle');show('menu');
 };
 
-$('#bd').onclick=()=>{
-rs=null;
-ui('idle');
-};
+$('#bd').onclick=()=>{rs=null;ui('idle')};
 
-/* Goal and timer system */
+/* Game */
+function meter(v){
+$('#mt i').style.width=Math.max(0,Math.min(1,v))*100+'%';
+}
+
 function formatTime(seconds){
 seconds=Math.max(0,Math.floor(seconds));
-const m=Math.floor(seconds/60);
-const s=seconds%60;
-return m+':'+String(s).padStart(2,'0');
+return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
 }
 
 function finishGame(reason){
 if(!gameActive)return;
-
 gameActive=false;
-stopGameClock();
+stopClock();
 closeMic();
-
 muted=false;
 $('#p_mute').textContent='🔊';
 $('#p_mute').classList.remove('muted');
 
-const elapsed=Math.floor((Date.now()-gameStartTime)/1000);
+$('#result_title').textContent=reason==='goal'?t('win'):t('time_up');
 
-if(reason==='goal'){
-$('#result_title').textContent=t('win');
-}else{
-$('#result_title').textContent=t('time_up');
-}
-
-let result=t('final_count')+' '+count;
-
-if(S.timerUp){
-result+='\n'+t('elapsed')+' '+formatTime(elapsed);
-}
-
-$('#result_text').textContent=result;
+let msg=t('final_count')+' '+count;
+if(S.timerUp)msg+='\n'+t('elapsed')+' '+formatTime((Date.now()-gameStartTime)/1000);
+$('#result_text').textContent=msg;
 $('#game_timer').textContent='';
 show('result');
 }
 
 function checkGoal(){
 if(!gameActive||!S.goalOn)return;
-const progress=count-gameStartCount;
-if(progress>=Math.max(1,Number(S.goal)||1)){
-finishGame('goal');
-}
+if(goalProgress>=Math.max(1,Number(S.goal)||1))finishGame('goal');
 }
 
-function updateGameClock(){
+function updateClock(){
 if(!gameActive)return;
 
 if(S.timerOn&&S.timerMode==='fixed'){
-const remaining=Math.max(0,Math.ceil((gameDeadline-Date.now())/1000));
-$('#game_timer').textContent='⏳ '+formatTime(remaining);
-if(remaining<=0){
-finishGame('time');
-return;
-}
+const left=Math.max(0,Math.ceil((gameDeadline-Date.now())/1000));
+$('#game_timer').textContent='⏳ '+formatTime(left);
+if(left<=0){finishGame('time');return}
 }else if(S.timerUp){
-const elapsed=Math.floor((Date.now()-gameStartTime)/1000);
-$('#game_timer').textContent='⏱ '+formatTime(elapsed);
+$('#game_timer').textContent='⏱ '+formatTime((Date.now()-gameStartTime)/1000);
 }else{
 $('#game_timer').textContent='';
 }
 }
 
-function startGameClock(){
-stopGameClock();
-
+function startClock(){
+stopClock();
 gameStartTime=Date.now();
-
 if(S.timerOn&&S.timerMode==='fixed'){
-const seconds=Math.max(1,Number(S.timerSeconds)||60);
-gameDeadline=Date.now()+seconds*1000;
+gameDeadline=Date.now()+Math.max(1,Number(S.timerSeconds)||60)*1000;
+}
+updateClock();
+if(gameActive)gameTimerInterval=setInterval(updateClock,250);
 }
 
-updateGameClock();
-
-if(gameActive){
-gameTimerInterval=setInterval(updateGameClock,250);
-}
-}
-
-$('#result_home').onclick=()=>{
-gameActive=false;
-stopGameClock();
-closeMic();
-show('menu');
-};
-
-/* Play */
-function meter(v){
-$('#mt i').style.width=Math.max(0,Math.min(1,v))*100+'%';
+function ding(){
+if(!ctx)return;
+const o=ctx.createOscillator(),g=ctx.createGain(),n=ctx.currentTime;
+o.frequency.value=880;
+g.gain.setValueAtTime(.12,n);
+g.gain.exponentialRampToValueAtTime(.001,n+.25);
+o.connect(g);g.connect(ctx.destination);o.start();o.stop(n+.25);
 }
 
 function inc(d,auto){
+if(!gameActive&&$('#play').classList.contains('on'))return;
 count+=d;
 if(!S.neg&&count<0)count=0;
-
-const n=$('#num');
-n.textContent=count;
-
+$('#num').textContent=count;
 if(S.rem)sv('sc_cnt',count);
-
-n.classList.remove('pop');
-void n.offsetWidth;
-n.classList.add('pop');
-
+const n=$('#num');
+n.classList.remove('pop');void n.offsetWidth;n.classList.add('pop');
 if(auto&&S.ding)ding();
 
+/* الهدف يحسب مرات اكتشاف الصوت فقط */
+if(auto&&d>0&&gameActive){
+goalProgress++;
 checkGoal();
+}
 }
 
 function onFrame(b,e){
-if(muted){
-meter(0);
-return;
-}
-
-H.push(b);
-EH.push(e);
-
-if(H.length>420){
-H.shift();
-EH.shift();
-}
-
+if(!gameActive||muted){meter(0);return}
+H.push(b);EH.push(e);
+if(H.length>420){H.shift();EH.shift()}
 nf=H.length<3?e:Math.min(e,nf+.02);
 
 const L=TPL.L;
 let best=0;
-
 for(const sc of[.85,1,1.18]){
 const Ls=Math.round(L*sc);
 if(H.length<Ls)continue;
-
 const v=new Float32Array(L*NB);
-for(let i=0;i<L;i++){
-v.set(H[H.length-Ls+Math.floor(i*Ls/L)],i*NB);
-}
+for(let i=0;i<L;i++)v.set(H[H.length-Ls+Math.floor(i*Ls/L)],i*NB);
 nz(v);
-
 let d=0;
-for(let i=0;i<v.length;i++)
-d+=v[i]*Tn[i];
-
+for(let i=0;i<v.length;i++)d+=v[i]*Tn[i];
 if(d>best)best=d;
 }
 
 let pk=-1e9;
-for(let i=Math.max(0,EH.length-L);i<EH.length;i++)
-if(EH[i]>pk)pk=EH[i];
-
+for(let i=Math.max(0,EH.length-L);i<EH.length;i++)if(EH[i]>pk)pk=EH[i];
 if(pk<nf+10)best=0;
-
 meter(best);
 
 const T=thr(),now=performance.now();
-
 if(armed&&best>=T&&now-lastC>S.cool*1000){
 inc(1,true);
-armed=false;
-lastC=now;
+armed=false;lastC=now;
 }else if(!armed&&best<T*.85&&now-lastC>S.cool*1000){
 armed=true;
 }
 }
 
 async function goPlay(){
-if(!TPL){
-toast(t('nosound'));
-return;
-}
-
+if(!TPL){toast(t('nosound'));return}
 ac();
 Tn=nz(Float32Array.from(TPL.T.flat()));
-H=[];
-EH=[];
-armed=true;
-lastC=0;
-muted=false;
+H=[];EH=[];armed=true;lastC=0;
+muted=false;goalProgress=0;
 
 $('#p_mute').textContent='🔊';
 $('#p_mute').classList.remove('muted');
@@ -1121,12 +573,10 @@ $('#mt u').style.left=thr()*100+'%';
 meter(0);
 syncPlaySettings();
 
-gameStartCount=count;
-gameActive=false;
-stopGameClock();
-
+gameActive=true;
 show('play');
 $('#pst').textContent=t('lis');
+$('#game_timer').textContent='';
 
 try{
 await openMic(x=>{
@@ -1136,158 +586,117 @@ const[b,e]=fr(x,o);
 onFrame(b,e);
 }
 });
-
-gameStartCount=count;
-gameActive=true;
-startGameClock();
-
+if(!gameActive)return;
+startClock();
 }catch(e){
 gameActive=false;
+stopClock();
+closeMic();
 $('#pst').textContent=micErr(e);
 }
 }
 
 $('#m_rec').onclick=()=>go('rec');
 $('#m_play').onclick=goPlay;
-
 $('#m_mic').onclick=async()=>{
-const m=$('#mst');
-m.textContent='';
+const m=$('#mst');m.textContent='';
 try{
 ac();
 const s=await navigator.mediaDevices.getUserMedia({audio:true});
 s.getTracks().forEach(x=>x.stop());
 m.textContent=t('micok');
-}catch(e){
-m.textContent=micErr(e);
-}
+}catch(e){m.textContent=micErr(e)}
 };
 
 $('#pl').onclick=()=>inc(1,false);
 $('#mn').onclick=()=>inc(-1,false);
 
-document.querySelectorAll('[data-go]').forEach(b=>{
-b.onclick=()=>go(b.dataset.go);
-});
+$('#result_home').onclick=()=>{
+gameActive=false;stopClock();closeMic();show('menu');
+};
+
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 
 /* Settings */
-function bind(id,k,ty){
+function bind(id,key,type){
 const e=$('#s_'+id);
-if(ty==='c')e.checked=!!S[k];
-else e.value=S[k];
-
+if(type==='c')e.checked=!!S[key];
+else e.value=S[key];
 e.oninput=e.onchange=()=>{
-S[k]=ty==='c'
-?(e.checked?1:0)
-:ty==='n'?+e.value:e.value;
-
+S[key]=type==='c'?(e.checked?1:0):type==='n'?Number(e.value):e.value;
 sv('sc_set',S);
-
-if(k==='lang')tr();
-if(k==='accent')applyAccent();
+if(key==='lang')tr();
+if(key==='accent')applyAccent();
 };
 }
 
 [
-['sens','sens','n'],
-['cool','cool','n'],
-['size','size','n'],
-['meter','meter','c'],
-['ding','ding','c'],
-['neg','neg','c'],
-['rem','rem','c'],
-['lang','lang','s'],
-['color','accent','s']
+['sens','sens','n'],['cool','cool','n'],['size','size','n'],
+['meter','meter','c'],['ding','ding','c'],['neg','neg','c'],
+['rem','rem','c'],['lang','lang','s'],['color','accent','s']
 ].forEach(a=>bind(...a));
 
 $('#s_color').value=S.accent||DEFAULTS.accent;
 applyAccent();
 
-/* Goal settings */
-function bindNumberSetting(id,key,min){
+function bindCheck(id,key,changed){
+const e=$('#'+id);
+e.checked=!!S[key];
+e.onchange=()=>{
+S[key]=e.checked?1:0;
+if(changed)changed();
+sv('sc_set',S);
+};
+}
+
+function bindNumber(id,key,min){
 const e=$('#'+id);
 e.value=S[key];
-
 e.onchange=()=>{
 let v=Math.floor(Number(e.value));
 if(!Number.isFinite(v)||v<min)v=min;
-S[key]=v;
-e.value=v;
-sv('sc_set',S);
+S[key]=v;e.value=v;sv('sc_set',S);
 };
 }
 
-function bindCheckSetting(id,key,callback){
-const e=$('#'+id);
-e.checked=!!S[key];
+bindCheck('s_goal_on','goalOn');
+bindNumber('s_goal','goal',1);
+bindNumber('s_timer_seconds','timerSeconds',1);
 
-e.onchange=()=>{
-S[key]=e.checked?1:0;
-
-if(callback)callback(e.checked);
-
-sv('sc_set',S);
-};
-}
-
-bindCheckSetting('s_goal_on','goalOn');
-bindNumberSetting('s_goal','goal',1);
-bindNumberSetting('s_timer_seconds','timerSeconds',1);
-
-/* Countdown and count-up cannot both be enabled */
-function updateTimerOptions(changed){
-if(changed==='down'&&S.timerOn){
+bindCheck('s_timer_on','timerOn',()=>{
+if(S.timerOn){
 S.timerUp=0;
 $('#s_timer_up').checked=false;
 }
+});
 
-if(changed==='up'&&S.timerUp){
+bindCheck('s_timer_up','timerUp',()=>{
+if(S.timerUp){
 S.timerOn=0;
 $('#s_timer_on').checked=false;
 }
-
-sv('sc_set',S);
-}
-
-bindCheckSetting('s_timer_on','timerOn',()=>{
-updateTimerOptions('down');
 });
 
-bindCheckSetting('s_timer_up','timerUp',()=>{
-updateTimerOptions('up');
-});
-
-const timerMode=$('#s_timer_mode');
-timerMode.value=S.timerMode||'fixed';
-
-timerMode.onchange=()=>{
-S.timerMode=timerMode.value;
+$('#s_timer_mode').value=S.timerMode||'fixed';
+$('#s_timer_mode').onchange=()=>{
+S.timerMode=$('#s_timer_mode').value;
 sv('sc_set',S);
 };
 
-/* Background colors */
+/* Background choices */
 const mark=()=>{
-document.querySelectorAll('.sw').forEach(b=>{
-b.classList.toggle('sel',b.dataset.c===S.bg);
-});
+document.querySelectorAll('.sw').forEach(b=>b.classList.toggle('sel',b.dataset.c===S.bg));
 };
 
 ['#0b1d4a','#0a4d9a','#0b4f5c','#3a1f6e','#0a0a12'].forEach(c=>{
 const b=document.createElement('button');
-b.className='sw';
-b.dataset.c=c;
-b.style.background=c;
-b.setAttribute('aria-label',c);
-b.onclick=()=>{
-S.bg=c;
-sv('sc_set',S);
-mark();
-};
+b.className='sw';b.dataset.c=c;b.style.background=c;b.setAttribute('aria-label',c);
+b.onclick=()=>{S.bg=c;sv('sc_set',S);mark()};
 $('#sw').append(b);
 });
 mark();
 
-/* Play quick settings */
+/* Quick settings during play */
 function syncPlaySettings(){
 $('#p_sens').value=S.sens;
 $('#p_cool').value=S.cool;
@@ -1304,21 +713,11 @@ syncPlaySettings();
 function updatePlaySetting(id,key,type){
 const e=$('#'+id);
 e.oninput=e.onchange=()=>{
-S[key]=type==='check'
-?(e.checked?1:0)
-:+e.value;
-
+S[key]=type==='check'?(e.checked?1:0):Number(e.value);
 sv('sc_set',S);
-
-if(key==='size'){
-document.documentElement.style.setProperty('--ns',S.size);
-}
-if(key==='meter'){
-$('#mt').style.display=S.meter?'':'none';
-}
-if(key==='sens'){
-$('#mt u').style.left=thr()*100+'%';
-}
+if(key==='size')document.documentElement.style.setProperty('--ns',S.size);
+if(key==='meter')$('#mt').style.display=S.meter?'':'none';
+if(key==='sens')$('#mt u').style.left=thr()*100+'%';
 };
 }
 
@@ -1332,35 +731,22 @@ $('#p_mute').onclick=()=>{
 muted=!muted;
 $('#p_mute').textContent=muted?'🔇':'🔊';
 $('#p_mute').classList.toggle('muted',muted);
-
-H=[];
-EH=[];
-meter(0);
-
-if(muted){
-armed=false;
-}else{
-armed=true;
-lastC=performance.now();
-}
+H=[];EH=[];meter(0);
+if(muted){armed=false}else{armed=true;lastC=performance.now()}
 };
 
-/* Confirmation buttons */
+/* Confirmation actions */
 function twice(id,fn){
 const b=$(id);
-let w=0,h;
-
+let waiting=false,timer;
 b.onclick=()=>{
-if(!w){
-w=1;
+if(!waiting){
+waiting=true;
 b.textContent=t('again');
-h=setTimeout(()=>{
-w=0;
-tr();
-},2500);
+timer=setTimeout(()=>{waiting=false;tr()},2500);
 }else{
-clearTimeout(h);
-w=0;
+clearTimeout(timer);
+waiting=false;
 fn();
 tr();
 }
@@ -1376,7 +762,6 @@ $('#num').textContent='0';
 twice('#b_defaults',()=>{
 S={...DEFAULTS};
 sv('sc_set',S);
-
 $('#s_sens').value=S.sens;
 $('#s_cool').value=S.cool;
 $('#s_size').value=S.size;
@@ -1386,19 +771,13 @@ $('#s_neg').checked=!!S.neg;
 $('#s_rem').checked=!!S.rem;
 $('#s_lang').value=S.lang;
 $('#s_color').value=S.accent;
-
 $('#s_goal_on').checked=!!S.goalOn;
 $('#s_goal').value=S.goal;
 $('#s_timer_on').checked=!!S.timerOn;
+$('#s_timer_up').checked=!!S.timerUp;
 $('#s_timer_mode').value=S.timerMode;
 $('#s_timer_seconds').value=S.timerSeconds;
-$('#s_timer_up').checked=!!S.timerUp;
-
-applyAccent();
-mark();
-syncPlaySettings();
-tr();
-
+applyAccent();mark();syncPlaySettings();tr();
 if($('#play').classList.contains('on')){
 document.documentElement.style.setProperty('--ns',S.size);
 $('#mt').style.display=S.meter?'':'none';
@@ -1408,24 +787,7 @@ $('#mt u').style.left=thr()*100+'%';
 
 twice('#b_del',()=>{
 TPL=null;
-try{
-localStorage.removeItem('sc_tpl');
-}catch(e){}
-});
-
-tr();
-ui('idle');
-</script>
-</body>
-</html>
-
-});
-
-twice('#b_del',()=>{
-TPL=null;
-try{
-localStorage.removeItem('sc_tpl');
-}catch(e){}
+try{localStorage.removeItem('sc_tpl')}catch(e){}
 });
 
 tr();
