@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -19,7 +18,6 @@ body{overflow:hidden;user-select:none}
 button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 
-/* THEMES */
 :root[data-theme="neon"]{
  --bg:#090b1b;--sur:#191c38;--tx:#f2f2ff;--acc:#b44cff;
  --red:#ff477e;--grn:#00dba5;--font:"Trebuchet MS",system-ui,sans-serif;
@@ -313,7 +311,6 @@ let Tn=null,muted=false;
 let gameActive=false,gameTimerInterval=null;
 let gameStartTime=0,goalProgress=0;
 
-/* Clock state: elapsed and remaining time are preserved during mute */
 let clockPaused=false;
 let elapsedBeforePause=0;
 let clockRunStarted=0;
@@ -416,8 +413,8 @@ gameActive=false;
 stopClock();
 closeMic();
 clockPaused=false;
-if(id==='rec')ui('idle');
 show(id);
+if(id==='rec')ui('idle');
 }
 
 function micErr(e){
@@ -429,7 +426,6 @@ if(n==='NotReadableError'||n==='AbortError')return t('e_bsy');
 return t('nomic')+' ('+(n||'?')+')';
 }
 
-/* Audio processing */
 const win=Float32Array.from({length:N},(_,i)=>.5-.5*Math.cos(2*Math.PI*i/(N-1)));
 const re=new Float32Array(N),im=new Float32Array(N);
 
@@ -451,8 +447,8 @@ let cr=1,ci=0;
 for(let k=0;k<h;k++){
 const u=i+k,v=u+h;
 const tr_=r[v]*cr-m[v]*ci,ti=r[v]*ci+m[v]*cr;
-r[v]=r[u]-tr_;m[v]=m[u]-ti_;
-r[u]+=tr_;m[u]+=ti_;
+r[v]=r[u]-tr_;m[v]=m[u]-ti;
+r[u]+=tr_;m[u]+=ti;
 const q=cr*wr-ci*wi;
 ci=cr*wi+ci*wr;cr=q;
 }
@@ -528,7 +524,6 @@ p.connect(c.destination);
 mic={stm,s,p};
 }
 
-/* Recording */
 function ui(s){
 st=s;
 $('#rec').dataset.st=s;
@@ -587,7 +582,6 @@ rs=null;ui('idle');show('menu');
 
 $('#bd').onclick=()=>{rs=null;ui('idle')};
 
-/* Game */
 function meter(v){
 $('#mt i').style.width=Math.max(0,Math.min(1,v))*100+'%';
 }
@@ -623,8 +617,7 @@ if(goalProgress>=Math.max(1,Number(S.goal)||1))finishGame('goal');
 }
 
 function updateClock(){
-if(!gameActive)return;
-if(clockPaused)return;
+if(!gameActive||clockPaused)return;
 
 if(S.timerOn&&S.timerMode==='fixed'){
 const left=Math.max(0,Math.ceil(getRemainingMs()/1000));
@@ -668,7 +661,6 @@ const n=$('#num');
 n.classList.remove('pop');void n.offsetWidth;n.classList.add('pop');
 if(auto&&S.ding)ding();
 
-/* Goal counts detected sounds only */
 if(auto&&d>0&&gameActive){
 goalProgress++;
 checkGoal();
@@ -741,7 +733,11 @@ onFrame(b,e);
 }
 });
 if(!gameActive)return;
+
+/* Start the clock, then pause it if mute was activated meanwhile */
 startClock();
+if(muted)pauseClock();
+
 }catch(e){
 gameActive=false;
 stopClock();
@@ -771,7 +767,6 @@ gameActive=false;stopClock();closeMic();show('menu');
 
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 
-/* Settings bindings */
 function bind(id,key,type){
 const e=$('#s_'+id);
 if(type==='c')e.checked=!!S[key];
@@ -837,7 +832,6 @@ S.timerMode=$('#s_timer_mode').value;
 sv('sc_set',S);
 };
 
-/* Theme selection */
 document.querySelectorAll('[data-theme-choice]').forEach(b=>{
 b.onclick=()=>{
 S.theme=b.dataset.themeChoice;
@@ -846,7 +840,6 @@ applyTheme();
 };
 });
 
-/* Quick settings during play */
 function syncPlaySettings(){
 $('#p_sens').value=S.sens;
 $('#p_cool').value=S.cool;
@@ -876,7 +869,6 @@ updatePlaySetting('p_cool','cool','range');
 updatePlaySetting('p_size','size','range');
 updatePlaySetting('p_meter','meter','check');
 
-/* Mute: pause/resume both timer modes */
 $('#p_mute').onclick=()=>{
 muted=!muted;
 $('#p_mute').textContent=muted?'🔇':'🔊';
@@ -893,7 +885,6 @@ resumeClock();
 }
 };
 
-/* Confirmation actions */
 function twice(id,fn){
 const b=$(id);
 let waiting=false,timer;
