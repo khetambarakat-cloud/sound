@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -5,15 +6,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sound Counter</title>
 <style>
-:root{--bg:#f5f8fc;--sur:#e5edf5;--tx:#24364b;--acc:#2477c9;--red:#d94b60;--grn:#269b70;--muted:#dce7f2;--radius:14px;box-sizing:border-box}
-:root[data-theme=neon]{--bg:#090b1b;--sur:#191c38;--tx:#f2f2ff;--acc:#b44cff;--red:#ff477e;--grn:#00dba5;--muted:#25294d;--radius:24px}
-:root[data-theme=pastel]{--bg:#fff0f6;--sur:#f8dce9;--tx:#633d59;--acc:#c06baf;--red:#e77b99;--grn:#69b99a;--muted:#f3d1e2;--radius:28px}
-:root[data-theme=luxury]{--bg:#11100e;--sur:#29251e;--tx:#f5e8c9;--acc:#c9a44c;--red:#c45c54;--grn:#80a878;--muted:#383125;--radius:8px}
-:root[data-theme=retro]{--bg:#17102b;--sur:#30204b;--tx:#fff1a8;--acc:#ffb000;--red:#ff5577;--grn:#65e572;--muted:#49315f;--radius:4px}
+:root{
+ --bg:#f3f5fb;--sur:#e1e7f5;--tx:#0b1d4a;--acc:#2a5bd7;
+ --red:#d92d4a;--grn:#17935c;--muted:rgba(0,0,0,.08);
+ --font:system-ui,-apple-system,"Segoe UI",sans-serif;
+ --radius:20px;box-sizing:border-box
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font:500 18px system-ui;transition:.2s}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font:500 18px var(--font);transition:background .25s,color .25s}
 body{overflow:hidden;user-select:none}
 button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+:root[data-theme="neon"]{--bg:#090b1b;--sur:#191c38;--tx:#f2f2ff;--acc:#b44cff;--red:#ff477e;--grn:#00dba5;--font:"Trebuchet MS",system-ui,sans-serif;--radius:24px;--muted:#25294d}
+:root[data-theme="pastel"]{--bg:#fff0f6;--sur:#f8dce9;--tx:#633d59;--acc:#c06baf;--red:#e77b99;--grn:#69b99a;--font:"Segoe UI",system-ui,sans-serif;--radius:28px;--muted:#f3d1e2}
+:root[data-theme="luxury"]{--bg:#11100e;--sur:#29251e;--tx:#f5e8c9;--acc:#c9a44c;--red:#c45c54;--grn:#80a878;--font:Georgia,serif;--radius:8px;--muted:#383125}
+:root[data-theme="retro"]{--bg:#17102b;--sur:#30204b;--tx:#fff1a8;--acc:#ffb000;--red:#ff5577;--grn:#65e572;--font:monospace;--radius:4px;--muted:#49315f}
+:root[data-theme="clean"]{--bg:#f5f8fc;--sur:#e5edf5;--tx:#24364b;--acc:#2477c9;--red:#d94b60;--grn:#269b70;--font:Arial,system-ui,sans-serif;--radius:14px;--muted:#dce7f2}
+
 .scr{display:none;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:16px;position:relative;overflow:auto}
 .scr.on{display:flex}
 .top{position:absolute;top:12px;inset-inline:12px;display:flex;justify-content:space-between;align-items:center;z-index:2}
@@ -21,276 +31,766 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 .big{width:min(82vw,440px);height:min(24vh,170px);border-radius:var(--radius);font-size:32px;font-weight:700;background:var(--sur);display:flex;align-items:center;justify-content:center;gap:16px}
 .big i{width:32px;height:32px;border-radius:50%;background:var(--red)}
 .big b{color:var(--acc);font-size:38px}
-.b{padding:14px 24px;border-radius:var(--radius);font-size:19px;font-weight:700;background:var(--sur)}
-.g{background:var(--grn);color:white}.d{background:var(--red);color:white}
 #ring{--p:0;width:min(62vmin,300px);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--red) calc(var(--p)*1%),var(--sur) 0);display:grid;place-items:center}
-#rb{width:86%;height:86%;border-radius:50%;background:var(--red);color:white;font-size:30px;font-weight:700}
-.rv{display:none;gap:10px;flex-wrap:wrap;justify-content:center}
-#rec[data-st=review] .rv{display:flex}
+#rb{width:86%;height:86%;border-radius:50%;background:var(--red);color:#fff;font-size:30px;font-weight:700}
+#rst,#pst,#mst{margin:0;min-height:1.4em;text-align:center;opacity:.75;padding-inline:20px}
 #rec[data-st=review] #ring{display:none}
-#num{font-size:55vmin;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+#rec:not([data-st=review]) .rv{display:none}
+.rv{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.b{padding:14px 24px;border-radius:var(--radius);font-size:20px;font-weight:700;background:var(--sur)}
+.g{background:var(--grn);color:#fff}
+.d{background:var(--red);color:#fff}
+#play #pst{margin-top:38px}
 .cen{flex:1;display:grid;place-items:center;width:100%;min-height:90px}
-.pb{display:flex;gap:12px;padding-bottom:6px}
-.pb button{width:min(38vw,210px);height:60px;border-radius:var(--radius);font-size:26px;font-weight:700;background:var(--sur)}
+#num{font-size:calc(var(--ns,55)*1vmin);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+@keyframes pop{50%{transform:scale(1.18)}}
+#num.pop{animation:pop .25s}
 #mt{width:min(70vw,360px);height:10px;border-radius:5px;background:var(--muted);position:relative;overflow:hidden}
 #mt i{position:absolute;inset:0 auto 0 0;width:0;background:var(--grn)}
 #mt u{position:absolute;top:0;bottom:0;width:3px;background:var(--tx)}
-.rows{width:min(94vw,600px);display:flex;flex-direction:column;gap:12px;padding:65px 0 30px}
-.group,.sound-card{background:var(--sur);border-radius:var(--radius);padding:15px;width:100%}
-.group label,.modal label{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px}
-input[type=range]{width:48%;accent-color:var(--acc)}
-input[type=checkbox]{width:23px;height:23px;accent-color:var(--acc)}
-input[type=text],input[type=number]{font:inherit;width:48%;padding:8px;border:0;border-radius:9px;background:var(--bg);color:var(--tx)}
-select{font:inherit;padding:7px;border-radius:8px;background:var(--bg);color:var(--tx)}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#000b;color:white;padding:10px 16px;border-radius:12px;opacity:0;transition:.25s;pointer-events:none;z-index:20}
+.pb{display:flex;gap:16px;padding-bottom:6px}
+.pb button{width:min(38vw,210px);height:66px;border-radius:var(--radius);font-size:28px;font-weight:700;background:var(--sur);color:var(--tx)}
+#p_mute.muted{background:var(--red);color:white}
+#play_settings{width:min(92vw,450px);background:var(--sur);padding:14px;border-radius:var(--radius);margin-bottom:12px}
+#play_settings label{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px}
+#play_settings input[type=range]{width:48%}
+#set,#sounds{justify-content:flex-start;padding-top:72px}
+.rows{width:min(94vw,600px);display:flex;flex-direction:column;gap:12px;padding-bottom:35px}
+.settings-group{background:var(--sur);border-radius:var(--radius);overflow:hidden;width:100%}
+.settings-group summary{padding:17px;cursor:pointer;font-weight:800;font-size:20px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.settings-group summary::-webkit-details-marker{display:none}
+.settings-group summary:after{content:"＋";color:var(--acc)}
+.settings-group[open] summary:after{content:"−"}
+.group-content{padding:0 12px 14px;display:flex;flex-direction:column;gap:10px}
+.group-content label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px;background:var(--bg);border-radius:12px}
+input[type=range]{width:46%;accent-color:var(--acc)}
+input[type=checkbox]{width:25px;height:25px;accent-color:var(--acc)}
+input[type=number],input[type=text]{font:inherit;width:120px;max-width:55%;padding:7px;border:0;border-radius:9px;background:var(--bg);color:var(--tx)}
+select{font:inherit;padding:7px;border-radius:8px;background:var(--bg);color:var(--tx);border:1px solid var(--muted)}
+#s_color{width:55px;height:38px;border:0;padding:2px;background:transparent}
+.theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.theme-choice{border:3px solid transparent;border-radius:14px;overflow:hidden;background:var(--bg);padding:8px;text-align:center;font-weight:700}
+.theme-choice.selected{border-color:var(--acc)}
+.theme-preview{height:65px;border-radius:9px;margin-bottom:7px;display:flex;align-items:center;justify-content:center;gap:5px}
+.theme-preview i{width:16px;height:16px;border-radius:50%}
+.theme-preview b{width:34px;height:25px;border-radius:5px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#000b;color:#fff;padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .25s;pointer-events:none;font-size:16px;z-index:9;max-width:90vw;text-align:center}
 #toast.on{opacity:1}
-.sound-card{display:flex;flex-direction:column;gap:10px;transition:.2s;border:2px solid transparent}
-.sound-card.disabled{filter:brightness(.48);opacity:.65}
-.sound-head,.sound-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.sound-name{font-size:21px;font-weight:800}
-.sound-count{font-size:32px;font-weight:800;color:var(--acc)}
-.sound-date{font-size:13px;opacity:.7}
-.sound-actions button{padding:8px 12px;border-radius:10px;background:var(--bg);font-size:15px}
+#game_timer{font-size:20px;font-weight:700;margin:0;min-height:1.4em}
+#result{text-align:center}
+#result_title{font-size:36px;margin:0}
+#result_text{font-size:24px;line-height:1.8;white-space:pre-line}
+#result_home{margin-top:15px}
+.sound-list{width:min(94vw,600px);display:flex;flex-direction:column;gap:12px;padding-bottom:30px}
+.sound-card{width:100%;background:var(--sur);border-radius:var(--radius);padding:14px;display:flex;flex-direction:column;gap:12px}
+.sound-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sound-name{font-size:20px;font-weight:800;overflow-wrap:anywhere}
+.sound-count{font-size:25px;font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums}
+.sound-meta{font-size:14px;opacity:.7}
+.sound-actions{display:flex;gap:8px;flex-wrap:wrap}
+.sound-actions button{padding:9px 13px;border-radius:12px;background:var(--bg);font-size:15px;font-weight:700}
 .sound-actions .danger{background:var(--red);color:white}
-#modal-bg{display:none;position:fixed;inset:0;background:#0009;z-index:10;align-items:center;justify-content:center;padding:15px}
-#modal-bg.open{display:flex}
-.modal{background:var(--sur);border-radius:var(--radius);padding:20px;width:min(94vw,430px);display:flex;flex-direction:column;gap:12px;max-height:90vh;overflow:auto}
-.modal h2{margin:0;text-align:center}
-.modal input[type=text]{width:58%}
-#all-toggle{display:flex;align-items:center;justify-content:space-between;background:var(--sur);padding:14px;border-radius:var(--radius);width:100%}
-.theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.theme-grid button{padding:12px;border-radius:10px;background:var(--bg)}
-#game_timer{font-size:20px;font-weight:700;min-height:1.4em}
-@keyframes pop{50%{transform:scale(1.18)}}
-#num.pop{animation:pop .25s}
+.sound-actions .enabled{background:var(--grn);color:white}
+.empty-sounds{background:var(--sur);padding:22px;border-radius:var(--radius);text-align:center;opacity:.8}
+#all_sounds_row{width:min(94vw,600px);background:var(--sur);border-radius:var(--radius);padding:14px;display:flex;justify-content:space-between;align-items:center}
+@media(max-width:400px){.settings-group summary{font-size:18px}.group-content label{font-size:16px}.theme-grid{grid-template-columns:1fr 1fr}.sound-actions button{font-size:14px;padding:8px 10px}}
 </style>
 </head>
 <body>
 
 <section id="menu" class="scr on">
- <div class="top"><span></span><button class="sm" data-go="set">⚙️ الإعدادات</button></div>
- <button class="big" id="m_rec"><i></i>تسجيل صوت</button>
- <button class="big" id="m_sounds">🔊 الأصوات المحفوظة</button>
- <button class="big" id="m_play"><b>▶</b>تشغيل العدّاد</button>
- <button class="sm" id="m_mic">السماح بالميكروفون</button>
- <p id="mst"></p>
+<div class="top"><span></span><button class="sm" data-go="set">⚙️ <span data-t="set"></span></button></div>
+<button class="big" id="m_rec"><i></i><span data-t="rec"></span></button>
+<button class="big" id="m_play"><b>▶</b><span data-t="play"></span></button>
+<button class="sm" data-go="sounds">🔊 <span data-t="saved_sounds"></span></button>
+<button class="sm" id="m_mic" data-t="allow"></button>
+<p id="mst"></p>
 </section>
 
 <section id="rec" class="scr" data-st="idle">
- <div class="top"><button class="sm" data-go="menu">رجوع</button></div>
- <div id="ring"><button id="rb">تسجيل</button></div>
- <p id="rst">اضغط للتسجيل (حتى 5 ثوانٍ)</p>
- <div class="rv">
-  <button class="b" id="bl">استماع</button>
-  <button class="b g" id="bs">حفظ</button>
-  <button class="b d" id="bd">حذف</button>
- </div>
-</section>
-
-<section id="sounds" class="scr">
- <div class="top"><button class="sm" data-go="menu">رجوع</button><b>الأصوات</b></div>
- <div class="rows">
-  <label id="all-toggle"><b>تشغيل / إيقاف جميع الأصوات</b><input id="all-enabled" type="checkbox" checked></label>
-  <div id="sound-list"></div>
-  <button class="b" id="new-sound">＋ تسجيل صوت جديد</button>
- </div>
+<div class="top"><button class="sm" data-go="menu" data-t="back"></button></div>
+<div id="ring"><button id="rb" data-t="rec"></button></div>
+<p id="rst"></p>
+<div class="rv">
+<button class="b" id="bl" data-t="listen"></button>
+<button class="b g" id="bs" data-t="save"></button>
+<button class="b d" id="bd" data-t="del"></button>
+</div>
 </section>
 
 <section id="play" class="scr">
- <div class="top"><button class="sm" data-go="menu">رجوع</button></div>
- <p id="pst">استمع للأصوات</p>
- <p id="game_timer"></p>
- <div class="cen"><div id="num">0</div></div>
- <div id="mt"><i></i><u></u></div>
- <div class="pb"><button id="mn">−1</button><button id="pl">+1</button></div>
- <div class="pb"><button id="p_mute">🔊</button><button id="p_settings">⚙️</button></div>
- <div id="play_settings" class="group" style="display:none">
-  <label>الحساسية <input id="p_sens" type="range" min="0" max="100"></label>
-  <label>الانتظار بين العدّات <input id="p_cool" type="range" min=".3" max="3" step=".1"></label>
- </div>
+<div class="top"><button class="sm" data-go="menu" data-t="back"></button></div>
+<p id="pst"></p>
+<p id="game_timer"></p>
+<div class="cen"><div id="num">0</div></div>
+<div id="mt"><i></i><u></u></div>
+<div class="pb"><button id="mn">−1</button><button id="pl">+1</button></div>
+<div class="pb"><button id="p_mute">🔊</button><button id="p_settings">⚙️</button></div>
+<div id="play_settings" style="display:none">
+<label><span data-t="sens"></span><input id="p_sens" type="range" min="0" max="100"></label>
+<label><span data-t="cool"></span><input id="p_cool" type="range" min="0.3" max="3" step="0.1"></label>
+<label><span data-t="size"></span><input id="p_size" type="range" min="30" max="90"></label>
+<label><span data-t="meter"></span><input id="p_meter" type="checkbox"></label>
+</div>
+</section>
+
+<section id="sounds" class="scr">
+<div class="top"><button class="sm" data-go="menu" data-t="back"></button></div>
+<h2 data-t="saved_sounds"></h2>
+<div id="all_sounds_row">
+<strong data-t="all_sounds"></strong>
+<input id="all_sounds_toggle" type="checkbox">
+</div>
+<div id="sound_list" class="sound-list"></div>
+<button class="b g" id="add_sound" data-t="add_sound"></button>
 </section>
 
 <section id="result" class="scr">
- <h1 id="result_title">انتهى</h1><p id="result_text"></p>
- <button class="b g" id="result_home">القائمة الرئيسية</button>
+<h1 id="result_title"></h1>
+<p id="result_text"></p>
+<button class="b g" id="result_home" data-t="home"></button>
 </section>
 
 <section id="set" class="scr">
- <div class="top"><button class="sm" data-go="menu">رجوع</button></div>
- <div class="rows">
-  <div class="group"><h3>🎨 الثيمات</h3><div class="theme-grid">
-   <button data-theme="clean">بسيط</button><button data-theme="neon">نيون</button>
-   <button data-theme="pastel">باستيل</button><button data-theme="luxury">فاخر</button>
-   <button data-theme="retro">ريترو</button>
-  </div></div>
-  <div class="group">
-   <h3>🔊 إعدادات الصوت الافتراضية</h3>
-   <label>الحساسية <input id="s_sens" type="range" min="0" max="100" value="50"></label>
-   <label>الانتظار بين العدّات <input id="s_cool" type="range" min=".3" max="3" step=".1" value="1"></label>
-   <label>صوت عند كل عدّة <input id="s_ding" type="checkbox" checked></label>
-   <label>مؤشر التشابه <input id="s_meter" type="checkbox" checked></label>
-  </div>
-  <div class="group">
-   <h3>🎮 إعدادات العدّاد</h3>
-   <label>السماح بالأرقام السالبة <input id="s_neg" type="checkbox"></label>
-   <label>تذكّر الرقم <input id="s_rem" type="checkbox"></label>
-   <label>حجم الرقم <input id="s_size" type="range" min="30" max="90" value="55"></label>
-   <label>تفعيل الهدف <input id="s_goal_on" type="checkbox"></label>
-   <label>عدد الهدف <input id="s_goal" type="number" min="1" value="5"></label>
-  </div>
-  <div class="group">
-   <h3>⏱️ المؤقت</h3>
-   <label>تفعيل العد التنازلي <input id="s_timer_on" type="checkbox"></label>
-   <label>الوقت بالثواني <input id="s_timer_seconds" type="number" min="1" value="60"></label>
-   <label>المؤقت التصاعدي <input id="s_timer_up" type="checkbox"></label>
-  </div>
-  <div class="group">
-   <button class="b" id="b_reset">تصفير العدّاد</button>
-   <button class="b" id="b_defaults">استعادة الإعدادات</button>
-   <button class="b d" id="b_del">حذف جميع الأصوات المحفوظة</button>
-  </div>
- </div>
+<div class="top"><button class="sm" data-go="menu" data-t="back"></button></div>
+<div class="rows">
+
+<details class="settings-group" open>
+<summary>🎨 <span data-t="themes"></span></summary>
+<div class="group-content">
+<div class="theme-grid" id="theme_grid">
+<button class="theme-choice" data-theme-choice="neon"><div class="theme-preview" style="background:#090b1b"><i style="background:#b44cff"></i><b style="background:#191c38"></b><i style="background:#ff477e"></i></div><span data-t="neon"></span></button>
+<button class="theme-choice" data-theme-choice="pastel"><div class="theme-preview" style="background:#fff0f6"><i style="background:#c06baf"></i><b style="background:#f8dce9"></b><i style="background:#e77b99"></i></div><span data-t="pastel"></span></button>
+<button class="theme-choice" data-theme-choice="luxury"><div class="theme-preview" style="background:#11100e"><i style="background:#c9a44c"></i><b style="background:#29251e"></b><i style="background:#c45c54"></i></div><span data-t="luxury"></span></button>
+<button class="theme-choice" data-theme-choice="retro"><div class="theme-preview" style="background:#17102b"><i style="background:#ffb000"></i><b style="background:#30204b"></b><i style="background:#ff5577"></i></div><span data-t="retro"></span></button>
+<button class="theme-choice" data-theme-choice="clean"><div class="theme-preview" style="background:#f5f8fc"><i style="background:#2477c9"></i><b style="background:#e5edf5"></b><i style="background:#269b70"></i></div><span data-t="clean"></span></button>
+</div>
+</div>
+</details>
+
+<details class="settings-group">
+<summary>🔊 <span data-t="sound_section"></span></summary>
+<div class="group-content">
+<label><span data-t="sens"></span><input id="s_sens" type="range" min="0" max="100"></label>
+<label><span data-t="cool"></span><input id="s_cool" type="range" min="0.3" max="3" step="0.1"></label>
+<label><span data-t="ding"></span><input id="s_ding" type="checkbox"></label>
+<label><span data-t="meter"></span><input id="s_meter" type="checkbox"></label>
+</div>
+</details>
+
+<details class="settings-group">
+<summary>🎮 <span data-t="game_section"></span></summary>
+<div class="group-content">
+<label><span data-t="goal_on"></span><input id="s_goal_on" type="checkbox"></label>
+<label><span data-t="goal_number"></span><input id="s_goal" type="number" min="1" step="1" inputmode="numeric"></label>
+<label><span data-t="neg"></span><input id="s_neg" type="checkbox"></label>
+<label><span data-t="rem"></span><input id="s_rem" type="checkbox"></label>
+<label><span data-t="size"></span><input id="s_size" type="range" min="30" max="90"></label>
+</div>
+</details>
+
+<details class="settings-group">
+<summary>⏱️ <span data-t="timer_section"></span></summary>
+<div class="group-content">
+<label><span data-t="timer_down"></span><input id="s_timer_on" type="checkbox"></label>
+<label><span data-t="timer_mode"></span><select id="s_timer_mode"><option value="fixed" data-t="fixed"></option><option value="infinite" data-t="infinite"></option></select></label>
+<label><span data-t="timer_seconds"></span><input id="s_timer_seconds" type="number" min="1" step="1" inputmode="numeric"></label>
+<label><span data-t="timer_up"></span><input id="s_timer_up" type="checkbox"></label>
+<p style="font-size:14px;opacity:.7" data-t="mute_pause_note"></p>
+</div>
+</details>
+
+<details class="settings-group">
+<summary>🌐 <span data-t="general_section"></span></summary>
+<div class="group-content">
+<label><span data-t="lang"></span><select id="s_lang"><option value="en">English</option><option value="ar">العربية</option></select></label>
+<label><span data-t="color"></span><input id="s_color" type="color"></label>
+</div>
+</details>
+
+<details class="settings-group">
+<summary>💾 <span data-t="data_section"></span></summary>
+<div class="group-content">
+<button class="b" id="b_reset" data-t="reset"></button>
+<button class="b" id="b_defaults" data-t="defaults"></button>
+<button class="b d" id="b_del" data-t="delsaved"></button>
+</div>
+</details>
+</div>
 </section>
 
-<div id="modal-bg">
- <div class="modal">
-  <h2 id="modal-title">حفظ الصوت</h2>
-  <label>اسم الصوت <input id="sound-name" type="text" maxlength="40" placeholder="اسم الصوت"></label>
-  <label>الحساسية <input id="sound-sens" type="range" min="0" max="100" value="50"></label>
-  <label>الانتظار بين العدّات <input id="sound-cool" type="range" min=".3" max="5" step=".1" value="1"></label>
-  <div class="sound-actions">
-   <button class="g" id="modal-save">حفظ</button>
-   <button id="modal-cancel">إلغاء</button>
-  </div>
- </div>
-</div>
 <div id="toast"></div>
 
 <script>
 const $=s=>document.querySelector(s),N=1024,NB=24;
-const DEFAULTS={sens:50,cool:1,meter:1,ding:1,size:55,neg:0,rem:0,goalOn:0,goal:5,timerOn:0,timerSeconds:60,timerUp:0,theme:'clean'};
-let S={...DEFAULTS,...(load('sc_set')||{})};
-function load(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
-function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast('تعذر الحفظ في مساحة التخزين')}}
-let TPL=load('sc_tpl');
-if(!(TPL&&TPL.T&&TPL.T.length))TPL=null;
-let sounds=load('sc_sounds');
-if(!Array.isArray(sounds))sounds=[];
-if(TPL&&sounds.length===0){
- sounds.push({id:'legacy',name:'الصوت الأول',date:new Date().toLocaleString('ar'),tpl:TPL,count:0,sens:S.sens,cool:S.cool,enabled:true});
- save('sc_sounds',sounds);
+const D={
+en:{
+rec:'Record',play:'Play',set:'Settings',save:'Save',del:'Delete',back:'Back',listen:'Listen',
+hint:'Tap to record (up to 5 seconds)',silent:'Didn’t hear anything, try again',
+nomic:'Microphone error',nosound:'Save at least one sound first',lis:'Listening…',
+sens:'Sensitivity',cool:'Wait between counts',meter:'Match meter',ding:'Ding on count',
+size:'Number size',neg:'Allow negative numbers',rem:'Remember count',lang:'Language',
+reset:'Reset count',delsaved:'Delete all saved sounds',again:'Tap again to confirm',
+allow:'Allow microphone',micok:'Microphone works ✓',color:'Accent color',
+defaults:'Restore default settings',goal_on:'Enable goal',goal_number:'Goal count',
+timer_down:'Countdown timer',timer_up:'Count-up timer',timer_mode:'Countdown mode',
+fixed:'Fixed time',infinite:'Infinite',timer_seconds:'Time in seconds',
+win:'🎉 You reached the goal!',time_up:'⏰ Time is up!',final_count:'Final count:',
+elapsed:'Elapsed time:',home:'Main menu',themes:'Themes',neon:'Neon Gaming',
+pastel:'Pastel',luxury:'Luxury',retro:'Retro Arcade',clean:'Clean',
+sound_section:'Sound settings',game_section:'Game settings',timer_section:'Timer settings',
+general_section:'General settings',data_section:'Data and storage',
+mute_pause_note:'The timer pauses automatically while muted and resumes when unmuted.',
+e_ins:'This page needs HTTPS. Open it from an https:// link',
+e_frm:'This page is inside a frame that blocks the microphone. Open it directly in Safari',
+e_den:'Microphone denied. Allow it in your browser settings, then reload',
+e_nf:'No microphone found',e_bsy:'Microphone is busy in another app',
+saved_sounds:'Saved sounds',all_sounds:'Enable all sounds',add_sound:'＋ Record another sound',
+sound_count:'Sound count',enabled:'Enabled',disabled:'Disabled',edit:'Edit',
+delete_sound:'Delete',reset_sound:'Reset count',name_prompt:'Sound name',
+edit_name:'New sound name',edit_sens:'Sensitivity (0–100)',edit_cool:'Wait time (0.3–3 seconds)',
+saved:'Sound saved',deleted:'Sound deleted',reset_done:'Sound count reset',
+no_profiles:'No saved sounds yet. Record your first sound.',
+confirm_delete:'Delete this sound?',record_first:'Record a sound first',
+all_off:'All sounds are disabled'
+},
+ar:{
+rec:'تسجيل',play:'تشغيل',set:'الإعدادات',save:'حفظ',del:'حذف',back:'رجوع',
+listen:'استماع',hint:'اضغط للتسجيل (حتى 5 ثوانٍ)',silent:'ما سمعت شي، جرّب مرة ثانية',
+nomic:'خطأ في الميكروفون',nosound:'احفظ صوتًا واحدًا على الأقل أولًا',lis:'أسمعك…',
+sens:'الحساسية',cool:'الانتظار بين العدّات',meter:'مؤشر التشابه',ding:'صوت عند كل عدّة',
+size:'حجم الرقم',neg:'السماح بالأرقام السالبة',rem:'تذكّر الرقم',lang:'اللغة',
+reset:'تصفير العدّاد',delsaved:'حذف جميع الأصوات المحفوظة',again:'اضغط مرة ثانية للتأكيد',
+allow:'السماح بالميكروفون',micok:'المايك شغّال ✓',color:'لون التطبيق',
+defaults:'استعادة الإعدادات الأصلية',goal_on:'تفعيل الهدف',goal_number:'عدد الهدف',
+timer_down:'المؤقت التنازلي',timer_up:'المؤقت التصاعدي',timer_mode:'نوع المؤقت التنازلي',
+fixed:'وقت محدد',infinite:'لا نهائي',timer_seconds:'الوقت بالثواني',
+win:'🎉 وصلت إلى الهدف!',time_up:'⏰ انتهى الوقت!',final_count:'العدد النهائي:',
+elapsed:'الوقت المستغرق:',home:'القائمة الرئيسية',themes:'الثيمات',
+neon:'نيون للألعاب',pastel:'باستيل',luxury:'فاخر',retro:'ألعاب قديمة',clean:'بسيط ونظيف',
+sound_section:'إعدادات الصوت',game_section:'إعدادات اللعب',timer_section:'إعدادات المؤقت',
+general_section:'إعدادات عامة',data_section:'البيانات والحفظ',
+mute_pause_note:'يتوقف المؤقت تلقائيًا عند تفعيل الميوت ويستكمل عند إلغائه.',
+e_ins:'الصفحة تحتاج HTTPS. افتحها من رابط يبدأ بـ https://',
+e_frm:'الصفحة داخل إطار يمنع المايك. افتحها مباشرة في المتصفح',
+e_den:'المايك مرفوض. اسمح باستخدام الميكروفون من إعدادات المتصفح ثم أعد تحميل الصفحة',
+e_nf:'ما لقيت ميكروفون',e_bsy:'المايك مشغول في تطبيق ثاني',
+saved_sounds:'الأصوات المحفوظة',all_sounds:'تفعيل جميع الأصوات',
+add_sound:'＋ تسجيل صوت جديد',sound_count:'عدد الصوت',enabled:'مفعّل',
+disabled:'متوقف',edit:'تعديل',delete_sound:'حذف',reset_sound:'تصفير العدّاد',
+name_prompt:'اسم الصوت',edit_name:'اسم الصوت الجديد',edit_sens:'الحساسية (0–100)',
+edit_cool:'مدة الانتظار (0.3–3 ثوانٍ)',saved:'تم حفظ الصوت',deleted:'تم حذف الصوت',
+reset_done:'تم تصفير عدّاد الصوت',no_profiles:'لا توجد أصوات محفوظة. سجّل أول صوت.',
+confirm_delete:'هل تريد حذف هذا الصوت؟',record_first:'سجّل صوتًا أولًا',
+all_off:'جميع الأصوات متوقفة'
 }
-let allEnabled=load('sc_all_enabled')!==false;
-let editingId=null,recordingSample=null;
+};
+
+const DEFAULTS={
+sens:50,cool:1,meter:1,ding:1,bg:'#0b1d4a',accent:'#2a5bd7',
+size:55,neg:0,rem:0,lang:'ar',theme:'clean',goalOn:0,goal:5,
+timerOn:0,timerMode:'fixed',timerSeconds:60,timerUp:0
+};
+let S={...DEFAULTS};
+const ld=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+Object.assign(S,ld('sc_set')||{});
+if(!['neon','pastel','luxury','retro','clean'].includes(S.theme))S.theme='clean';
+
+let sounds=ld('sc_sounds');
+if(!Array.isArray(sounds))sounds=[];
+let legacy=ld('sc_tpl');
+if(!sounds.length&&legacy&&legacy.T&&legacy.T.length){
+sounds=[{id:'legacy_'+Date.now(),name:'Sound 1',date:Date.now(),tpl:legacy,count:0,sens:S.sens,cool:S.cool,enabled:true}];
+sv('sc_sounds',sounds);
+}
+sounds=sounds.filter(x=>x&&x.tpl&&x.tpl.T&&x.tpl.T.length);
+let allEnabled=ld('sc_all_enabled');
+if(allEnabled===null)allEnabled=true;
+else allEnabled=!!allEnabled;
+
 let ctx=null,mic=null,tok=0,st='idle',rc=[],rn=0,rs=null;
-let count=0,gameActive=false,muted=false,gameTimerInterval=null;
-let goalProgress=0,clockStart=0,elapsedBefore=0;
-let histories=[],noise=[],profilesState=[];
+let H=[],EH=[],nf=0,ed=[];
+let Tn=null,muted=false,gameActive=false,gameTimerInterval=null;
+let count=0,goalProgress=0;
+let clockPaused=false,elapsedBeforePause=0,clockRunStarted=0;
+let countdownRemaining=0,countdownRunStarted=0;
+let profileStates={};
+
+const t=k=>(D[S.lang]||D.en)[k];
+const thr=s=>.9-.35*(Number(s)/100);
+
+function tr(){
+document.documentElement.lang=S.lang;
+document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+if(st==='idle')$('#rst').textContent=t('hint');
+renderSounds();
+}
+function toast(m){
+const e=$('#toast');e.textContent=m;e.classList.add('on');
+clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2400);
+}
+function applyTheme(){
+document.documentElement.dataset.theme=S.theme||'clean';
+document.querySelectorAll('[data-theme-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.themeChoice===S.theme));
+}
+function applyAccent(){document.documentElement.style.setProperty('--acc',S.accent||DEFAULTS.accent)}
+function show(id){
+document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id===id));
+if(id==='play')document.documentElement.style.setProperty('--ns',S.size);
+else document.documentElement.style.removeProperty('--ns');
+if(id==='sounds')renderSounds();
+}
+function persistSounds(){
+sv('sc_sounds',sounds);
+sv('sc_all_enabled',allEnabled);
+if(sounds.length)sv('sc_tpl',sounds[0].tpl);
+else{try{localStorage.removeItem('sc_tpl')}catch(e){}}
+}
+function stopClock(){clearInterval(gameTimerInterval);gameTimerInterval=null}
+function getElapsedMs(){
+if(clockPaused)return elapsedBeforePause;
+if(!clockRunStarted)return elapsedBeforePause;
+return elapsedBeforePause+(Date.now()-clockRunStarted);
+}
+function getRemainingMs(){
+if(clockPaused)return countdownRemaining;
+if(!countdownRunStarted)return countdownRemaining;
+return Math.max(0,countdownRemaining-(Date.now()-countdownRunStarted));
+}
+function pauseClock(){
+if(!gameActive||clockPaused)return;
+elapsedBeforePause=getElapsedMs();
+if(S.timerOn&&S.timerMode==='fixed')countdownRemaining=getRemainingMs();
+clockPaused=true;clockRunStarted=0;countdownRunStarted=0;
+stopClock();updateClock();
+}
+function resumeClock(){
+if(!gameActive||!clockPaused)return;
+clockPaused=false;clockRunStarted=Date.now();
+if(S.timerOn&&S.timerMode==='fixed')countdownRunStarted=Date.now();
+stopClock();updateClock();gameTimerInterval=setInterval(updateClock,250);
+}
+function closeMic(){
+tok++;
+if(!mic)return;
+mic.p.onaudioprocess=null;
+try{mic.s.disconnect();mic.p.disconnect()}catch(e){}
+mic.stm.getTracks().forEach(x=>x.stop());mic=null;
+}
+function go(id){
+gameActive=false;stopClock();closeMic();
+clockPaused=false;muted=false;
+show(id);
+if(id==='rec')ui('idle');
+}
+function micErr(e){
+const n=e&&e.name;
+if(!window.isSecureContext||!navigator.mediaDevices)return t('e_ins');
+if(n==='NotAllowedError'||n==='SecurityError'||n==='PermissionDeniedError')return t('e_den');
+if(n==='NotFoundError'||n==='OverconstrainedError')return t('e_nf');
+if(n==='NotReadableError'||n==='AbortError')return t('e_bsy');
+return t('nomic')+' ('+(n||'?')+')';
+}
+
 const win=Float32Array.from({length:N},(_,i)=>.5-.5*Math.cos(2*Math.PI*i/(N-1)));
 const re=new Float32Array(N),im=new Float32Array(N);
-let edges=[];
-function toast(s){let e=$('#toast');e.textContent=s;e.classList.add('on');clearTimeout(toast.timer);toast.timer=setTimeout(()=>e.classList.remove('on'),2300)}
-function show(id){document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id===id));if(id==='play')document.documentElement.style.setProperty('--ns',S.size)}
-function go(id){gameActive=false;stopClock();closeMic();show(id);if(id==='rec')ui('idle')}
-function applyTheme(){document.documentElement.dataset.theme=S.theme||'clean'}
-document.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>{S.theme=b.dataset.theme;save('sc_set',S);applyTheme()});
-function ui(s){st=s;$('#rec').dataset.st=s;$('#ring').style.setProperty('--p',0);$('#rb').textContent=s==='rec'?'5.0':'تسجيل';if(s==='idle')$('#rst').textContent='اضغط للتسجيل (حتى 5 ثوانٍ)';else if(s==='review')$('#rst').textContent='استمع للصوت أو احفظه'}
-function bands(sr){let bh=sr/N,lo=Math.max(2,Math.ceil(100/bh)),hi=Math.min(N/2-1,Math.floor(8000/bh));edges=[lo];for(let i=1;i<=NB;i++)edges.push(Math.max(edges[i-1]+1,Math.round(lo*Math.pow(hi/lo,i/NB))))}
+function fft(r,m){
+const n=r.length;
+for(let i=1,j=0;i<n;i++){
+let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;
+if(i<j){let x=r[i];r[i]=r[j];r[j]=x;x=m[i];m[i]=m[j];m[j]=x}
+}
+for(let l=2;l<=n;l<<=1){
+const a=-2*Math.PI/l,wr=Math.cos(a),wi=Math.sin(a),h=l>>1;
+for(let i=0;i<n;i+=l){
+let cr=1,ci=0;
+for(let k=0;k<h;k++){
+const u=i+k,v=u+h,tr_=r[v]*cr-m[v]*ci,ti=r[v]*ci+m[v]*cr;
+r[v]=r[u]-tr_;m[v]=m[u]-ti;r[u]+=tr_;m[u]+=ti;
+const q=cr*wr-ci*wi;ci=cr*wi+ci*wr;cr=q;
+}
+}
+}
+}
+function bands(sr){
+const bh=sr/N,lo=Math.max(2,Math.ceil(100/bh)),hi=Math.min(N/2-1,Math.floor(8000/bh));
+ed=[lo];for(let i=1;i<=NB;i++)ed.push(Math.max(ed[i-1]+1,Math.round(lo*Math.pow(hi/lo,i/NB))));
+}
 function ac(){if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();bands(ctx.sampleRate)}return ctx}
-function fft(r,m){let n=r.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){let x=r[i];r[i]=r[j];r[j]=x;x=m[i];m[i]=m[j];m[j]=x}}for(let l=2;l<=n;l<<=1){let a=-2*Math.PI/l,wr=Math.cos(a),wi=Math.sin(a),h=l>>1;for(let i=0;i<n;i+=l){let cr=1,ci=0;for(let k=0;k<h;k++){let u=i+k,v=u+h,tr=r[v]*cr-m[v]*ci,ti=r[v]*ci+m[v]*cr;r[v]=r[u]-tr;m[v]=m[u]-ti;r[u]+=tr;m[u]+=ti;let q=cr*wr-ci*wi;ci=cr*wi+ci*wr;cr=q}}}}
-function fr(x,o){for(let i=0;i<N;i++){re[i]=x[o+i]*win[i];im[i]=0}fft(re,im);let b=new Float32Array(NB),tot=0;for(let k=0;k<NB;k++){let s=0;for(let j=edges[k];j<edges[k+1];j++)s+=re[j]*re[j]+im[j]*im[j];s/=(edges[k+1]-edges[k])*N*N;tot+=s;b[k]=10*Math.log10(s+1e-9)}return[b,10*Math.log10(tot+1e-9)]}
-function nz(v){let m=-1e9;for(let x of v)if(x>m)m=x;let s=0;for(let i=0;i<v.length;i++){if(v[i]<m-45)v[i]=m-45;s+=v[i]}s/=v.length;let n=0;for(let i=0;i<v.length;i++){v[i]-=s;n+=v[i]*v[i]}n=Math.sqrt(n)||1;for(let i=0;i<v.length;i++)v[i]/=n;return v}
-function mk(x){let F=[],E=[];for(let o=0;o+N<=x.length;o+=N){let[b,e]=fr(x,o);F.push(Array.from(b));E.push(e)}if(!E.length)return null;let m=Math.max(...E),a=E.findIndex(e=>e>m-25),z=E.length-1;while(z>0&&E[z]<=m-25)z--;if(z-a<5){a=Math.max(0,a-3);z=Math.min(E.length-1,z+3)}return{L:z-a+1,T:F.slice(a,z+1)}}
-async function openMic(cb){let c=ac();await c.resume();let k=++tok;let stm=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});if(k!==tok){stm.getTracks().forEach(x=>x.stop());return}let s=c.createMediaStreamSource(stm),p=c.createScriptProcessor(2048,1,1);p.onaudioprocess=e=>cb(e.inputBuffer.getChannelData(0));s.connect(p);p.connect(c.destination);mic={stm,s,p}}
-function closeMic(){tok++;if(!mic)return;mic.p.onaudioprocess=null;try{mic.s.disconnect();mic.p.disconnect()}catch(e){}mic.stm.getTracks().forEach(x=>x.stop());mic=null}
-function micError(e){if(!window.isSecureContext)return'افتح الصفحة عبر HTTPS';if(e.name==='NotAllowedError')return'اسمح باستخدام الميكروفون من إعدادات المتصفح';return'تعذر تشغيل الميكروفون: '+(e.name||'خطأ')}
-async function startRec(){rc=[];rn=0;ui('rec');try{await openMic(x=>{if(st!=='rec')return;rc.push(new Float32Array(x));rn+=x.length;let p=Math.min(1,rn/(5*ctx.sampleRate));$('#ring').style.setProperty('--p',p*100);$('#rb').textContent=(5-5*p).toFixed(1);if(p>=1)stopRec()})}catch(e){ui('idle');$('#rst').textContent=micError(e)}}
-function stopRec(){if(st!=='rec')return;closeMic();let n=Math.min(rn,5*ctx.sampleRate)|0,x=new Float32Array(n),o=0;for(let c of rc){let k=Math.min(c.length,n-o);if(k<=0)break;x.set(c.subarray(0,k),o);o+=k}let pk=0;for(let v of x)pk=Math.max(pk,Math.abs(v));if(n<N*6||pk<.01){ui('idle');$('#rst').textContent='لم أسمع صوتًا واضحًا، حاول مرة أخرى';return}rs=x;ui('review')}
-$('#rb').onclick=()=>st==='idle'?startRec():st==='rec'?stopRec():null;
-$('#bl').onclick=()=>{if(!rs)return;let c=ac();c.resume();let b=c.createBuffer(1,rs.length,c.sampleRate);b.getChannelData(0).set(rs);let s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start()};
-$('#bd').onclick=()=>{rs=null;ui('idle')};
-function openModal(profile=null){editingId=profile?profile.id:null;$('#modal-title').textContent=profile?'إعدادات الصوت':'حفظ صوت جديد';$('#sound-name').value=profile?profile.name:'';$('#sound-sens').value=profile?profile.sens:S.sens;$('#sound-cool').value=profile?profile.cool:S.cool;$('#modal-bg').classList.add('open')}
-function closeModal(){$('#modal-bg').classList.remove('open');editingId=null}
-$('#modal-cancel').onclick=closeModal;
-$('#bs').onclick=()=>{if(!rs)return;openModal()};
-$('#new-sound').onclick=()=>{go('rec')};
-$('#modal-save').onclick=()=>{
- let name=$('#sound-name').value.trim()||'صوت جديد',sens=Number($('#sound-sens').value),cool=Number($('#sound-cool').value);
- if(editingId){let p=sounds.find(x=>x.id===editingId);if(p){p.name=name;p.sens=sens;p.cool=cool}}
- else{if(!rs){toast('سجّل صوتًا أولًا');return}let tpl=mk(rs);if(!tpl){toast('تعذر حفظ التسجيل');return}sounds.push({id:'s'+Date.now()+Math.random().toString(16).slice(2),name,date:new Date().toLocaleString('ar'),tpl,count:0,sens,cool,enabled:true});rs=null;ui('idle')}
- save('sc_sounds',sounds);renderSounds();closeModal();toast('تم حفظ الصوت');if($('#rec').classList.contains('on'))show('menu')
+function fr(x,o){
+for(let i=0;i<N;i++){re[i]=x[o+i]*win[i];im[i]=0}
+fft(re,im);const b=new Float32Array(NB);let tot=0;
+for(let k=0;k<NB;k++){
+let s=0;for(let j=ed[k];j<ed[k+1];j++)s+=re[j]*re[j]+im[j]*im[j];
+s/=(ed[k+1]-ed[k])*N*N;tot+=s;b[k]=10*Math.log10(s+1e-9);
+}
+return[b,10*Math.log10(tot+1e-9)];
+}
+function nz(v){
+let m=-1e9;for(let i=0;i<v.length;i++)if(v[i]>m)m=v[i];
+let s=0;for(let i=0;i<v.length;i++){if(v[i]<m-45)v[i]=m-45;s+=v[i]}
+s/=v.length;let n=0;
+for(let i=0;i<v.length;i++){v[i]-=s;n+=v[i]*v[i]}
+n=Math.sqrt(n)||1;for(let i=0;i<v.length;i++)v[i]/=n;
+return v;
+}
+function mk(x,sr){
+const F=[],E=[];
+for(let o=0;o+N<=x.length;o+=N){const[b,e]=fr(x,o);F.push(b);E.push(e)}
+const m=Math.max(...E);let a=E.findIndex(e=>e>m-25),z=E.length-1;
+while(z>0&&E[z]<=m-25)z--;
+if(z-a<5){a=Math.max(0,a-3);z=Math.min(E.length-1,z+3)}
+return{sr,L:z-a+1,T:F.slice(a,z+1).map(v=>Array.from(v,q=>Math.round(q*10)/10))};
+}
+async function openMic(cb){
+const c=ac();await c.resume();const k=++tok;
+const stm=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+if(k!==tok){stm.getTracks().forEach(x=>x.stop());return}
+const s=c.createMediaStreamSource(stm),p=c.createScriptProcessor(2048,1,1);
+p.onaudioprocess=e=>cb(e.inputBuffer.getChannelData(0));
+s.connect(p);p.connect(c.destination);mic={stm,s,p};
+}
+function ui(s){
+st=s;$('#rec').dataset.st=s;$('#ring').style.setProperty('--p',0);
+$('#rb').textContent=s==='rec'?'5.0':t('rec');$('#rst').textContent=s==='idle'?t('hint'):'';
+}
+async function startRec(){
+rc=[];rn=0;ui('rec');
+try{
+await openMic(x=>{
+if(st!=='rec')return;
+rc.push(new Float32Array(x));rn+=x.length;
+const m=5*ctx.sampleRate,p=Math.min(1,rn/m);
+$('#ring').style.setProperty('--p',p*100);$('#rb').textContent=(5-5*p).toFixed(1);
+if(rn>=m)stopRec();
+});
+}catch(e){ui('idle');$('#rst').textContent=micErr(e)}
+}
+function stopRec(){
+if(st!=='rec')return;closeMic();
+const n=Math.min(rn,5*ctx.sampleRate)|0,x=new Float32Array(n);let o=0;
+for(const c of rc){const k=Math.min(c.length,n-o);if(k<=0)break;x.set(c.subarray(0,k),o);o+=k}
+let pk=0;for(let i=0;i<n;i++)pk=Math.max(pk,Math.abs(x[i]));
+if(n<N*6||pk<.01){ui('idle');$('#rst').textContent=t('silent');return}
+rs=x;ui('review');
+}
+$('#rb').onclick=()=>st==='idle'?startRec():st==='rec'&&stopRec();
+$('#bl').onclick=()=>{
+if(!rs)return;const c=ac();c.resume();
+const b=c.createBuffer(1,rs.length,c.sampleRate);b.getChannelData(0).set(rs);
+const s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start();
 };
-function renderSounds(){
- $('#all-enabled').checked=allEnabled;
- let root=$('#sound-list');root.innerHTML='';
- if(!sounds.length){root.textContent='لا توجد أصوات محفوظة بعد';return}
- sounds.forEach(p=>{
-  let card=document.createElement('div');card.className='sound-card'+(p.enabled&&allEnabled?'':' disabled');
-  let head=document.createElement('div');head.className='sound-head';
-  let name=document.createElement('div');name.className='sound-name';name.textContent=p.name;
-  let toggle=document.createElement('input');toggle.type='checkbox';toggle.checked=!!p.enabled;toggle.title='تشغيل هذا الصوت';
-  toggle.onchange=()=>{p.enabled=toggle.checked;save('sc_sounds',sounds);renderSounds()};
-  head.append(name,toggle);
-  let countBox=document.createElement('div');countBox.className='sound-count';countBox.textContent='العدد: '+p.count;
-  let date=document.createElement('div');date.className='sound-date';date.textContent='تاريخ الحفظ: '+p.date;
-  let actions=document.createElement('div');actions.className='sound-actions';
-  let settings=document.createElement('button');settings.textContent='⚙️ إعدادات';settings.onclick=()=>openModal(p);
-  let reset=document.createElement('button');reset.textContent='تصفير';reset.onclick=()=>{p.count=0;save('sc_sounds',sounds);renderSounds()};
-  let del=document.createElement('button');del.textContent='حذف';del.className='danger';del.onclick=()=>{if(confirm('هل تريد حذف هذا الصوت؟')){sounds=sounds.filter(x=>x.id!==p.id);save('sc_sounds',sounds);renderSounds()}};
-  actions.append(settings,reset,del);card.append(head,countBox,date,actions);root.append(card)
- })
+$('#bs').onclick=()=>{
+if(!rs)return;
+const name=prompt(t('name_prompt'),`Sound ${sounds.length+1}`);
+if(name===null)return;
+const cleanName=name.trim()||`Sound ${sounds.length+1}`;
+const tpl=mk(rs,ctx.sampleRate);
+sounds.push({id:'s_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),name:cleanName,date:Date.now(),tpl,count:0,sens:Number(S.sens),cool:Number(S.cool),enabled:true});
+persistSounds();rs=null;ui('idle');show('menu');toast(t('saved'));
+};
+$('#bd').onclick=()=>{rs=null;ui('idle')};
+
+function meter(v){
+$('#mt i').style.width=Math.max(0,Math.min(1,v))*100+'%';
 }
-$('#all-enabled').onchange=()=>{allEnabled=$('#all-enabled').checked;save('sc_all_enabled',allEnabled);renderSounds()};
-function ding(){if(!ctx)return;let o=ctx.createOscillator(),g=ctx.createGain(),n=ctx.currentTime;o.frequency.value=880;g.gain.setValueAtTime(.12,n);g.gain.exponentialRampToValueAtTime(.001,n+.25);o.connect(g);g.connect(ctx.destination);o.start();o.stop(n+.25)}
-function updateNum(){let e=$('#num');e.textContent=count;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}
-function inc(d,auto=false){count+=d;if(!S.neg&&count<0)count=0;updateNum();if(S.rem)save('sc_cnt',count);if(auto&&S.ding)ding();if(auto&&d>0&&S.goalOn&&++goalProgress>=Math.max(1,S.goal)){finishGame('goal')}}
-$('#pl').onclick=()=>inc(1);$('#mn').onclick=()=>inc(-1);
-function similarity(profile,hist){let L=profile.tpl.L;if(!L||hist.length<L)return 0;let target=nz(Float32Array.from(profile.tpl.T.flat()));let best=0;for(let scale of [.85,1,1.18]){let ls=Math.round(L*scale);if(hist.length<ls)continue;let v=new Float32Array(L*NB);for(let i=0;i<L;i++)v.set(hist[hist.length-ls+Math.floor(i*ls/L)],i*NB);nz(v);let d=0;for(let i=0;i<v.length;i++)d+=v[i]*target[i];if(d>best)best=d}return best}
+function formatTime(seconds){
+seconds=Math.max(0,Math.floor(seconds));
+return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+}
+function finishGame(reason){
+if(!gameActive)return;
+const elapsed=getElapsedMs();gameActive=false;stopClock();closeMic();
+muted=false;clockPaused=false;
+$('#p_mute').textContent='🔊';$('#p_mute').classList.remove('muted');
+$('#result_title').textContent=reason==='goal'?t('win'):t('time_up');
+let msg=t('final_count')+' '+count;
+if(S.timerUp)msg+='\n'+t('elapsed')+' '+formatTime(elapsed/1000);
+$('#result_text').textContent=msg;$('#game_timer').textContent='';show('result');
+}
+function checkGoal(){
+if(!gameActive||!S.goalOn)return;
+if(goalProgress>=Math.max(1,Number(S.goal)||1))finishGame('goal');
+}
+function updateClock(){
+if(!gameActive||clockPaused)return;
+if(S.timerOn&&S.timerMode==='fixed'){
+const left=Math.max(0,Math.ceil(getRemainingMs()/1000));
+$('#game_timer').textContent='⏳ '+formatTime(left);
+if(left<=0){finishGame('time');return}
+}else if(S.timerUp)$('#game_timer').textContent='⏱ '+formatTime(getElapsedMs()/1000);
+else $('#game_timer').textContent='';
+}
+function startClock(){
+stopClock();clockPaused=false;elapsedBeforePause=0;
+clockRunStarted=Date.now();
+countdownRemaining=(S.timerOn&&S.timerMode==='fixed')?Math.max(1,Number(S.timerSeconds)||60)*1000:0;
+countdownRunStarted=Date.now();updateClock();
+if(gameActive)gameTimerInterval=setInterval(updateClock,250);
+}
+function ding(){
+if(!ctx)return;
+const o=ctx.createOscillator(),g=ctx.createGain(),n=ctx.currentTime;
+o.frequency.value=880;g.gain.setValueAtTime(.12,n);
+g.gain.exponentialRampToValueAtTime(.001,n+.25);
+o.connect(g);g.connect(ctx.destination);o.start();o.stop(n+.25);
+}
+function inc(d,auto){
+if(!gameActive&&$('#play').classList.contains('on'))return;
+count+=d;if(!S.neg&&count<0)count=0;
+$('#num').textContent=count;if(S.rem)sv('sc_cnt',count);
+const n=$('#num');n.classList.remove('pop');void n.offsetWidth;n.classList.add('pop');
+if(auto&&S.ding)ding();
+if(auto&&d>0&&gameActive){goalProgress++;checkGoal()}
+}
+function prepareProfiles(){
+profileStates={};
+for(const s of sounds){
+const v=Float32Array.from(s.tpl.T.flat());
+profileStates[s.id]={target:nz(v),armed:true,last:0};
+}
+}
+function profileSimilarity(profile){
+const L=profile.tpl.L,bestTarget=profileStates[profile.id]?.target;
+if(!bestTarget)return 0;
+let best=0;
+for(const sc of[.85,1,1.18]){
+const Ls=Math.round(L*sc);if(H.length<Ls)continue;
+const v=new Float32Array(L*NB);
+for(let i=0;i<L;i++)v.set(H[H.length-Ls+Math.floor(i*Ls/L)],i*NB);
+nz(v);let d=0;
+for(let i=0;i<v.length;i++)d+=v[i]*bestTarget[i];
+if(d>best)best=d;
+}
+return best;
+}
 function onFrame(b,e){
- histories.push(b);noise.push(e);if(histories.length>500){histories.shift();noise.shift()}
- let floor=Math.min(...noise.slice(-80)),peak=Math.max(...noise.slice(-12));
- if(peak<floor+9)return;
- let now=performance.now();
- for(let i=0;i<sounds.length;i++){
-  let p=sounds[i];if(!allEnabled||!p.enabled)continue;
-  let state=profilesState[i];if(!state)continue;
-  let score=similarity(p,histories),threshold=.9-.35*(Number(p.sens)||0)/100;
-  if(state.armed&&score>=threshold&&now-state.last>=p.cool*1000){
-   p.count++;state.armed=false;state.last=now;inc(1,true);save('sc_sounds',sounds);renderSounds()
-  }else if(!state.armed&&score<threshold*.85&&now-state.last>=p.cool*1000)state.armed=true;
- }
- let best=0;for(let p of sounds)if(p.enabled&&allEnabled)best=Math.max(best,similarity(p,histories));
- $('#mt i').style.width=Math.max(0,Math.min(1,best))*100+'%';
+if(!gameActive||muted){meter(0);return}
+H.push(b);EH.push(e);if(H.length>420){H.shift();EH.shift()}
+nf=H.length<3?e:Math.min(e,nf+.02);
+let pk=-1e9;
+const maxL=Math.max(1,...sounds.map(s=>s.tpl.L||1));
+for(let i=Math.max(0,EH.length-maxL);i<EH.length;i++)if(EH[i]>pk)pk=EH[i];
+const noiseOK=pk>=nf+10;
+let best=0;const hits=[],now=performance.now();
+if(allEnabled&&noiseOK){
+for(const s of sounds){
+if(!s.enabled)continue;
+const state=profileStates[s.id];if(!state)continue;
+const score=profileSimilarity(s);if(score>best)best=score;
+const threshold=thr(s.sens);
+const cooldown=Math.max(.3,Number(s.cool)||1)*1000;
+if(state.armed&&score>=threshold&&now-state.last>cooldown){
+hits.push(s);state.armed=false;state.last=now;
+}else if(!state.armed&&score<threshold*.85&&now-state.last>cooldown){
+state.armed=true;
 }
-let timerStarted=0;
-function stopClock(){clearInterval(gameTimerInterval);gameTimerInterval=null}
-function finishGame(reason){if(!gameActive)return;gameActive=false;stopClock();closeMic();$('#result_title').textContent=reason==='goal'?'🎉 وصلت إلى الهدف!':'انتهى الوقت';$('#result_text').textContent='العدد النهائي: '+count;show('result')}
-function startClock(){stopClock();timerStarted=Date.now();gameTimerInterval=setInterval(()=>{let elapsed=(Date.now()-timerStarted)/1000;if(S.timerOn){let left=Math.max(0,Number(S.timerSeconds)-elapsed);$('#game_timer').textContent='⏳ '+Math.ceil(left)+' ثانية';if(left<=0)finishGame('time')}else if(S.timerUp)$('#game_timer').textContent='⏱ '+Math.floor(elapsed)+' ثانية'},250)}
+}
+}
+meter(best);
+if(hits.length){
+for(const s of hits)s.count=(Number(s.count)||0)+1;
+persistSounds();
+inc(1,true);
+}
+}
 async function goPlay(){
- let active=sounds.filter(p=>p.enabled&&allEnabled);
- if(!active.length){toast('فعّل صوتًا واحدًا على الأقل');return}
- ac();histories=[];noise=[];profilesState=sounds.map(()=>({armed:true,last:0}));muted=false;goalProgress=0;
- count=S.rem?(load('sc_cnt')||0):0;updateNum();$('#mt').style.display=S.meter?'':'none';$('#play_settings').style.display='none';
- $('#p_sens').value=S.sens;$('#p_cool').value=S.cool;gameActive=true;show('play');$('#pst').textContent='أستمع للأصوات المحفوظة…';
- try{await openMic(x=>{if(!gameActive||muted)return;for(let o=0;o+N<=x.length;o+=N){let[b,e]=fr(x,o);onFrame(b,e)}});if(gameActive)startClock()}
- catch(e){gameActive=false;stopClock();closeMic();$('#pst').textContent=micError(e)}
+const active=sounds.filter(s=>s.enabled);
+if(!sounds.length){toast(t('nosound'));return}
+if(!allEnabled||!active.length){toast(t('all_off'));return}
+ac();prepareProfiles();H=[];EH=[];nf=0;
+muted=false;goalProgress=0;clockPaused=false;
+$('#p_mute').textContent='🔊';$('#p_mute').classList.remove('muted');
+$('#play_settings').style.display='none';
+count=S.rem?(ld('sc_cnt')||0):0;$('#num').textContent=count;
+$('#mt').style.display=S.meter?'':'none';
+$('#mt u').style.left=thr(S.sens)*100+'%';meter(0);syncPlaySettings();
+gameActive=true;show('play');$('#pst').textContent=t('lis');$('#game_timer').textContent='';
+try{
+await openMic(x=>{
+if(!gameActive)return;
+for(let o=0;o+N<=x.length;o+=N){const[b,e]=fr(x,o);onFrame(b,e)}
+});
+if(!gameActive)return;
+startClock();if(muted)pauseClock();
+}catch(e){
+gameActive=false;stopClock();closeMic();$('#pst').textContent=micErr(e);
+}
 }
 $('#m_rec').onclick=()=>go('rec');
-$('#m_sounds').onclick=()=>{renderSounds();show('sounds')};
 $('#m_play').onclick=goPlay;
-$('#m_mic').onclick=async()=>{try{let s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(x=>x.stop());$('#mst').textContent='الميكروفون يعمل ✓'}catch(e){$('#mst').textContent=micError(e)}};
-$('#p_mute').onclick=()=>{muted=!muted;$('#p_mute').textContent=muted?'🔇':'🔊'};
-$('#p_settings').onclick=()=>{$('#play_settings').style.display=$('#play_settings').style.display==='none'?'block':'none'};
-$('#p_sens').oninput=()=>{S.sens=Number($('#p_sens').value);save('sc_set',S)};
-$('#p_cool').oninput=()=>{S.cool=Number($('#p_cool').value);save('sc_set',S)};
+$('#m_mic').onclick=async()=>{
+const m=$('#mst');m.textContent='';
+try{
+ac();const s=await navigator.mediaDevices.getUserMedia({audio:true});
+s.getTracks().forEach(x=>x.stop());m.textContent=t('micok');
+}catch(e){m.textContent=micErr(e)}
+};
+$('#pl').onclick=()=>inc(1,false);
+$('#mn').onclick=()=>inc(-1,false);
 $('#result_home').onclick=()=>{gameActive=false;stopClock();closeMic();show('menu')};
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
-function bind(id,key,type='range'){let e=$('#'+id);if(!e)return;e.value=S[key]??DEFAULTS[key];e.checked=!!S[key];e.oninput=e.onchange=()=>{S[key]=type==='check'?(e.checked?1:0):type==='number'?Number(e.value):Number(e.value);save('sc_set',S)}}
-bind('s_sens','sens');bind('s_cool','cool');bind('s_ding','ding','check');bind('s_meter','meter','check');bind('s_neg','neg','check');bind('s_rem','rem','check');bind('s_size','size');bind('s_goal_on','goalOn','check');bind('s_goal','goal','number');bind('s_timer_on','timerOn','check');bind('s_timer_seconds','timerSeconds','number');bind('s_timer_up','timerUp','check');
-$('#b_reset').onclick=()=>{if(confirm('تصفير العدّاد؟')){count=0;updateNum();save('sc_cnt',0)}};
-$('#b_defaults').onclick=()=>{if(confirm('استعادة الإعدادات؟')){S={...DEFAULTS};save('sc_set',S);location.reload()}};
-$('#b_del').onclick=()=>{if(confirm('حذف جميع الأصوات المحفوظة؟')){sounds=[];TPL=null;save('sc_sounds',sounds);localStorage.removeItem('sc_tpl');renderSounds();toast('تم حذف جميع الأصوات')}};
-applyTheme();renderSounds();
+
+function renderSounds(){
+const list=$('#sound_list');if(!list)return;
+list.replaceChildren();
+$('#all_sounds_toggle').checked=allEnabled;
+if(!sounds.length){
+const empty=document.createElement('div');empty.className='empty-sounds';
+empty.textContent=t('no_profiles');list.appendChild(empty);return;
+}
+for(const s of sounds){
+const card=document.createElement('div');card.className='sound-card';
+const head=document.createElement('div');head.className='sound-head';
+const info=document.createElement('div');
+const name=document.createElement('div');name.className='sound-name';name.textContent=s.name;
+const meta=document.createElement('div');meta.className='sound-meta';
+meta.textContent=t('sound_count')+': '+(Number(s.count)||0)+' · '+(s.enabled?t('enabled'):t('disabled'));
+info.append(name,meta);
+const number=document.createElement('div');number.className='sound-count';number.textContent=Number(s.count)||0;
+head.append(info,number);card.append(head);
+const actions=document.createElement('div');actions.className='sound-actions';
+const toggle=document.createElement('button');toggle.className=s.enabled?'enabled':'';
+toggle.textContent=s.enabled?t('enabled'):t('disabled');
+toggle.onclick=()=>{s.enabled=!s.enabled;persistSounds();renderSounds()};
+const edit=document.createElement('button');edit.textContent='✏️ '+t('edit');
+edit.onclick=()=>{
+const name=prompt(t('edit_name'),s.name);if(name===null)return;
+const sens=prompt(t('edit_sens'),String(s.sens));
+if(sens===null)return;
+const cool=prompt(t('edit_cool'),String(s.cool));
+if(cool===null)return;
+const svSens=Math.max(0,Math.min(100,Number(sens)));
+const svCool=Math.max(.3,Math.min(3,Number(cool)));
+if(!Number.isFinite(svSens)||!Number.isFinite(svCool)){toast('Invalid settings');return}
+s.name=name.trim()||s.name;s.sens=svSens;s.cool=svCool;
+persistSounds();renderSounds();
+};
+const reset=document.createElement('button');reset.textContent='↺ '+t('reset_sound');
+reset.onclick=()=>{s.count=0;persistSounds();renderSounds();toast(t('reset_done'))};
+const del=document.createElement('button');del.className='danger';del.textContent='🗑 '+t('delete_sound');
+del.onclick=()=>{
+if(!confirm(t('confirm_delete')))return;
+sounds=sounds.filter(x=>x.id!==s.id);
+delete profileStates[s.id];persistSounds();renderSounds();toast(t('deleted'));
+};
+actions.append(toggle,edit,reset,del);card.append(actions);list.append(card);
+}
+}
+$('#all_sounds_toggle').onchange=()=>{
+allEnabled=$('#all_sounds_toggle').checked;persistSounds();renderSounds();
+};
+$('#add_sound').onclick=()=>{rs=null;go('rec')};
+
+function syncPlaySettings(){
+$('#p_sens').value=S.sens;$('#p_cool').value=S.cool;
+$('#p_size').value=S.size;$('#p_meter').checked=!!S.meter;
+}
+$('#p_settings').onclick=()=>{
+const box=$('#play_settings');
+box.style.display=box.style.display==='none'?'block':'none';syncPlaySettings();
+};
+function updatePlaySetting(id,key,type){
+const e=$('#'+id);
+e.oninput=e.onchange=()=>{
+S[key]=type==='check'?(e.checked?1:0):Number(e.value);
+sv('sc_set',S);
+if(key==='size')document.documentElement.style.setProperty('--ns',S.size);
+if(key==='meter')$('#mt').style.display=S.meter?'':'none';
+if(key==='sens')$('#mt u').style.left=thr(S.sens)*100+'%';
+};
+}
+updatePlaySetting('p_sens','sens','range');
+updatePlaySetting('p_cool','cool','range');
+updatePlaySetting('p_size','size','range');
+updatePlaySetting('p_meter','meter','check');
+
+$('#p_mute').onclick=()=>{
+muted=!muted;$('#p_mute').textContent=muted?'🔇':'🔊';
+$('#p_mute').classList.toggle('muted',muted);
+H=[];EH=[];meter(0);
+if(muted)pauseClock();
+else{
+for(const id in profileStates){profileStates[id].armed=true;profileStates[id].last=performance.now()}
+resumeClock();
+}
+};
+
+function bind(id,key,type){
+const e=$('#s_'+id);
+if(type==='c')e.checked=!!S[key];else e.value=S[key];
+e.oninput=e.onchange=()=>{
+S[key]=type==='c'?(e.checked?1:0):type==='n'?Number(e.value):e.value;
+sv('sc_set',S);
+if(key==='lang')tr();
+if(key==='accent')applyAccent();
+};
+}
+[['sens','sens','n'],['cool','cool','n'],['size','size','n'],
+['meter','meter','c'],['ding','ding','c'],['neg','neg','c'],
+['rem','rem','c'],['lang','lang','s'],['color','accent','s']].forEach(a=>bind(...a));
+$('#s_color').value=S.accent||DEFAULTS.accent;applyAccent();
+
+function bindCheck(id,key,changed){
+const e=$('#'+id);e.checked=!!S[key];
+e.onchange=()=>{S[key]=e.checked?1:0;if(changed)changed();sv('sc_set',S)};
+}
+function bindNumber(id,key,min){
+const e=$('#'+id);e.value=S[key];
+e.onchange=()=>{
+let v=Math.floor(Number(e.value));if(!Number.isFinite(v)||v<min)v=min;
+S[key]=v;e.value=v;sv('sc_set',S);
+};
+}
+bindCheck('s_goal_on','goalOn');
+bindNumber('s_goal','goal',1);
+bindNumber('s_timer_seconds','timerSeconds',1);
+bindCheck('s_timer_on','timerOn',()=>{
+if(S.timerOn){S.timerUp=0;$('#s_timer_up').checked=false}
+});
+bindCheck('s_timer_up','timerUp',()=>{
+if(S.timerUp){S.timerOn=0;$('#s_timer_on').checked=false}
+});
+$('#s_timer_mode').value=S.timerMode||'fixed';
+$('#s_timer_mode').onchange=()=>{S.timerMode=$('#s_timer_mode').value;sv('sc_set',S)};
+
+document.querySelectorAll('[data-theme-choice]').forEach(b=>{
+b.onclick=()=>{S.theme=b.dataset.themeChoice;sv('sc_set',S);applyTheme()};
+});
+
+function twice(id,fn){
+const b=$(id);let waiting=false,timer;
+b.onclick=()=>{
+if(!waiting){waiting=true;b.textContent=t('again');timer=setTimeout(()=>{waiting=false;tr()},2500)}
+else{clearTimeout(timer);waiting=false;fn();tr()}
+};
+}
+twice('#b_reset',()=>{
+count=0;sv('sc_cnt',0);$('#num').textContent='0';
+});
+twice('#b_defaults',()=>{
+S={...DEFAULTS};sv('sc_set',S);
+$('#s_sens').value=S.sens;$('#s_cool').value=S.cool;$('#s_size').value=S.size;
+$('#s_meter').checked=!!S.meter;$('#s_ding').checked=!!S.ding;
+$('#s_neg').checked=!!S.neg;$('#s_rem').checked=!!S.rem;
+$('#s_lang').value=S.lang;$('#s_color').value=S.accent;
+$('#s_goal_on').checked=!!S.goalOn;$('#s_goal').value=S.goal;
+$('#s_timer_on').checked=!!S.timerOn;$('#s_timer_up').checked=!!S.timerUp;
+$('#s_timer_mode').value=S.timerMode;$('#s_timer_seconds').value=S.timerSeconds;
+applyAccent();applyTheme();syncPlaySettings();tr();
+if($('#play').classList.contains('on')){
+document.documentElement.style.setProperty('--ns',S.size);
+$('#mt').style.display=S.meter?'':'none';
+$('#mt u').style.left=thr(S.sens)*100+'%';
+}
+});
+twice('#b_del',()=>{
+sounds=[];profileStates={};persistSounds();renderSounds();
+});
+
+applyTheme();tr();ui('idle');
 </script>
 </body>
 </html>
