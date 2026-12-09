@@ -1,1856 +1,296 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#101522">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sound Counter</title>
 <style>
-:root{
-  --bg:#101522;--panel:#1b2435;--panel2:#222e43;
-  --text:#f4f7ff;--muted:#9eabc2;--accent:#39e6c1;
-  --danger:#ff5577;--border:#344158;--shadow:0 12px 35px #0005;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
-  min-height:100vh;transition:.25s;
-}
-button,input,select{font:inherit}
-button{
-  border:0;border-radius:14px;padding:13px 16px;
-  color:var(--text);background:var(--panel2);
-  cursor:pointer;transition:.15s;
-}
-button:active{transform:scale(.97)}
-button:disabled{opacity:.45;cursor:not-allowed}
-input,select{
-  width:100%;padding:12px;border-radius:12px;
-  border:1px solid var(--border);background:var(--bg);
-  color:var(--text);outline:none;
-}
-input:focus,select:focus{border-color:var(--accent)}
-.screen{display:none;min-height:100vh;padding:20px;max-width:720px;margin:auto}
-.screen.active{display:block}
-.top{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:12px;margin-bottom:22px;
-}
-h1{font-size:25px;margin:0}
-h2{font-size:19px;margin:0 0 14px}
-p{color:var(--muted);line-height:1.6}
-.card{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:20px;padding:18px;margin-bottom:14px;
-  box-shadow:var(--shadow);
-}
-.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.menu-btn{
-  min-height:110px;display:flex;flex-direction:column;
-  justify-content:center;align-items:center;gap:8px;
-  font-weight:700;font-size:16px;
-}
-.menu-btn .ico{font-size:27px}
-.primary{background:var(--accent);color:#071b1a;font-weight:800}
-.danger{background:#61283a;color:#fff}
-.secondary{background:var(--panel2)}
-.muted{color:var(--muted)}
-.row{display:flex;align-items:center;gap:10px}
-.row>*{flex:1}
-.stack{display:flex;flex-direction:column;gap:12px}
-.center{text-align:center}
-.big-number{
-  font-size:76px;font-weight:900;line-height:1.2;
-  color:var(--accent);font-variant-numeric:tabular-nums;
-}
-.counter-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.counter-actions button{font-size:25px;font-weight:800;padding:18px}
-.meter{
-  height:10px;background:var(--panel2);border-radius:20px;
-  overflow:hidden;margin:14px 0;
-}
-.meter>div{height:100%;width:0;background:var(--accent);transition:width .08s}
-.field{margin:14px 0}
-.field label{display:block;margin-bottom:7px;color:var(--muted);font-size:14px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.actions button{flex:1;min-width:100px}
-.sound-card{position:relative;transition:.2s}
-.sound-card.off{background:#11151e;border-color:#292d38;opacity:.62}
-.sound-card h3{margin:0 0 6px;font-size:18px}
-.sound-meta{font-size:12px;color:var(--muted)}
-.sound-count{font-size:32px;font-weight:900;color:var(--accent);margin:8px 0}
-.sound-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.sound-tools button{padding:9px 12px;font-size:13px}
-.toggle{
-  display:flex;align-items:center;gap:9px;
-  cursor:pointer;user-select:none;
-}
-.toggle input{width:20px;height:20px;accent-color:var(--accent)}
-.status{
-  display:inline-block;padding:6px 10px;border-radius:20px;
-  background:var(--panel2);font-size:12px;color:var(--muted);
-}
-.status.on{color:var(--accent)}
-.hidden{display:none!important}
-hr{border:0;border-top:1px solid var(--border);margin:18px 0}
-.modal-backdrop{
-  display:none;position:fixed;inset:0;background:#000b;
-  z-index:20;align-items:center;justify-content:center;padding:18px;
-}
-.modal-backdrop.show{display:flex}
-.modal{
-  width:100%;max-width:460px;max-height:90vh;overflow:auto;
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:22px;padding:20px;box-shadow:var(--shadow);
-}
-.modal h2{margin-bottom:16px}
-#toast{
-  position:fixed;bottom:22px;left:50%;transform:translateX(-50%);
-  background:#26354b;color:white;padding:12px 18px;
-  border-radius:30px;z-index:50;display:none;
-  box-shadow:var(--shadow);max-width:90%;text-align:center;
-}
-#toast.show{display:block}
-.small{font-size:12px;color:var(--muted)}
-.timer-display{font-size:34px;font-weight:800;text-align:center;margin:10px}
-.theme-neon{--bg:#080d18;--panel:#111b2d;--panel2:#1a2b43;--accent:#00f5c8;--border:#263d59}
-.theme-pastel{--bg:#f5eff8;--panel:#fff;--panel2:#e9dff0;--text:#34283e;--muted:#766b80;--accent:#b57bd5;--border:#e2d5e9}
-.theme-luxury{--bg:#171513;--panel:#25211c;--panel2:#393127;--text:#f6e9c9;--muted:#b9a987;--accent:#d6ad58;--border:#51452f}
-.theme-retro{--bg:#211b16;--panel:#33291f;--panel2:#493a2a;--text:#f8e6c8;--muted:#c6ad8c;--accent:#e6a34a;--border:#5a4630}
-.theme-clean{--bg:#f2f4f7;--panel:#fff;--panel2:#e8edf3;--text:#202a38;--muted:#697789;--accent:#247de0;--border:#d8e0e9}
-@media(max-width:420px){
-  .screen{padding:15px}
-  .big-number{font-size:64px}
-  .menu-btn{min-height:96px}
-}
+:root{--bg:#f5f8fc;--sur:#e5edf5;--tx:#24364b;--acc:#2477c9;--red:#d94b60;--grn:#269b70;--muted:#dce7f2;--radius:14px;box-sizing:border-box}
+:root[data-theme=neon]{--bg:#090b1b;--sur:#191c38;--tx:#f2f2ff;--acc:#b44cff;--red:#ff477e;--grn:#00dba5;--muted:#25294d;--radius:24px}
+:root[data-theme=pastel]{--bg:#fff0f6;--sur:#f8dce9;--tx:#633d59;--acc:#c06baf;--red:#e77b99;--grn:#69b99a;--muted:#f3d1e2;--radius:28px}
+:root[data-theme=luxury]{--bg:#11100e;--sur:#29251e;--tx:#f5e8c9;--acc:#c9a44c;--red:#c45c54;--grn:#80a878;--muted:#383125;--radius:8px}
+:root[data-theme=retro]{--bg:#17102b;--sur:#30204b;--tx:#fff1a8;--acc:#ffb000;--red:#ff5577;--grn:#65e572;--muted:#49315f;--radius:4px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font:500 18px system-ui;transition:.2s}
+body{overflow:hidden;user-select:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+.scr{display:none;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:16px;position:relative;overflow:auto}
+.scr.on{display:flex}
+.top{position:absolute;top:12px;inset-inline:12px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.sm{background:var(--sur);padding:10px 18px;border-radius:var(--radius);font-size:17px}
+.big{width:min(82vw,440px);height:min(24vh,170px);border-radius:var(--radius);font-size:32px;font-weight:700;background:var(--sur);display:flex;align-items:center;justify-content:center;gap:16px}
+.big i{width:32px;height:32px;border-radius:50%;background:var(--red)}
+.big b{color:var(--acc);font-size:38px}
+.b{padding:14px 24px;border-radius:var(--radius);font-size:19px;font-weight:700;background:var(--sur)}
+.g{background:var(--grn);color:white}.d{background:var(--red);color:white}
+#ring{--p:0;width:min(62vmin,300px);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--red) calc(var(--p)*1%),var(--sur) 0);display:grid;place-items:center}
+#rb{width:86%;height:86%;border-radius:50%;background:var(--red);color:white;font-size:30px;font-weight:700}
+.rv{display:none;gap:10px;flex-wrap:wrap;justify-content:center}
+#rec[data-st=review] .rv{display:flex}
+#rec[data-st=review] #ring{display:none}
+#num{font-size:55vmin;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.cen{flex:1;display:grid;place-items:center;width:100%;min-height:90px}
+.pb{display:flex;gap:12px;padding-bottom:6px}
+.pb button{width:min(38vw,210px);height:60px;border-radius:var(--radius);font-size:26px;font-weight:700;background:var(--sur)}
+#mt{width:min(70vw,360px);height:10px;border-radius:5px;background:var(--muted);position:relative;overflow:hidden}
+#mt i{position:absolute;inset:0 auto 0 0;width:0;background:var(--grn)}
+#mt u{position:absolute;top:0;bottom:0;width:3px;background:var(--tx)}
+.rows{width:min(94vw,600px);display:flex;flex-direction:column;gap:12px;padding:65px 0 30px}
+.group,.sound-card{background:var(--sur);border-radius:var(--radius);padding:15px;width:100%}
+.group label,.modal label{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px}
+input[type=range]{width:48%;accent-color:var(--acc)}
+input[type=checkbox]{width:23px;height:23px;accent-color:var(--acc)}
+input[type=text],input[type=number]{font:inherit;width:48%;padding:8px;border:0;border-radius:9px;background:var(--bg);color:var(--tx)}
+select{font:inherit;padding:7px;border-radius:8px;background:var(--bg);color:var(--tx)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#000b;color:white;padding:10px 16px;border-radius:12px;opacity:0;transition:.25s;pointer-events:none;z-index:20}
+#toast.on{opacity:1}
+.sound-card{display:flex;flex-direction:column;gap:10px;transition:.2s;border:2px solid transparent}
+.sound-card.disabled{filter:brightness(.48);opacity:.65}
+.sound-head,.sound-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sound-name{font-size:21px;font-weight:800}
+.sound-count{font-size:32px;font-weight:800;color:var(--acc)}
+.sound-date{font-size:13px;opacity:.7}
+.sound-actions button{padding:8px 12px;border-radius:10px;background:var(--bg);font-size:15px}
+.sound-actions .danger{background:var(--red);color:white}
+#modal-bg{display:none;position:fixed;inset:0;background:#0009;z-index:10;align-items:center;justify-content:center;padding:15px}
+#modal-bg.open{display:flex}
+.modal{background:var(--sur);border-radius:var(--radius);padding:20px;width:min(94vw,430px);display:flex;flex-direction:column;gap:12px;max-height:90vh;overflow:auto}
+.modal h2{margin:0;text-align:center}
+.modal input[type=text]{width:58%}
+#all-toggle{display:flex;align-items:center;justify-content:space-between;background:var(--sur);padding:14px;border-radius:var(--radius);width:100%}
+.theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.theme-grid button{padding:12px;border-radius:10px;background:var(--bg)}
+#game_timer{font-size:20px;font-weight:700;min-height:1.4em}
+@keyframes pop{50%{transform:scale(1.18)}}
+#num.pop{animation:pop .25s}
 </style>
 </head>
 <body>
 
-<!-- القائمة الرئيسية -->
-<section id="menu" class="screen active">
-  <div class="top">
-    <div>
-      <h1>Sound Counter</h1>
-      <p id="menu_sub">عداد الأصوات الذكي</p>
-    </div>
-    <button id="m_settings" aria-label="الإعدادات">⚙️</button>
-  </div>
-
-  <div class="card center">
-    <div class="muted" id="total_label">العدد الإجمالي</div>
-    <div class="big-number" id="main_count">0</div>
-    <div class="small" id="main_hint">ابدأ بتسجيل صوتك أو تشغيل الاستماع</div>
-  </div>
-
-  <div class="menu-grid">
-    <button class="menu-btn primary" id="m_rec">
-      <span class="ico">🎙️</span><span id="txt_record">تسجيل صوت</span>
-    </button>
-    <button class="menu-btn" id="m_play">
-      <span class="ico">▶️</span><span id="txt_listen">بدء الاستماع</span>
-    </button>
-    <button class="menu-btn" id="m_sounds">
-      <span class="ico">🎵</span><span id="txt_sounds">الأصوات المحفوظة</span>
-    </button>
-    <button class="menu-btn" id="m_mic">
-      <span class="ico">🎚️</span><span id="txt_mic">اختبار الميكروفون</span>
-    </button>
-  </div>
-
-  <div class="card" style="margin-top:14px">
-    <div class="row">
-      <div>
-        <strong id="global_label">التعرّف على جميع الأصوات</strong>
-        <div class="small" id="global_desc">تشغيل أو إيقاف كل الأصوات مؤقتًا</div>
-      </div>
-      <label class="toggle">
-        <input type="checkbox" id="global_toggle" checked>
-        <span id="global_state">مفعّل</span>
-      </label>
-    </div>
-  </div>
+<section id="menu" class="scr on">
+ <div class="top"><span></span><button class="sm" data-go="set">⚙️ الإعدادات</button></div>
+ <button class="big" id="m_rec"><i></i>تسجيل صوت</button>
+ <button class="big" id="m_sounds">🔊 الأصوات المحفوظة</button>
+ <button class="big" id="m_play"><b>▶</b>تشغيل العدّاد</button>
+ <button class="sm" id="m_mic">السماح بالميكروفون</button>
+ <p id="mst"></p>
 </section>
 
-<!-- شاشة التسجيل -->
-<section id="rec" class="screen">
-  <div class="top">
-    <button id="rb">← رجوع</button>
-    <h1 id="rec_title">تسجيل صوت جديد</h1>
-    <span></span>
-  </div>
-  <div class="card center">
-    <div class="muted" id="rec_instruction">اضغط تسجيل ثم أصدر الصوت</div>
-    <div class="timer-display" id="rec_time">0.0 / 5.0</div>
-    <div class="meter"><div id="rec_meter"></div></div>
-    <div class="actions">
-      <button class="primary" id="rec_start">● تسجيل</button>
-      <button class="danger" id="rec_stop" disabled>إيقاف</button>
-    </div>
-    <p class="small" id="rec_note">مدة التسجيل القصوى 5 ثوانٍ.</p>
-  </div>
-  <div class="card">
-    <h2 id="preview_title">معاينة التسجيل</h2>
-    <audio id="preview_audio" controls class="hidden" style="width:100%"></audio>
-    <div class="actions">
-      <button id="rec_save" class="primary" disabled>حفظ الصوت</button>
-      <button id="rec_again" disabled>إعادة التسجيل</button>
-    </div>
-  </div>
+<section id="rec" class="scr" data-st="idle">
+ <div class="top"><button class="sm" data-go="menu">رجوع</button></div>
+ <div id="ring"><button id="rb">تسجيل</button></div>
+ <p id="rst">اضغط للتسجيل (حتى 5 ثوانٍ)</p>
+ <div class="rv">
+  <button class="b" id="bl">استماع</button>
+  <button class="b g" id="bs">حفظ</button>
+  <button class="b d" id="bd">حذف</button>
+ </div>
 </section>
 
-<!-- شاشة الاستماع والتعرّف -->
-<section id="play" class="screen">
-  <div class="top">
-    <button id="bl">← رجوع</button>
-    <h1 id="play_title">الاستماع</h1>
-    <span></span>
-  </div>
-  <div class="card center">
-    <div class="status" id="listen_status">متوقف</div>
-    <div class="big-number" id="play_count">0</div>
-    <div class="muted" id="play_caption">إجمالي مرات التعرّف</div>
-    <div class="meter"><div id="play_meter"></div></div>
-    <div class="actions">
-      <button class="primary" id="play_start">▶ بدء</button>
-      <button class="danger" id="play_stop" disabled>■ إيقاف</button>
-    </div>
-  </div>
-  <div class="card">
-    <h2 id="active_sounds_title">الأصوات النشطة</h2>
-    <div id="active_sounds_list" class="stack">
-      <p class="muted">لا توجد أصوات محفوظة بعد.</p>
-    </div>
-  </div>
+<section id="sounds" class="scr">
+ <div class="top"><button class="sm" data-go="menu">رجوع</button><b>الأصوات</b></div>
+ <div class="rows">
+  <label id="all-toggle"><b>تشغيل / إيقاف جميع الأصوات</b><input id="all-enabled" type="checkbox" checked></label>
+  <div id="sound-list"></div>
+  <button class="b" id="new-sound">＋ تسجيل صوت جديد</button>
+ </div>
 </section>
 
-<!-- شاشة الأصوات المحفوظة -->
-<section id="sounds" class="screen">
-  <div class="top">
-    <button id="bs">← رجوع</button>
-    <h1 id="sounds_title">الأصوات المحفوظة</h1>
-    <span></span>
-  </div>
-  <div class="card">
-    <div class="row">
-      <div>
-        <strong id="sounds_global_title">التعرّف على الأصوات</strong>
-        <div class="small" id="sounds_global_hint">يمكنك إيقاف الكل دون حذف إعداداتها</div>
-      </div>
-      <label class="toggle">
-        <input type="checkbox" id="sounds_global_toggle" checked>
-        <span id="sounds_global_state">مفعّل</span>
-      </label>
-    </div>
-  </div>
-  <div id="sounds_list"></div>
-  <div id="sounds_empty" class="card center">
-    <div style="font-size:38px">🎧</div>
-    <h2 id="empty_title">لا توجد أصوات محفوظة</h2>
-    <p id="empty_desc">سجّل صوتًا جديدًا ثم احفظه ليظهر هنا.</p>
-    <button class="primary" id="empty_record">تسجيل صوت</button>
-  </div>
+<section id="play" class="scr">
+ <div class="top"><button class="sm" data-go="menu">رجوع</button></div>
+ <p id="pst">استمع للأصوات</p>
+ <p id="game_timer"></p>
+ <div class="cen"><div id="num">0</div></div>
+ <div id="mt"><i></i><u></u></div>
+ <div class="pb"><button id="mn">−1</button><button id="pl">+1</button></div>
+ <div class="pb"><button id="p_mute">🔊</button><button id="p_settings">⚙️</button></div>
+ <div id="play_settings" class="group" style="display:none">
+  <label>الحساسية <input id="p_sens" type="range" min="0" max="100"></label>
+  <label>الانتظار بين العدّات <input id="p_cool" type="range" min=".3" max="3" step=".1"></label>
+ </div>
 </section>
 
-<!-- شاشة النتائج -->
-<section id="result" class="screen">
-  <div class="top">
-    <button id="bd">← رجوع</button>
-    <h1 id="result_title">النتيجة</h1>
-    <span></span>
-  </div>
-  <div class="card center">
-    <div class="muted" id="result_label">العدد الحالي</div>
-    <div class="big-number" id="result_count">0</div>
-    <div class="counter-actions">
-      <button id="minus">−</button>
-      <button id="plus" class="primary">+</button>
-    </div>
-    <div class="actions">
-      <button id="reset_count" class="danger">تصفير العداد</button>
-      <button id="result_home">الرئيسية</button>
-    </div>
-  </div>
+<section id="result" class="scr">
+ <h1 id="result_title">انتهى</h1><p id="result_text"></p>
+ <button class="b g" id="result_home">القائمة الرئيسية</button>
 </section>
 
-<!-- الإعدادات -->
-<section id="set" class="screen">
-  <div class="top">
-    <button id="set_back">← رجوع</button>
-    <h1 id="settings_title">الإعدادات</h1>
-    <span></span>
+<section id="set" class="scr">
+ <div class="top"><button class="sm" data-go="menu">رجوع</button></div>
+ <div class="rows">
+  <div class="group"><h3>🎨 الثيمات</h3><div class="theme-grid">
+   <button data-theme="clean">بسيط</button><button data-theme="neon">نيون</button>
+   <button data-theme="pastel">باستيل</button><button data-theme="luxury">فاخر</button>
+   <button data-theme="retro">ريترو</button>
+  </div></div>
+  <div class="group">
+   <h3>🔊 إعدادات الصوت الافتراضية</h3>
+   <label>الحساسية <input id="s_sens" type="range" min="0" max="100" value="50"></label>
+   <label>الانتظار بين العدّات <input id="s_cool" type="range" min=".3" max="3" step=".1" value="1"></label>
+   <label>صوت عند كل عدّة <input id="s_ding" type="checkbox" checked></label>
+   <label>مؤشر التشابه <input id="s_meter" type="checkbox" checked></label>
   </div>
-  <div class="card">
-    <h2 id="general_title">الإعدادات العامة</h2>
-    <div class="field">
-      <label id="lang_label" for="lang">اللغة</label>
-      <select id="lang">
-        <option value="ar">العربية</option>
-        <option value="en">English</option>
-      </select>
-    </div>
-    <div class="field">
-      <label id="theme_label" for="theme">المظهر</label>
-      <select id="theme">
-        <option value="neon">Neon</option>
-        <option value="pastel">Pastel</option>
-        <option value="luxury">Luxury</option>
-        <option value="retro">Retro</option>
-        <option value="clean">Clean</option>
-      </select>
-    </div>
-    <div class="field">
-      <label id="accent_label" for="accent">لون التمييز</label>
-      <input type="color" id="accent" value="#39e6c1">
-    </div>
-    <div class="field">
-      <label id="size_label" for="size">حجم العداد</label>
-      <input type="range" id="size" min="48" max="100" value="76">
-    </div>
-    <label class="toggle"><input type="checkbox" id="ding"> <span id="ding_label">صوت عند العد</span></label>
-    <label class="toggle" style="margin-top:12px"><input type="checkbox" id="neg"> <span id="neg_label">السماح بالأرقام السالبة</span></label>
+  <div class="group">
+   <h3>🎮 إعدادات العدّاد</h3>
+   <label>السماح بالأرقام السالبة <input id="s_neg" type="checkbox"></label>
+   <label>تذكّر الرقم <input id="s_rem" type="checkbox"></label>
+   <label>حجم الرقم <input id="s_size" type="range" min="30" max="90" value="55"></label>
+   <label>تفعيل الهدف <input id="s_goal_on" type="checkbox"></label>
+   <label>عدد الهدف <input id="s_goal" type="number" min="1" value="5"></label>
   </div>
-
-  <div class="card">
-    <h2 id="recognition_title">إعدادات التعرّف الافتراضية</h2>
-    <div class="field">
-      <label id="sens_label" for="sens">الحساسية</label>
-      <input type="range" id="sens" min="1" max="100" value="55">
-      <div class="small" id="sens_value">55</div>
-    </div>
-    <div class="field">
-      <label id="cool_label" for="cool">فترة الانتظار بين العدّات (مللي ثانية)</label>
-      <input type="number" id="cool" min="100" max="10000" step="100" value="900">
-    </div>
-    <div class="field">
-      <label id="meter_label" for="meter">حساسية مؤشر الصوت</label>
-      <input type="range" id="meter" min="1" max="100" value="50">
-    </div>
+  <div class="group">
+   <h3>⏱️ المؤقت</h3>
+   <label>تفعيل العد التنازلي <input id="s_timer_on" type="checkbox"></label>
+   <label>الوقت بالثواني <input id="s_timer_seconds" type="number" min="1" value="60"></label>
+   <label>المؤقت التصاعدي <input id="s_timer_up" type="checkbox"></label>
   </div>
-
-  <div class="card">
-    <h2 id="goal_title">الهدف</h2>
-    <label class="toggle"><input type="checkbox" id="goalOn"> <span id="goal_enable">تفعيل الهدف</span></label>
-    <div class="field">
-      <label id="goal_num_label" for="goal">عدد الهدف</label>
-      <input type="number" id="goal" min="1" value="100">
-    </div>
+  <div class="group">
+   <button class="b" id="b_reset">تصفير العدّاد</button>
+   <button class="b" id="b_defaults">استعادة الإعدادات</button>
+   <button class="b d" id="b_del">حذف جميع الأصوات المحفوظة</button>
   </div>
-
-  <div class="card">
-    <h2 id="timer_title">المؤقت</h2>
-    <label class="toggle"><input type="checkbox" id="timerOn"> <span id="timer_enable">تفعيل المؤقت</span></label>
-    <div class="field">
-      <label id="timer_mode_label" for="timerMode">نوع المؤقت</label>
-      <select id="timerMode">
-        <option value="down">عد تنازلي</option>
-        <option value="up">عد تصاعدي</option>
-      </select>
-    </div>
-    <div class="field">
-      <label id="timer_seconds_label" for="timerSeconds">المدة بالثواني</label>
-      <input type="number" id="timerSeconds" min="1" value="60">
-    </div>
-  </div>
-
-  <div class="card">
-    <h2 id="data_title">البيانات</h2>
-    <p id="data_desc">حذف البيانات يمسح الأصوات المحفوظة والعداد والإعدادات المخزنة.</p>
-    <button id="delete_data" class="danger" style="width:100%">حذف جميع البيانات</button>
-  </div>
-  <div class="actions">
-    <button id="save_settings" class="primary">حفظ الإعدادات</button>
-    <button id="cancel_settings">إلغاء</button>
-  </div>
+ </div>
 </section>
 
-<!-- نافذة حفظ الصوت وإعداداته -->
-<div class="modal-backdrop" id="save_modal">
-  <div class="modal">
-    <h2 id="save_modal_title">حفظ صوت جديد</h2>
-    <div class="field">
-      <label id="sound_name_label" for="sound_name">اسم الصوت</label>
-      <input id="sound_name" maxlength="40" placeholder="مثال: صوت التصفيق">
-    </div>
-    <div class="field">
-      <label id="sound_sens_label" for="sound_sens">حساسية هذا الصوت</label>
-      <input type="range" id="sound_sens" min="1" max="100" value="55">
-      <div class="small" id="sound_sens_value">55</div>
-    </div>
-    <div class="field">
-      <label id="sound_cool_label" for="sound_cool">فترة الانتظار لهذا الصوت (مللي ثانية)</label>
-      <input type="number" id="sound_cool" min="100" max="10000" step="100" value="900">
-    </div>
-    <div class="actions">
-      <button id="confirm_save_sound" class="primary">حفظ</button>
-      <button id="cancel_save_sound">إلغاء</button>
-    </div>
+<div id="modal-bg">
+ <div class="modal">
+  <h2 id="modal-title">حفظ الصوت</h2>
+  <label>اسم الصوت <input id="sound-name" type="text" maxlength="40" placeholder="اسم الصوت"></label>
+  <label>الحساسية <input id="sound-sens" type="range" min="0" max="100" value="50"></label>
+  <label>الانتظار بين العدّات <input id="sound-cool" type="range" min=".3" max="5" step=".1" value="1"></label>
+  <div class="sound-actions">
+   <button class="g" id="modal-save">حفظ</button>
+   <button id="modal-cancel">إلغاء</button>
   </div>
+ </div>
 </div>
-
-<!-- نافذة تعديل صوت -->
-<div class="modal-backdrop" id="edit_modal">
-  <div class="modal">
-    <h2 id="edit_modal_title">إعدادات الصوت</h2>
-    <input type="hidden" id="edit_sound_id">
-    <div class="field">
-      <label id="edit_name_label" for="edit_sound_name">اسم الصوت</label>
-      <input id="edit_sound_name" maxlength="40">
-    </div>
-    <div class="field">
-      <label id="edit_sens_label" for="edit_sound_sens">الحساسية</label>
-      <input type="range" id="edit_sound_sens" min="1" max="100" value="55">
-      <div class="small" id="edit_sound_sens_value">55</div>
-    </div>
-    <div class="field">
-      <label id="edit_cool_label" for="edit_sound_cool">فترة الانتظار (مللي ثانية)</label>
-      <input type="number" id="edit_sound_cool" min="100" max="10000" step="100">
-    </div>
-    <div class="actions">
-      <button id="confirm_edit_sound" class="primary">حفظ التعديلات</button>
-      <button id="cancel_edit_sound">إلغاء</button>
-    </div>
-  </div>
-</div>
-
 <div id="toast"></div>
 
 <script>
- "use strict";
-
-/* =========================
-   التخزين والحالة الأساسية
-========================= */
-const $ = id => document.getElementById(id);
-const STORE = {
-  settings: "sc_set",
-  count: "sc_cnt",
-  sounds: "sc_sounds",
-  legacy: "sc_tpl",
-  global: "sc_all_sounds"
+const $=s=>document.querySelector(s),N=1024,NB=24;
+const DEFAULTS={sens:50,cool:1,meter:1,ding:1,size:55,neg:0,rem:0,goalOn:0,goal:5,timerOn:0,timerSeconds:60,timerUp:0,theme:'clean'};
+let S={...DEFAULTS,...(load('sc_set')||{})};
+function load(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast('تعذر الحفظ في مساحة التخزين')}}
+let TPL=load('sc_tpl');
+if(!(TPL&&TPL.T&&TPL.T.length))TPL=null;
+let sounds=load('sc_sounds');
+if(!Array.isArray(sounds))sounds=[];
+if(TPL&&sounds.length===0){
+ sounds.push({id:'legacy',name:'الصوت الأول',date:new Date().toLocaleString('ar'),tpl:TPL,count:0,sens:S.sens,cool:S.cool,enabled:true});
+ save('sc_sounds',sounds);
+}
+let allEnabled=load('sc_all_enabled')!==false;
+let editingId=null,recordingSample=null;
+let ctx=null,mic=null,tok=0,st='idle',rc=[],rn=0,rs=null;
+let count=0,gameActive=false,muted=false,gameTimerInterval=null;
+let goalProgress=0,clockStart=0,elapsedBefore=0;
+let histories=[],noise=[],profilesState=[];
+const win=Float32Array.from({length:N},(_,i)=>.5-.5*Math.cos(2*Math.PI*i/(N-1)));
+const re=new Float32Array(N),im=new Float32Array(N);
+let edges=[];
+function toast(s){let e=$('#toast');e.textContent=s;e.classList.add('on');clearTimeout(toast.timer);toast.timer=setTimeout(()=>e.classList.remove('on'),2300)}
+function show(id){document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id===id));if(id==='play')document.documentElement.style.setProperty('--ns',S.size)}
+function go(id){gameActive=false;stopClock();closeMic();show(id);if(id==='rec')ui('idle')}
+function applyTheme(){document.documentElement.dataset.theme=S.theme||'clean'}
+document.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>{S.theme=b.dataset.theme;save('sc_set',S);applyTheme()});
+function ui(s){st=s;$('#rec').dataset.st=s;$('#ring').style.setProperty('--p',0);$('#rb').textContent=s==='rec'?'5.0':'تسجيل';if(s==='idle')$('#rst').textContent='اضغط للتسجيل (حتى 5 ثوانٍ)';else if(s==='review')$('#rst').textContent='استمع للصوت أو احفظه'}
+function bands(sr){let bh=sr/N,lo=Math.max(2,Math.ceil(100/bh)),hi=Math.min(N/2-1,Math.floor(8000/bh));edges=[lo];for(let i=1;i<=NB;i++)edges.push(Math.max(edges[i-1]+1,Math.round(lo*Math.pow(hi/lo,i/NB))))}
+function ac(){if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();bands(ctx.sampleRate)}return ctx}
+function fft(r,m){let n=r.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){let x=r[i];r[i]=r[j];r[j]=x;x=m[i];m[i]=m[j];m[j]=x}}for(let l=2;l<=n;l<<=1){let a=-2*Math.PI/l,wr=Math.cos(a),wi=Math.sin(a),h=l>>1;for(let i=0;i<n;i+=l){let cr=1,ci=0;for(let k=0;k<h;k++){let u=i+k,v=u+h,tr=r[v]*cr-m[v]*ci,ti=r[v]*ci+m[v]*cr;r[v]=r[u]-tr;m[v]=m[u]-ti;r[u]+=tr;m[u]+=ti;let q=cr*wr-ci*wi;ci=cr*wi+ci*wr;cr=q}}}}
+function fr(x,o){for(let i=0;i<N;i++){re[i]=x[o+i]*win[i];im[i]=0}fft(re,im);let b=new Float32Array(NB),tot=0;for(let k=0;k<NB;k++){let s=0;for(let j=edges[k];j<edges[k+1];j++)s+=re[j]*re[j]+im[j]*im[j];s/=(edges[k+1]-edges[k])*N*N;tot+=s;b[k]=10*Math.log10(s+1e-9)}return[b,10*Math.log10(tot+1e-9)]}
+function nz(v){let m=-1e9;for(let x of v)if(x>m)m=x;let s=0;for(let i=0;i<v.length;i++){if(v[i]<m-45)v[i]=m-45;s+=v[i]}s/=v.length;let n=0;for(let i=0;i<v.length;i++){v[i]-=s;n+=v[i]*v[i]}n=Math.sqrt(n)||1;for(let i=0;i<v.length;i++)v[i]/=n;return v}
+function mk(x){let F=[],E=[];for(let o=0;o+N<=x.length;o+=N){let[b,e]=fr(x,o);F.push(Array.from(b));E.push(e)}if(!E.length)return null;let m=Math.max(...E),a=E.findIndex(e=>e>m-25),z=E.length-1;while(z>0&&E[z]<=m-25)z--;if(z-a<5){a=Math.max(0,a-3);z=Math.min(E.length-1,z+3)}return{L:z-a+1,T:F.slice(a,z+1)}}
+async function openMic(cb){let c=ac();await c.resume();let k=++tok;let stm=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});if(k!==tok){stm.getTracks().forEach(x=>x.stop());return}let s=c.createMediaStreamSource(stm),p=c.createScriptProcessor(2048,1,1);p.onaudioprocess=e=>cb(e.inputBuffer.getChannelData(0));s.connect(p);p.connect(c.destination);mic={stm,s,p}}
+function closeMic(){tok++;if(!mic)return;mic.p.onaudioprocess=null;try{mic.s.disconnect();mic.p.disconnect()}catch(e){}mic.stm.getTracks().forEach(x=>x.stop());mic=null}
+function micError(e){if(!window.isSecureContext)return'افتح الصفحة عبر HTTPS';if(e.name==='NotAllowedError')return'اسمح باستخدام الميكروفون من إعدادات المتصفح';return'تعذر تشغيل الميكروفون: '+(e.name||'خطأ')}
+async function startRec(){rc=[];rn=0;ui('rec');try{await openMic(x=>{if(st!=='rec')return;rc.push(new Float32Array(x));rn+=x.length;let p=Math.min(1,rn/(5*ctx.sampleRate));$('#ring').style.setProperty('--p',p*100);$('#rb').textContent=(5-5*p).toFixed(1);if(p>=1)stopRec()})}catch(e){ui('idle');$('#rst').textContent=micError(e)}}
+function stopRec(){if(st!=='rec')return;closeMic();let n=Math.min(rn,5*ctx.sampleRate)|0,x=new Float32Array(n),o=0;for(let c of rc){let k=Math.min(c.length,n-o);if(k<=0)break;x.set(c.subarray(0,k),o);o+=k}let pk=0;for(let v of x)pk=Math.max(pk,Math.abs(v));if(n<N*6||pk<.01){ui('idle');$('#rst').textContent='لم أسمع صوتًا واضحًا، حاول مرة أخرى';return}rs=x;ui('review')}
+$('#rb').onclick=()=>st==='idle'?startRec():st==='rec'?stopRec():null;
+$('#bl').onclick=()=>{if(!rs)return;let c=ac();c.resume();let b=c.createBuffer(1,rs.length,c.sampleRate);b.getChannelData(0).set(rs);let s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start()};
+$('#bd').onclick=()=>{rs=null;ui('idle')};
+function openModal(profile=null){editingId=profile?profile.id:null;$('#modal-title').textContent=profile?'إعدادات الصوت':'حفظ صوت جديد';$('#sound-name').value=profile?profile.name:'';$('#sound-sens').value=profile?profile.sens:S.sens;$('#sound-cool').value=profile?profile.cool:S.cool;$('#modal-bg').classList.add('open')}
+function closeModal(){$('#modal-bg').classList.remove('open');editingId=null}
+$('#modal-cancel').onclick=closeModal;
+$('#bs').onclick=()=>{if(!rs)return;openModal()};
+$('#new-sound').onclick=()=>{go('rec')};
+$('#modal-save').onclick=()=>{
+ let name=$('#sound-name').value.trim()||'صوت جديد',sens=Number($('#sound-sens').value),cool=Number($('#sound-cool').value);
+ if(editingId){let p=sounds.find(x=>x.id===editingId);if(p){p.name=name;p.sens=sens;p.cool=cool}}
+ else{if(!rs){toast('سجّل صوتًا أولًا');return}let tpl=mk(rs);if(!tpl){toast('تعذر حفظ التسجيل');return}sounds.push({id:'s'+Date.now()+Math.random().toString(16).slice(2),name,date:new Date().toLocaleString('ar'),tpl,count:0,sens,cool,enabled:true});rs=null;ui('idle')}
+ save('sc_sounds',sounds);renderSounds();closeModal();toast('تم حفظ الصوت');if($('#rec').classList.contains('on'))show('menu')
 };
-
-const defaults = {
-  sens:55, cool:900, meter:50, ding:false,
-  bg:"", accent:"#39e6c1", size:76, neg:false,
-  rem:true, lang:"ar", theme:"neon",
-  goalOn:false, goal:100,
-  timerOn:false, timerMode:"down",
-  timerSeconds:60, timerUp:0
-};
-
-let S = {...defaults};
-let count = 0;
-let sounds = [];
-let allSoundsEnabled = true;
-let currentRecording = null;
-let currentStream = null;
-let recorder = null;
-let recordedChunks = [];
-let recordingStarted = 0;
-let recordingTimer = null;
-let currentScreen = "menu";
-let editingSoundId = null;
-let gameActive = false;
-let micTestActive = false;
-let audioContext = null;
-let analyser = null;
-let sourceNode = null;
-let animationFrame = null;
-let timerInterval = null;
-let timerRemaining = 0;
-let timerStartedAt = 0;
-
-/* =========================
-   أدوات مساعدة
-========================= */
-function readJSON(key, fallback){
-  try{
-    const value = localStorage.getItem(key);
-    return value ? JSON.parse(value) : fallback;
-  }catch(e){
-    return fallback;
-  }
-}
-
-function saveJSON(key, value){
-  try{
-    localStorage.setItem(key, JSON.stringify(value));
-    return true;
-  }catch(e){
-    toast("تعذّر حفظ البيانات. قد تكون مساحة التخزين ممتلئة.");
-    return false;
-  }
-}
-
-function toast(message){
-  const el = $("toast");
-  el.textContent = message;
-  el.classList.add("show");
-  clearTimeout(toast._timer);
-  toast._timer = setTimeout(()=>el.classList.remove("show"),2600);
-}
-
-function makeId(){
-  return "s_" + Date.now().toString(36) +
-    Math.random().toString(36).slice(2,8);
-}
-
-function escapeText(value){
-  return String(value ?? "");
-}
-
-function formatDate(value){
-  try{
-    return new Date(value).toLocaleString(
-      S.lang === "ar" ? "ar-SA" : "en-US"
-    );
-  }catch(e){
-    return "";
-  }
-}
-
-function saveSounds(){
-  return saveJSON(STORE.sounds, sounds);
-}
-
-function saveCount(){
-  try{ localStorage.setItem(STORE.count, String(count)); }
-  catch(e){}
-  updateCountUI();
-}
-
-function saveGlobal(){
-  try{
-    localStorage.setItem(STORE.global, allSoundsEnabled ? "1" : "0");
-  }catch(e){}
-  updateGlobalUI();
-}
-
-function getEnabledSounds(){
-  return allSoundsEnabled ? sounds.filter(s=>s.enabled) : [];
-}
-
-/* =========================
-   تحميل البيانات القديمة
-========================= */
-function loadData(){
-  S = {...defaults, ...readJSON(STORE.settings,{})};
-
-  const savedCount = Number(localStorage.getItem(STORE.count));
-  count = Number.isFinite(savedCount) ? savedCount : 0;
-
-  const storedSounds = readJSON(STORE.sounds, null);
-
-  if(Array.isArray(storedSounds)){
-    sounds = storedSounds.filter(s=>s && s.template);
-  }else{
-    sounds = [];
-    const oldTemplate = readJSON(STORE.legacy, null);
-    if(oldTemplate && oldTemplate.T){
-      sounds.push({
-        id:makeId(),
-        name:"الصوت القديم",
-        date:Date.now(),
-        template:oldTemplate,
-        count:0,
-        sens:Number(S.sens)||55,
-        cool:Number(S.cool)||900,
-        enabled:true
-      });
-      saveSounds();
-    }
-  }
-
-  allSoundsEnabled = localStorage.getItem(STORE.global) !== "0";
-}
-
-/* =========================
-   اللغات
-========================= */
-const words = {
-  ar:{
-    menu_sub:"عداد الأصوات الذكي",
-    total_label:"العدد الإجمالي",
-    main_hint:"ابدأ بتسجيل صوتك أو تشغيل الاستماع",
-    record:"تسجيل صوت",listen:"بدء الاستماع",
-    sounds:"الأصوات المحفوظة",mic:"اختبار الميكروفون",
-    global:"التعرّف على جميع الأصوات",
-    globalDesc:"تشغيل أو إيقاف كل الأصوات مؤقتًا",
-    enabled:"مفعّل",disabled:"متوقف",
-    back:"← رجوع",recordTitle:"تسجيل صوت جديد",
-    recInstruction:"اضغط تسجيل ثم أصدر الصوت",
-    recNote:"مدة التسجيل القصوى 5 ثوانٍ.",
-    preview:"معاينة التسجيل",save:"حفظ الصوت",
-    again:"إعادة التسجيل",stop:"إيقاف",
-    playTitle:"الاستماع",stopped:"متوقف",
-    listening:"يستمع الآن",start:"▶ بدء",
-    stopPlay:"■ إيقاف",activeSounds:"الأصوات النشطة",
-    soundsTitle:"الأصوات المحفوظة",
-    globalHint:"يمكنك إيقاف الكل دون حذف إعداداتها",
-    emptyTitle:"لا توجد أصوات محفوظة",
-    emptyDesc:"سجّل صوتًا جديدًا ثم احفظه ليظهر هنا.",
-    result:"النتيجة",currentCount:"العدد الحالي",
-    reset:"تصفير العداد",home:"الرئيسية",
-    settings:"الإعدادات",general:"الإعدادات العامة",
-    language:"اللغة",theme:"المظهر",accent:"لون التمييز",
-    size:"حجم العداد",ding:"صوت عند العد",
-    negative:"السماح بالأرقام السالبة",
-    recognition:"إعدادات التعرّف الافتراضية",
-    sensitivity:"الحساسية",cooldown:"فترة الانتظار بين العدّات (مللي ثانية)",
-    meter:"حساسية مؤشر الصوت",goal:"الهدف",
-    goalEnable:"تفعيل الهدف",goalNumber:"عدد الهدف",
-    timer:"المؤقت",timerEnable:"تفعيل المؤقت",
-    timerMode:"نوع المؤقت",down:"عد تنازلي",up:"عد تصاعدي",
-    seconds:"المدة بالثواني",data:"البيانات",
-    dataDesc:"حذف البيانات يمسح الأصوات المحفوظة والعداد والإعدادات المخزنة.",
-    deleteData:"حذف جميع البيانات",saveSettings:"حفظ الإعدادات",
-    cancel:"إلغاء",saveNew:"حفظ صوت جديد",name:"اسم الصوت",
-    soundSens:"حساسية هذا الصوت",
-    soundCool:"فترة الانتظار لهذا الصوت (مللي ثانية)",
-    edit:"إعدادات الصوت",editSave:"حفظ التعديلات",
-    delete:"حذف",on:"مفعّل",off:"متوقف",
-    date:"تاريخ الحفظ",countLabel:"عدد مرات التعرّف",
-    confirmDelete:"هل تريد حذف هذا الصوت؟",
-    confirmAll:"هل تريد حذف جميع البيانات؟",
-    saved:"تم الحفظ",deleted:"تم الحذف",
-    noMic:"تعذّر الوصول إلى الميكروفون. تحقق من الإذن.",
-    noSounds:"لا توجد أصوات مفعّلة للتعرّف عليها.",
-    recordingError:"تعذّر بدء التسجيل على هذا الجهاز.",
-    recordFirst:"سجّل الصوت أولًا.",
-    nameRequired:"اكتب اسمًا للصوت.",
-    maxSounds:"وصلت إلى الحد الأقصى: 20 صوتًا.",
-    goalReached:"أحسنت! وصلت إلى هدفك.",
-    micTest:"اختبار الميكروفون"
-  },
-  en:{
-    menu_sub:"Smart Sound Counter",
-    total_label:"Total count",
-    main_hint:"Record a sound or start listening",
-    record:"Record sound",listen:"Start listening",
-    sounds:"Saved sounds",mic:"Test microphone",
-    global:"Recognition for all sounds",
-    globalDesc:"Temporarily enable or disable all sounds",
-    enabled:"Enabled",disabled:"Disabled",
-    back:"← Back",recordTitle:"Record a new sound",
-    recInstruction:"Press record, then make the sound",
-    recNote:"Maximum recording length: 5 seconds.",
-    preview:"Recording preview",save:"Save sound",
-    again:"Record again",stop:"Stop",
-    playTitle:"Listening",stopped:"Stopped",
-    listening:"Listening now",start:"▶ Start",
-    stopPlay:"■ Stop",activeSounds:"Active sounds",
-    soundsTitle:"Saved sounds",
-    globalHint:"Disable all without deleting their settings",
-    emptyTitle:"No saved sounds",
-    emptyDesc:"Record a sound and save it to see it here.",
-    result:"Result",currentCount:"Current count",
-    reset:"Reset counter",home:"Home",
-    settings:"Settings",general:"General settings",
-    language:"Language",theme:"Theme",accent:"Accent color",
-    size:"Counter size",ding:"Sound on count",
-    negative:"Allow negative numbers",
-    recognition:"Default recognition settings",
-    sensitivity:"Sensitivity",cooldown:"Cooldown between counts (ms)",
-    meter:"Audio meter sensitivity",goal:"Goal",
-    goalEnable:"Enable goal",goalNumber:"Goal count",
-    timer:"Timer",timerEnable:"Enable timer",
-    timerMode:"Timer mode",down:"Countdown",up:"Count up",
-    seconds:"Duration in seconds",data:"Data",
-    dataDesc:"Deleting data removes saved sounds, the counter and stored settings.",
-    deleteData:"Delete all data",saveSettings:"Save settings",
-    cancel:"Cancel",saveNew:"Save new sound",name:"Sound name",
-    soundSens:"Sound sensitivity",
-    soundCool:"Sound cooldown (ms)",
-    edit:"Sound settings",editSave:"Save changes",
-    delete:"Delete",on:"Enabled",off:"Disabled",
-    date:"Saved date",countLabel:"Recognition count",
-    confirmDelete:"Delete this sound?",
-    confirmAll:"Delete all data?",
-    saved:"Saved",deleted:"Deleted",
-    noMic:"Microphone unavailable. Check permission.",
-    noSounds:"No enabled sounds to recognize.",
-    recordingError:"Recording could not start on this device.",
-    recordFirst:"Record a sound first.",
-    nameRequired:"Enter a sound name.",
-    maxSounds:"Maximum limit reached: 20 sounds.",
-    goalReached:"Well done! You reached your goal.",
-    micTest:"Microphone test"
-  }
-};
-
-function tr(key){
-  return (words[S.lang] && words[S.lang][key]) || words.ar[key] || key;
-}
-
-function applyLanguage(){
-  const ar = S.lang === "ar";
-  document.documentElement.lang = ar ? "ar" : "en";
-  document.documentElement.dir = ar ? "rtl" : "ltr";
-
-  const map = {
-    menu_sub:"menu_sub",total_label:"total_label",
-    main_hint:"main_hint",txt_record:"record",
-    txt_listen:"listen",txt_sounds:"sounds",txt_mic:"mic",
-    global_label:"global",global_desc:"globalDesc",
-    rec_title:"recordTitle",rec_instruction:"recInstruction",
-    rec_note:"recNote",preview_title:"preview",
-    rec_save:"save",rec_again:"again",rb:"back",
-    bl:"back",bs:"back",bd:"back",set_back:"back",
-    play_title:"playTitle",listen_status:"stopped",
-    play_start:"start",play_stop:"stopPlay",
-    active_sounds_title:"activeSounds",
-    sounds_title:"soundsTitle",
-    sounds_global_title:"global",
-    sounds_global_hint:"globalHint",
-    empty_title:"emptyTitle",empty_desc:"emptyDesc",
-    empty_record:"record",result_title:"result",
-    result_label:"currentCount",reset_count:"reset",
-    result_home:"home",settings_title:"settings",
-    general_title:"general",lang_label:"language",
-    theme_label:"theme",accent_label:"accent",
-    size_label:"size",ding_label:"ding",
-    neg_label:"negative",recognition_title:"recognition",
-    sens_label:"sensitivity",cool_label:"cooldown",
-    meter_label:"meter",goal_title:"goal",
-    goal_enable:"goalEnable",goal_num_label:"goalNumber",
-    timer_title:"timer",timer_enable:"timerEnable",
-    timer_mode_label:"timerMode",
-    timer_seconds_label:"seconds",data_title:"data",
-    data_desc:"dataDesc",delete_data:"deleteData",
-    save_settings:"saveSettings",cancel_settings:"cancel",
-    save_modal_title:"saveNew",sound_name_label:"name",
-    sound_sens_label:"soundSens",
-    sound_cool_label:"soundCool",
-    confirm_save_sound:"save",cancel_save_sound:"cancel",
-    edit_modal_title:"edit",edit_name_label:"name",
-    edit_sens_label:"soundSens",edit_cool_label:"soundCool",
-    confirm_edit_sound:"editSave",cancel_edit_sound:"cancel"
-  };
-
-  Object.entries(map).forEach(([id,key])=>{
-    const el = $(id);
-    if(el) el.textContent = tr(key);
-  });
-
-  $("global_state").textContent = allSoundsEnabled ? tr("on") : tr("off");
-  $("sounds_global_state").textContent = allSoundsEnabled ? tr("on") : tr("off");
-
-  $("timerMode").options[0].text = tr("down");
-  $("timerMode").options[1].text = tr("up");
-  renderSounds();
-  renderActiveSounds();
-}
-
-/* =========================
-   المظهر والإعدادات
-========================= */
-function applyTheme(){
-  document.body.className = "theme-" + (S.theme || "neon");
-  document.documentElement.style.setProperty("--accent", S.accent || defaults.accent);
-  document.querySelectorAll(".big-number").forEach(el=>{
-    el.style.fontSize = (Number(S.size)||76) + "px";
-  });
-}
-
-function fillSettings(){
-  [
-    "sens","cool","meter","ding","accent","size","neg",
-    "lang","theme","goalOn","goal","timerOn",
-    "timerMode","timerSeconds"
-  ].forEach(key=>{
-    const el = $(key);
-    if(!el) return;
-    if(el.type === "checkbox") el.checked = !!S[key];
-    else el.value = S[key];
-  });
-  $("sens_value").textContent = S.sens;
-}
-
-function readSettings(){
-  [
-    "sens","cool","meter","accent","size","lang","theme",
-    "goal","timerMode","timerSeconds"
-  ].forEach(key=>{
-    const el = $(key);
-    if(el) S[key] = el.value;
-  });
-  ["ding","neg","goalOn","timerOn"].forEach(key=>{
-    S[key] = $(key).checked;
-  });
-  ["sens","cool","meter","size","goal","timerSeconds"].forEach(key=>{
-    S[key] = Number(S[key]);
-  });
-}
-
-function saveSettings(){
-  readSettings();
-  saveJSON(STORE.settings,S);
-  applyTheme();
-  applyLanguage();
-  toast(tr("saved"));
-}
-
-/* =========================
-   التنقل بين الشاشات
-========================= */
-function showScreen(id){
-  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
-  $(id).classList.add("active");
-  currentScreen = id;
-  if(id === "menu") updateCountUI();
-  if(id === "sounds") renderSounds();
-  if(id === "play") renderActiveSounds();
-}
-
-function goHome(){
-  showScreen("menu");
-}
-
-function openSettings(){
-  fillSettings();
-  showScreen("set");
-}
-
-function openRecording(){
-  currentRecording = null;
-  $("preview_audio").classList.add("hidden");
-  $("preview_audio").removeAttribute("src");
-  $("rec_save").disabled = true;
-  $("rec_again").disabled = true;
-  $("rec_time").textContent = "0.0 / 5.0";
-  $("rec_meter").style.width = "0%";
-  showScreen("rec");
-}
-
-function openSounds(){
-  renderSounds();
-  showScreen("sounds");
-}
-
-/* =========================
-   تحديث العداد
-========================= */
-function updateCountUI(){
-  ["main_count","play_count","result_count"].forEach(id=>{
-    const el = $(id);
-    if(el) el.textContent = count;
-  });
-}
-
-function incrementCount(amount=1){
-  count += amount;
-  if(!S.neg && count < 0) count = 0;
-  saveCount();
-  if(S.ding) beep();
-  if(S.goalOn && count >= Number(S.goal)){
-    toast(tr("goalReached"));
-  }
-}
-
-function resetCount(){
-  if(!confirm(S.lang==="ar" ? "هل تريد تصفير العداد؟" : "Reset the counter?")) return;
-  count = 0;
-  saveCount();
-}
-
-/* =========================
-   تشغيل نغمة اختيارية
-========================= */
-function beep(){
-  try{
-    const ctx = audioContext || new (window.AudioContext || window.webkitAudioContext)();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.frequency.value = 880;
-    gain.gain.value = 0.06;
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start();
-    osc.stop(ctx.currentTime + .08);
-  }catch(e){}
-}
-
-/* =========================
-   تفعيل وإيقاف جميع الأصوات
-========================= */
-function updateGlobalUI(){
-  $("global_toggle").checked = allSoundsEnabled;
-  $("sounds_global_toggle").checked = allSoundsEnabled;
-  $("global_state").textContent = allSoundsEnabled ? tr("on") : tr("off");
-  $("sounds_global_state").textContent = allSoundsEnabled ? tr("on") : tr("off");
-}
-
-function setGlobalEnabled(value){
-  allSoundsEnabled = !!value;
-  saveGlobal();
-  renderSounds();
-  renderActiveSounds();
-  if(!allSoundsEnabled && gameActive){
-    toast(S.lang==="ar" ? "تم إيقاف التعرّف على جميع الأصوات." : "All sound recognition paused.");
-  }
-}
-
-/* =========================
-   بطاقات الأصوات المحفوظة
-========================= */
 function renderSounds(){
-  const list = $("sounds_list");
-  list.replaceChildren();
-  $("sounds_empty").classList.toggle("hidden", sounds.length > 0);
-
-  sounds.forEach(sound=>{
-    const card = document.createElement("div");
-    card.className = "card sound-card" +
-      ((!sound.enabled || !allSoundsEnabled) ? " off" : "");
-
-    const title = document.createElement("h3");
-    title.textContent = escapeText(sound.name);
-
-    const date = document.createElement("div");
-    date.className = "sound-meta";
-    date.textContent = tr("date") + ": " + formatDate(sound.date);
-
-    const total = document.createElement("div");
-    total.className = "sound-count";
-    total.textContent = Number(sound.count)||0;
-
-    const countInfo = document.createElement("div");
-    countInfo.className = "small";
-    countInfo.textContent = tr("countLabel");
-
-    const toggleRow = document.createElement("label");
-    toggleRow.className = "toggle";
-    const toggle = document.createElement("input");
-    toggle.type = "checkbox";
-    toggle.checked = !!sound.enabled;
-    toggle.addEventListener("change",()=>{
-      sound.enabled = toggle.checked;
-      saveSounds();
-      renderSounds();
-      renderActiveSounds();
-    });
-    const toggleText = document.createElement("span");
-    toggleText.textContent = sound.enabled ? tr("on") : tr("off");
-    toggleRow.append(toggle,toggleText);
-
-    const tools = document.createElement("div");
-    tools.className = "sound-tools";
-
-    const edit = document.createElement("button");
-    edit.textContent = "⚙️ " + tr("edit");
-    edit.addEventListener("click",()=>openEditSound(sound.id));
-
-    const remove = document.createElement("button");
-    remove.className = "danger";
-    remove.textContent = "🗑 " + tr("delete");
-    remove.addEventListener("click",()=>deleteSound(sound.id));
-
-    tools.append(edit,remove);
-    card.append(title,date,total,countInfo,toggleRow,tools);
-    list.append(card);
-  });
+ $('#all-enabled').checked=allEnabled;
+ let root=$('#sound-list');root.innerHTML='';
+ if(!sounds.length){root.textContent='لا توجد أصوات محفوظة بعد';return}
+ sounds.forEach(p=>{
+  let card=document.createElement('div');card.className='sound-card'+(p.enabled&&allEnabled?'':' disabled');
+  let head=document.createElement('div');head.className='sound-head';
+  let name=document.createElement('div');name.className='sound-name';name.textContent=p.name;
+  let toggle=document.createElement('input');toggle.type='checkbox';toggle.checked=!!p.enabled;toggle.title='تشغيل هذا الصوت';
+  toggle.onchange=()=>{p.enabled=toggle.checked;save('sc_sounds',sounds);renderSounds()};
+  head.append(name,toggle);
+  let countBox=document.createElement('div');countBox.className='sound-count';countBox.textContent='العدد: '+p.count;
+  let date=document.createElement('div');date.className='sound-date';date.textContent='تاريخ الحفظ: '+p.date;
+  let actions=document.createElement('div');actions.className='sound-actions';
+  let settings=document.createElement('button');settings.textContent='⚙️ إعدادات';settings.onclick=()=>openModal(p);
+  let reset=document.createElement('button');reset.textContent='تصفير';reset.onclick=()=>{p.count=0;save('sc_sounds',sounds);renderSounds()};
+  let del=document.createElement('button');del.textContent='حذف';del.className='danger';del.onclick=()=>{if(confirm('هل تريد حذف هذا الصوت؟')){sounds=sounds.filter(x=>x.id!==p.id);save('sc_sounds',sounds);renderSounds()}};
+  actions.append(settings,reset,del);card.append(head,countBox,date,actions);root.append(card)
+ })
 }
-
-function renderActiveSounds(){
-  const list = $("active_sounds_list");
-  list.replaceChildren();
-
-  const active = getEnabledSounds();
-
-  if(!active.length){
-    const p = document.createElement("p");
-    p.className = "muted";
-    p.textContent = tr("noSounds");
-    list.append(p);
-    return;
-  }
-
-  active.forEach(sound=>{
-    const row = document.createElement("div");
-    row.className = "row";
-    const name = document.createElement("span");
-    name.textContent = sound.name;
-    const value = document.createElement("strong");
-    value.textContent = Number(sound.count)||0;
-    row.append(name,value);
-    list.append(row);
-  });
+$('#all-enabled').onchange=()=>{allEnabled=$('#all-enabled').checked;save('sc_all_enabled',allEnabled);renderSounds()};
+function ding(){if(!ctx)return;let o=ctx.createOscillator(),g=ctx.createGain(),n=ctx.currentTime;o.frequency.value=880;g.gain.setValueAtTime(.12,n);g.gain.exponentialRampToValueAtTime(.001,n+.25);o.connect(g);g.connect(ctx.destination);o.start();o.stop(n+.25)}
+function updateNum(){let e=$('#num');e.textContent=count;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}
+function inc(d,auto=false){count+=d;if(!S.neg&&count<0)count=0;updateNum();if(S.rem)save('sc_cnt',count);if(auto&&S.ding)ding();if(auto&&d>0&&S.goalOn&&++goalProgress>=Math.max(1,S.goal)){finishGame('goal')}}
+$('#pl').onclick=()=>inc(1);$('#mn').onclick=()=>inc(-1);
+function similarity(profile,hist){let L=profile.tpl.L;if(!L||hist.length<L)return 0;let target=nz(Float32Array.from(profile.tpl.T.flat()));let best=0;for(let scale of [.85,1,1.18]){let ls=Math.round(L*scale);if(hist.length<ls)continue;let v=new Float32Array(L*NB);for(let i=0;i<L;i++)v.set(hist[hist.length-ls+Math.floor(i*ls/L)],i*NB);nz(v);let d=0;for(let i=0;i<v.length;i++)d+=v[i]*target[i];if(d>best)best=d}return best}
+function onFrame(b,e){
+ histories.push(b);noise.push(e);if(histories.length>500){histories.shift();noise.shift()}
+ let floor=Math.min(...noise.slice(-80)),peak=Math.max(...noise.slice(-12));
+ if(peak<floor+9)return;
+ let now=performance.now();
+ for(let i=0;i<sounds.length;i++){
+  let p=sounds[i];if(!allEnabled||!p.enabled)continue;
+  let state=profilesState[i];if(!state)continue;
+  let score=similarity(p,histories),threshold=.9-.35*(Number(p.sens)||0)/100;
+  if(state.armed&&score>=threshold&&now-state.last>=p.cool*1000){
+   p.count++;state.armed=false;state.last=now;inc(1,true);save('sc_sounds',sounds);renderSounds()
+  }else if(!state.armed&&score<threshold*.85&&now-state.last>=p.cool*1000)state.armed=true;
+ }
+ let best=0;for(let p of sounds)if(p.enabled&&allEnabled)best=Math.max(best,similarity(p,histories));
+ $('#mt i').style.width=Math.max(0,Math.min(1,best))*100+'%';
 }
-
-function deleteSound(id){
-  const message = S.lang==="ar" ? tr("confirmDelete") : tr("confirmDelete");
-  if(!confirm(message)) return;
-  sounds = sounds.filter(s=>s.id !== id);
-  saveSounds();
-  renderSounds();
-  renderActiveSounds();
-  toast(tr("deleted"));
+let timerStarted=0;
+function stopClock(){clearInterval(gameTimerInterval);gameTimerInterval=null}
+function finishGame(reason){if(!gameActive)return;gameActive=false;stopClock();closeMic();$('#result_title').textContent=reason==='goal'?'🎉 وصلت إلى الهدف!':'انتهى الوقت';$('#result_text').textContent='العدد النهائي: '+count;show('result')}
+function startClock(){stopClock();timerStarted=Date.now();gameTimerInterval=setInterval(()=>{let elapsed=(Date.now()-timerStarted)/1000;if(S.timerOn){let left=Math.max(0,Number(S.timerSeconds)-elapsed);$('#game_timer').textContent='⏳ '+Math.ceil(left)+' ثانية';if(left<=0)finishGame('time')}else if(S.timerUp)$('#game_timer').textContent='⏱ '+Math.floor(elapsed)+' ثانية'},250)}
+async function goPlay(){
+ let active=sounds.filter(p=>p.enabled&&allEnabled);
+ if(!active.length){toast('فعّل صوتًا واحدًا على الأقل');return}
+ ac();histories=[];noise=[];profilesState=sounds.map(()=>({armed:true,last:0}));muted=false;goalProgress=0;
+ count=S.rem?(load('sc_cnt')||0):0;updateNum();$('#mt').style.display=S.meter?'':'none';$('#play_settings').style.display='none';
+ $('#p_sens').value=S.sens;$('#p_cool').value=S.cool;gameActive=true;show('play');$('#pst').textContent='أستمع للأصوات المحفوظة…';
+ try{await openMic(x=>{if(!gameActive||muted)return;for(let o=0;o+N<=x.length;o+=N){let[b,e]=fr(x,o);onFrame(b,e)}});if(gameActive)startClock()}
+ catch(e){gameActive=false;stopClock();closeMic();$('#pst').textContent=micError(e)}
 }
-
-/* =========================
-   نافذة تعديل الصوت
-========================= */
-function openEditSound(id){
-  const sound = sounds.find(s=>s.id===id);
-  if(!sound) return;
-
-  editingSoundId = id;
-  $("edit_sound_id").value = id;
-  $("edit_sound_name").value = sound.name;
-  $("edit_sound_sens").value = sound.sens;
-  $("edit_sound_cool").value = sound.cool;
-  $("edit_sound_sens_value").textContent = sound.sens;
-  $("edit_modal").classList.add("show");
-}
-
-function closeEditModal(){
-  $("edit_modal").classList.remove("show");
-  editingSoundId = null;
-}
-
-function confirmEditSound(){
-  const sound = sounds.find(s=>s.id===editingSoundId);
-  if(!sound) return;
-
-  const name = $("edit_sound_name").value.trim();
-  const sens = Number($("edit_sound_sens").value);
-  const cool = Number($("edit_sound_cool").value);
-
-  if(!name) return toast(tr("nameRequired"));
-  if(!Number.isFinite(cool) || cool < 100) return toast("قيمة الانتظار غير صحيحة.");
-
-  sound.name = name;
-  sound.sens = Math.max(1,Math.min(100,sens));
-  sound.cool = Math.min(10000,cool);
-
-  saveSounds();
-  closeEditModal();
-  renderSounds();
-  renderActiveSounds();
-  toast(tr("saved"));
-}
-
-/* =========================
-   التسجيل
-========================= */
-async function startRecording(){
-  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-    toast(tr("noMic"));
-    return;
-  }
-
-  try{
-    stopRecording();
-    currentStream = await navigator.mediaDevices.getUserMedia({audio:true});
-    recordedChunks = [];
-
-    const options = {};
-    if(MediaRecorder.isTypeSupported("audio/webm;codecs=opus")){
-      options.mimeType = "audio/webm;codecs=opus";
-    }
-
-    recorder = new MediaRecorder(currentStream,options);
-    recorder.ondataavailable = e=>{
-      if(e.data && e.data.size) recordedChunks.push(e.data);
-    };
-
-    recorder.onstop = ()=>{
-      const blob = new Blob(recordedChunks,{
-        type:recorder.mimeType || "audio/webm"
-      });
-      if(blob.size){
-        if(currentRecording && currentRecording.url){
-          URL.revokeObjectURL(currentRecording.url);
-        }
-        currentRecording = {
-          blob,
-          url:URL.createObjectURL(blob)
-        };
-        $("preview_audio").src = currentRecording.url;
-        $("preview_audio").classList.remove("hidden");
-        $("rec_save").disabled = false;
-        $("rec_again").disabled = false;
-      }
-      if(currentStream){
-        currentStream.getTracks().forEach(t=>t.stop());
-        currentStream = null;
-      }
-    };
-
-    recorder.start();
-    recordingStarted = Date.now();
-    $("rec_start").disabled = true;
-    $("rec_stop").disabled = false;
-    $("rec_save").disabled = true;
-    $("rec_again").disabled = true;
-
-    clearInterval(recordingTimer);
-    recordingTimer = setInterval(()=>{
-      const elapsed = Math.min(5,(Date.now()-recordingStarted)/1000);
-      $("rec_time").textContent = elapsed.toFixed(1) + " / 5.0";
-      $("rec_meter").style.width = (elapsed/5*100) + "%";
-      if(elapsed >= 5) stopRecording();
-    },50);
-
-  }catch(error){
-    console.error(error);
-    toast(tr("noMic"));
-    $("rec_start").disabled = false;
-    $("rec_stop").disabled = true;
-  }
-}
-
-function stopRecording(){
-  clearInterval(recordingTimer);
-  recordingTimer = null;
-
-  if(recorder && recorder.state !== "inactive"){
-    try{recorder.stop();}catch(e){}
-  }else if(currentStream){
-    currentStream.getTracks().forEach(t=>t.stop());
-    currentStream = null;
-  }
-
-  $("rec_start").disabled = false;
-  $("rec_stop").disabled = true;
-}
-
-function retryRecording(){
-  if(currentRecording && currentRecording.url){
-    URL.revokeObjectURL(currentRecording.url);
-  }
-  currentRecording = null;
-  $("preview_audio").classList.add("hidden");
-  $("preview_audio").removeAttribute("src");
-  $("rec_save").disabled = true;
-  $("rec_again").disabled = true;
-  $("rec_time").textContent = "0.0 / 5.0";
-  $("rec_meter").style.width = "0%";
-}
-
-/* =========================
-   حفظ التسجيل كصوت مستقل
-========================= */
-function openSaveSound(){
-  if(!currentRecording) return toast(tr("recordFirst"));
-  if(sounds.length >= 20) return toast(tr("maxSounds"));
-
-  $("sound_name").value = "";
-  $("sound_sens").value = S.sens;
-  $("sound_sens_value").textContent = S.sens;
-  $("sound_cool").value = S.cool;
-  $("save_modal").classList.add("show");
-  $("sound_name").focus();
-}
-
-function closeSaveModal(){
-  $("save_modal").classList.remove("show");
-}
-
-async function confirmSaveSound(){
-  if(!currentRecording) return toast(tr("recordFirst"));
-
-  const name = $("sound_name").value.trim();
-  const sens = Number($("sound_sens").value);
-  const cool = Number($("sound_cool").value);
-
-  if(!name) return toast(tr("nameRequired"));
-  if(!Number.isFinite(cool) || cool < 100) return toast("قيمة الانتظار غير صحيحة.");
-
-  $("confirm_save_sound").disabled = true;
-
-  try{
-    const template = await createTemplate(currentRecording.blob);
-
-    if(!template || !template.T || !template.T.length){
-      throw new Error("تعذّر تحليل التسجيل");
-    }
-
-    const newSound = {
-      id:makeId(),
-      name,
-      date:Date.now(),
-      template,
-      count:0,
-      sens:Math.max(1,Math.min(100,sens)),
-      cool:Math.max(100,Math.min(10000,cool)),
-      enabled:true
-    };
-
-    sounds.push(newSound);
-    if(!saveSounds()){
-      sounds.pop();
-      return;
-    }
-
-    closeSaveModal();
-    renderSounds();
-    renderActiveSounds();
-    toast(tr("saved"));
-    showScreen("sounds");
-
-  }catch(error){
-    console.error(error);
-    toast(S.lang==="ar" ?
-      "تعذّر تحليل الصوت. جرّب تسجيله مرة أخرى." :
-      "Could not analyze the sound. Please record it again.");
-  }finally{
-    $("confirm_save_sound").disabled = false;
-  }
-}
-
-/* =========================
-   إعدادات النوافذ
-========================= */
-$("sound_sens").addEventListener("input",()=>{
-  $("sound_sens_value").textContent = $("sound_sens").value;
-});
-
-$("edit_sound_sens").addEventListener("input",()=>{
-  $("edit_sound_sens_value").textContent = $("edit_sound_sens").value;
-});
-
-$("sens").addEventListener("input",()=>{
-  $("sens_value").textContent = $("sens").value;
-});
- /* =========================
-   تحليل الصوت واستخراج البصمة
-========================= */
-const FFT_SIZE = 1024;
-const BAND_COUNT = 24;
-
-function fft(real, imag){
-  const n = real.length;
-
-  for(let i=1,j=0;i<n;i++){
-    let bit = n >> 1;
-    for(; j & bit; bit >>= 1) j ^= bit;
-    j ^= bit;
-
-    if(i < j){
-      [real[i],real[j]] = [real[j],real[i]];
-      [imag[i],imag[j]] = [imag[j],imag[i]];
-    }
-  }
-
-  for(let len=2;len<=n;len<<=1){
-    const angle = -2*Math.PI/len;
-    const wlenR = Math.cos(angle);
-    const wlenI = Math.sin(angle);
-
-    for(let i=0;i<n;i+=len){
-      let wr=1, wi=0;
-      const half=len>>1;
-
-      for(let j=0;j<half;j++){
-        const uR=real[i+j];
-        const uI=imag[i+j];
-        const vR=real[i+j+half]*wr-imag[i+j+half]*wi;
-        const vI=real[i+j+half]*wr+imag[i+j+half]*wi;
-
-        real[i+j]=uR+vR;
-        imag[i+j]=uI+vI;
-        real[i+j+half]=uR-vR;
-        imag[i+j+half]=uI-vI;
-
-        const nextWr=wr*wlenR-wi*wlenI;
-        wi=wr*wlenI+wi*wlenR;
-        wr=nextWr;
-      }
-    }
-  }
-}
-
-function spectrumFeatures(samples){
-  const real = new Float32Array(FFT_SIZE);
-  const imag = new Float32Array(FFT_SIZE);
-
-  for(let i=0;i<FFT_SIZE;i++){
-    const window = 0.5 - 0.5*Math.cos(2*Math.PI*i/(FFT_SIZE-1));
-    real[i] = (samples[i] || 0) * window;
-  }
-
-  fft(real,imag);
-
-  const magnitudes = new Float32Array(FFT_SIZE/2);
-  for(let i=0;i<magnitudes.length;i++){
-    magnitudes[i] = Math.sqrt(real[i]*real[i]+imag[i]*imag[i]);
-  }
-
-  const features = new Float32Array(BAND_COUNT);
-  const maxBin = magnitudes.length;
-
-  for(let b=0;b<BAND_COUNT;b++){
-    const start = Math.max(1,Math.floor(Math.pow(maxBin,b/BAND_COUNT)));
-    const end = Math.max(start+1,Math.floor(Math.pow(maxBin,(b+1)/BAND_COUNT)));
-
-    let sum=0;
-    let amount=0;
-
-    for(let k=start;k<Math.min(end,maxBin);k++){
-      sum += magnitudes[k];
-      amount++;
-    }
-
-    features[b] = amount ? sum/amount : 0;
-  }
-
-  let total=0;
-  for(let i=0;i<BAND_COUNT;i++) total += features[i]*features[i];
-  const norm=Math.sqrt(total);
-
-  if(norm>0){
-    for(let i=0;i<BAND_COUNT;i++) features[i] /= norm;
-  }
-
-  return Array.from(features);
-}
-
-async function createTemplate(blob){
-  const AudioCtx = window.AudioContext || window.webkitAudioContext;
-  if(!AudioCtx) throw new Error("Web Audio unavailable");
-
-  const ctx = new AudioCtx();
-
-  try{
-    const buffer = await blob.arrayBuffer();
-    const audio = await ctx.decodeAudioData(buffer);
-    const channel = audio.getChannelData(0);
-
-    const step = Math.floor(FFT_SIZE/2);
-    const collected = [];
-
-    for(let start=0;start+FFT_SIZE<=channel.length;start+=step){
-      let energy=0;
-      const frame = new Float32Array(FFT_SIZE);
-
-      for(let i=0;i<FFT_SIZE;i++){
-        frame[i]=channel[start+i];
-        energy += frame[i]*frame[i];
-      }
-
-      if(energy/FFT_SIZE < 0.000002) continue;
-
-      collected.push(spectrumFeatures(frame));
-    }
-
-    if(!collected.length){
-      throw new Error("No usable sound frames");
-    }
-
-    const average = new Array(BAND_COUNT).fill(0);
-
-    collected.forEach(frame=>{
-      frame.forEach((value,i)=>average[i]+=value);
-    });
-
-    average.forEach((value,i)=>average[i]=value/collected.length);
-
-    let norm=Math.sqrt(average.reduce((sum,v)=>sum+v*v,0));
-    if(norm>0) average.forEach((v,i)=>average[i]=v/norm);
-
-    return {
-      sr:audio.sampleRate,
-      L:FFT_SIZE,
-      T:average
-    };
-  }finally{
-    await ctx.close().catch(()=>{});
-  }
-}
-
-/* =========================
-   مقارنة الصوت المسجّل
-========================= */
-function similarity(a,b){
-  if(!a || !b || a.length!==b.length) return 0;
-
-  let dot=0,na=0,nb=0;
-
-  for(let i=0;i<a.length;i++){
-    dot += a[i]*b[i];
-    na += a[i]*a[i];
-    nb += b[i]*b[i];
-  }
-
-  if(!na || !nb) return 0;
-
-  return Math.max(0,Math.min(1,dot/Math.sqrt(na*nb)));
-}
-
-function getThreshold(sound){
-  const sensitivity = Math.max(1,Math.min(100,Number(sound.sens)||55));
-  return 0.96 - (sensitivity/100)*0.38;
-}
-
-/* =========================
-   الميكروفون ومحرك الاستماع
-========================= */
-async function openAudioInput(){
-  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-    throw new Error("Microphone API unavailable");
-  }
-
-  const stream = await navigator.mediaDevices.getUserMedia({
-    audio:{
-      echoCancellation:false,
-      noiseSuppression:false,
-      autoGainControl:false
-    }
-  });
-
-  const AudioCtx = window.AudioContext || window.webkitAudioContext;
-  if(!AudioCtx){
-    stream.getTracks().forEach(t=>t.stop());
-    throw new Error("Web Audio unavailable");
-  }
-
-  const ctx = new AudioCtx();
-  await ctx.resume();
-
-  const analyserNode = ctx.createAnalyser();
-  analyserNode.fftSize = FFT_SIZE;
-  analyserNode.smoothingTimeConstant = 0.12;
-
-  const input = ctx.createMediaStreamSource(stream);
-  input.connect(analyserNode);
-
-  return {stream,ctx,analyserNode,input};
-}
-
-function closeAudioInput(){
-  if(animationFrame){
-    cancelAnimationFrame(animationFrame);
-    animationFrame=null;
-  }
-
-  if(currentStream){
-    currentStream.getTracks().forEach(track=>track.stop());
-    currentStream=null;
-  }
-
-  if(audioContext){
-    audioContext.close().catch(()=>{});
-    audioContext=null;
-  }
-
-  analyser=null;
-  sourceNode=null;
-}
-
-function updatePlayMeter(value){
-  $("play_meter").style.width =
-    Math.max(0,Math.min(100,value)) + "%";
-}
-
-function updateListeningStatus(active){
-  $("listen_status").textContent =
-    active ? tr("listening") : tr("stopped");
-  $("listen_status").classList.toggle("on",active);
-  $("play_start").disabled=active;
-  $("play_stop").disabled=!active;
-}
-
-/* =========================
-   عدّ مستقل لكل صوت
-========================= */
-function prepareSoundStates(){
-  sounds.forEach(sound=>{
-    sound._armed = true;
-    sound._lastCount = 0;
-  });
-}
-
-function detectSounds(frame,now){
-  if(!allSoundsEnabled) return;
-
-  const active = sounds.filter(s=>s.enabled && s.template && s.template.T);
-  if(!active.length) return;
-
-  let detectedAny=false;
-
-  active.forEach(sound=>{
-    const score=similarity(frame,sound.template.T);
-    const threshold=getThreshold(sound);
-    const cooldown=Math.max(100,Number(sound.cool)||900);
-    const elapsed=now-(sound._lastCount||0);
-
-    if(score < threshold*0.78 && elapsed>=cooldown){
-      sound._armed=true;
-    }
-
-    if(sound._armed && score>=threshold && elapsed>=cooldown){
-      sound._armed=false;
-      sound._lastCount=now;
-      sound.count=(Number(sound.count)||0)+1;
-      detectedAny=true;
-    }
-  });
-
-  if(detectedAny){
-    const matched = active.filter(s=>s._lastCount===now);
-    if(matched.length){
-      incrementCount(matched.length);
-      saveSounds();
-      renderActiveSounds();
-      renderSounds();
-    }
-  }
-}
-
-/* =========================
-   تشغيل التعرف على الأصوات
-========================= */
-async function startListening(){
-  if(gameActive) return;
-
-  if(!getEnabledSounds().length){
-    toast(tr("noSounds"));
-    return;
-  }
-
-  try{
-    const audio = await openAudioInput();
-
-    currentStream=audio.stream;
-    audioContext=audio.ctx;
-    analyser=audio.analyserNode;
-    sourceNode=audio.input;
-
-    prepareSoundStates();
-    gameActive=true;
-    micTestActive=false;
-
-    updateListeningStatus(true);
-    showScreen("play");
-
-    const timeData=new Float32Array(FFT_SIZE);
-    let lastAnalysis=0;
-
-    const loop=()=>{
-      if(!gameActive || !analyser) return;
-
-      analyser.getFloatTimeDomainData(timeData);
-
-      let energy=0;
-      for(let i=0;i<timeData.length;i++){
-        energy += timeData[i]*timeData[i];
-      }
-
-      const rms=Math.sqrt(energy/timeData.length);
-      updatePlayMeter(Math.min(100,rms*450));
-
-      const now=performance.now();
-
-      if(now-lastAnalysis>=85){
-        lastAnalysis=now;
-        if(allSoundsEnabled){
-          const frame=spectrumFeatures(timeData);
-          detectSounds(frame,Date.now());
-        }
-      }
-
-      animationFrame=requestAnimationFrame(loop);
-    };
-
-    loop();
-    startTimerIfNeeded();
-
-  }catch(error){
-    console.error(error);
-    gameActive=false;
-    closeAudioInput();
-    updateListeningStatus(false);
-    toast(tr("noMic"));
-  }
-}
-
-function stopListening(){
-  gameActive=false;
-  stopTimer();
-  closeAudioInput();
-  updateListeningStatus(false);
-  updatePlayMeter(0);
-}
-
-/* =========================
-   اختبار الميكروفون
-========================= */
-async function testMicrophone(){
-  try{
-    stopListening();
-    const audio=await openAudioInput();
-
-    currentStream=audio.stream;
-    audioContext=audio.ctx;
-    analyser=audio.analyserNode;
-    sourceNode=audio.input;
-    micTestActive=true;
-
-    showScreen("play");
-    $("play_title").textContent=tr("micTest");
-    $("play_caption").textContent=tr("micTest");
-
-    const data=new Float32Array(FFT_SIZE);
-
-    const loop=()=>{
-      if(!micTestActive || !analyser) return;
-      analyser.getFloatTimeDomainData(data);
-
-      let sum=0;
-      for(let i=0;i<data.length;i++) sum+=data[i]*data[i];
-
-      updatePlayMeter(Math.min(100,Math.sqrt(sum/data.length)*450));
-      animationFrame=requestAnimationFrame(loop);
-    };
-
-    loop();
-    $("play_start").disabled=true;
-    $("play_stop").disabled=false;
-    $("listen_status").textContent=tr("micTest");
-  }catch(error){
-    console.error(error);
-    closeAudioInput();
-    toast(tr("noMic"));
-  }
-}
-
-function stopMicrophoneTest(){
-  micTestActive=false;
-  closeAudioInput();
-  updatePlayMeter(0);
-  $("play_start").disabled=false;
-  $("play_stop").disabled=true;
-  $("play_title").textContent=tr("playTitle");
-  $("play_caption").textContent=tr("playCaption") || "إجمالي مرات التعرّف";
-  $("listen_status").textContent=tr("stopped");
-}
-
-/* =========================
-   المؤقت
-========================= */
-function stopTimer(){
-  clearInterval(timerInterval);
-  timerInterval=null;
-}
-
-function startTimerIfNeeded(){
-  stopTimer();
-
-  if(!S.timerOn) return;
-
-  const seconds=Math.max(1,Number(S.timerSeconds)||60);
-  timerRemaining=seconds;
-  timerStartedAt=Date.now();
-
-  timerInterval=setInterval(()=>{
-    if(!gameActive){
-      stopTimer();
-      return;
-    }
-
-    const elapsed=Math.floor((Date.now()-timerStartedAt)/1000);
-
-    if(S.timerMode==="down"){
-      timerRemaining=seconds-elapsed;
-      if(timerRemaining<=0){
-        timerRemaining=0;
-        stopListening();
-        toast(S.lang==="ar" ? "انتهى الوقت." : "Time is up.");
-      }
-    }else{
-      timerRemaining=elapsed;
-    }
-
-    $("play_caption").textContent =
-      (S.lang==="ar" ? "الوقت: " : "Time: ") + timerRemaining + "s";
-  },250);
-}
-
-/* =========================
-   أزرار التطبيق والتنقل
-========================= */
-$("m_rec").addEventListener("click",openRecording);
-$("m_sounds").addEventListener("click",openSounds);
-$("m_settings").addEventListener("click",openSettings);
-$("m_play").addEventListener("click",()=>{
-  $("play_title").textContent=tr("playTitle");
-  $("play_caption").textContent=tr("countLabel");
-  showScreen("play");
-  if(getEnabledSounds().length) startListening();
-  else toast(tr("noSounds"));
-});
-$("m_mic").addEventListener("click",testMicrophone);
-
-$("rb").addEventListener("click",()=>{
-  stopRecording();
-  goHome();
-});
-$("bl").addEventListener("click",()=>{
-  if(gameActive) stopListening();
-  if(micTestActive) stopMicrophoneTest();
-  goHome();
-});
-$("bs").addEventListener("click",goHome);
-$("bd").addEventListener("click",goHome);
-$("set_back").addEventListener("click",goHome);
-
-$("empty_record").addEventListener("click",openRecording);
-$("result_home").addEventListener("click",goHome);
-
-/* =========================
-   أزرار التسجيل
-========================= */
-$("rec_start").addEventListener("click",startRecording);
-$("rec_stop").addEventListener("click",stopRecording);
-$("rec_again").addEventListener("click",retryRecording);
-$("rec_save").addEventListener("click",openSaveSound);
-$("confirm_save_sound").addEventListener("click",confirmSaveSound);
-$("cancel_save_sound").addEventListener("click",closeSaveModal);
-
-$("save_modal").addEventListener("click",e=>{
-  if(e.target===$("save_modal")) closeSaveModal();
-});
-$("edit_modal").addEventListener("click",e=>{
-  if(e.target===$("edit_modal")) closeEditModal();
-});
-
-/* =========================
-   أزرار تعديل الأصوات
-========================= */
-$("confirm_edit_sound").addEventListener("click",confirmEditSound);
-$("cancel_edit_sound").addEventListener("click",closeEditModal);
-
-$("global_toggle").addEventListener("change",e=>{
-  setGlobalEnabled(e.target.checked);
-});
-$("sounds_global_toggle").addEventListener("change",e=>{
-  setGlobalEnabled(e.target.checked);
-});
-
-/* =========================
-   أزرار الاستماع
-========================= */
-$("play_start").addEventListener("click",()=>{
-  if(micTestActive) stopMicrophoneTest();
-  $("play_title").textContent=tr("playTitle");
-  $("play_caption").textContent=tr("countLabel");
-  startListening();
-});
-
-$("play_stop").addEventListener("click",()=>{
-  if(micTestActive) stopMicrophoneTest();
-  else stopListening();
-});
-
-/* =========================
-   أزرار العداد اليدوي
-========================= */
-$("plus").addEventListener("click",()=>incrementCount(1));
-$("minus").addEventListener("click",()=>{
-  if(count>0 || S.neg) incrementCount(-1);
-});
-$("reset_count").addEventListener("click",resetCount);
-
-/* =========================
-   الإعدادات
-========================= */
-$("save_settings").addEventListener("click",()=>{
-  saveSettings();
-  goHome();
-});
-$("cancel_settings").addEventListener("click",goHome);
-
-$("theme").addEventListener("change",()=>{
-  S.theme=$("theme").value;
-  applyTheme();
-});
-$("accent").addEventListener("input",()=>{
-  S.accent=$("accent").value;
-  applyTheme();
-});
-$("size").addEventListener("input",()=>{
-  S.size=Number($("size").value);
-  applyTheme();
-});
-$("lang").addEventListener("change",()=>{
-  S.lang=$("lang").value;
-  applyLanguage();
-});
-
-/* =========================
-   حذف جميع البيانات
-========================= */
-$("delete_data").addEventListener("click",()=>{
-  if(!confirm(tr("confirmAll"))) return;
-
-  stopListening();
-  stopMicrophoneTest();
-  stopRecording();
-
-  Object.values(STORE).forEach(key=>{
-    try{localStorage.removeItem(key);}catch(e){}
-  });
-
-  sounds=[];
-  count=0;
-  allSoundsEnabled=true;
-  S={...defaults};
-
-  saveCount();
-  saveSounds();
-  saveGlobal();
-  saveJSON(STORE.settings,S);
-
-  fillSettings();
-  applyTheme();
-  applyLanguage();
-  renderSounds();
-  renderActiveSounds();
-  goHome();
-
-  toast(tr("deleted"));
-});
-
-/* =========================
-   منع بقاء الميكروفون مفتوحًا
-========================= */
-document.addEventListener("visibilitychange",()=>{
-  if(document.hidden){
-    if(gameActive) stopListening();
-    if(micTestActive) stopMicrophoneTest();
-    if(recorder && recorder.state==="recording") stopRecording();
-  }
-});
-
-window.addEventListener("pagehide",()=>{
-  if(gameActive || micTestActive) closeAudioInput();
-  if(currentStream){
-    currentStream.getTracks().forEach(t=>t.stop());
-  }
-});
-
-/* =========================
-   بدء التطبيق
-========================= */
-function initializeApp(){
-  loadData();
-  fillSettings();
-  applyTheme();
-  applyLanguage();
-  updateCountUI();
-  updateGlobalUI();
-  renderSounds();
-  renderActiveSounds();
-
-  $("play_title").textContent=tr("playTitle");
-  $("play_caption").textContent=tr("countLabel");
-  updateListeningStatus(false);
-}
-
-initializeApp();
+$('#m_rec').onclick=()=>go('rec');
+$('#m_sounds').onclick=()=>{renderSounds();show('sounds')};
+$('#m_play').onclick=goPlay;
+$('#m_mic').onclick=async()=>{try{let s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(x=>x.stop());$('#mst').textContent='الميكروفون يعمل ✓'}catch(e){$('#mst').textContent=micError(e)}};
+$('#p_mute').onclick=()=>{muted=!muted;$('#p_mute').textContent=muted?'🔇':'🔊'};
+$('#p_settings').onclick=()=>{$('#play_settings').style.display=$('#play_settings').style.display==='none'?'block':'none'};
+$('#p_sens').oninput=()=>{S.sens=Number($('#p_sens').value);save('sc_set',S)};
+$('#p_cool').oninput=()=>{S.cool=Number($('#p_cool').value);save('sc_set',S)};
+$('#result_home').onclick=()=>{gameActive=false;stopClock();closeMic();show('menu')};
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+function bind(id,key,type='range'){let e=$('#'+id);if(!e)return;e.value=S[key]??DEFAULTS[key];e.checked=!!S[key];e.oninput=e.onchange=()=>{S[key]=type==='check'?(e.checked?1:0):type==='number'?Number(e.value):Number(e.value);save('sc_set',S)}}
+bind('s_sens','sens');bind('s_cool','cool');bind('s_ding','ding','check');bind('s_meter','meter','check');bind('s_neg','neg','check');bind('s_rem','rem','check');bind('s_size','size');bind('s_goal_on','goalOn','check');bind('s_goal','goal','number');bind('s_timer_on','timerOn','check');bind('s_timer_seconds','timerSeconds','number');bind('s_timer_up','timerUp','check');
+$('#b_reset').onclick=()=>{if(confirm('تصفير العدّاد؟')){count=0;updateNum();save('sc_cnt',0)}};
+$('#b_defaults').onclick=()=>{if(confirm('استعادة الإعدادات؟')){S={...DEFAULTS};save('sc_set',S);location.reload()}};
+$('#b_del').onclick=()=>{if(confirm('حذف جميع الأصوات المحفوظة؟')){sounds=[];TPL=null;save('sc_sounds',sounds);localStorage.removeItem('sc_tpl');renderSounds();toast('تم حذف جميع الأصوات')}};
+applyTheme();renderSounds();
 </script>
 </body>
 </html>
